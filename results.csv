@@ -1,0 +1,23 @@
+language,model,parameters,condition,codec,bitrate,Eer %,Accuracy %,FRR %,FAR %
+Hindi,AASIST,297866,Clean (PCM),none,Uncompressed,93,17,66,100
+Hindi,AASIST,297866,Opus (WhatsApp Low),opus,12 kbps,91,14,72,100
+Hindi,AASIST,297866,Opus (WhatsApp Std),opus,16 kbps,92,16,68,100
+Hindi,AASIST,297866,Opus (Telegram HQ),opus,32 kbps,92,17,66,100
+Hindi,AASIST,297866,AAC (iOS Messaging),aac,32 kbps,93,18,64,100
+Hindi,AASIST-L,85306,Clean (PCM),none,Uncompressed,75,25.5,77,72
+Hindi,AASIST-L,85306,Opus (WhatsApp Low),opus,12 kbps,77,31,90,48
+Hindi,AASIST-L,85306,Opus (WhatsApp Std),opus,16 kbps,79,27,82,64
+Hindi,AASIST-L,85306,Opus (Telegram HQ),opus,32 kbps,76,24.5,80,71
+Hindi,AASIST-L,85306,AAC (iOS Messaging),aac,32 kbps,78,21,78,80
+Urdu,AASIST,297866,Clean (PCM),none,Uncompressed,87,21.5,57,100
+Urdu,AASIST,297866,Opus (WhatsApp Low),opus,12 kbps,86,16,68,100
+Urdu,AASIST,297866,Opus (WhatsApp Std),opus,16 kbps,87,17.5,65,100
+Urdu,AASIST,297866,Opus (Telegram HQ),opus,32 kbps,87,20.5,59,100
+Urdu,AASIST,297866,AAC (iOS Messaging),aac,32 kbps,86,20,60,100
+Urdu,AASIST-L,85306,Clean (PCM),none,Uncompressed,59,41.5,59,58
+Urdu,AASIST-L,85306,Opus (WhatsApp Low),opus,12 kbps,61,47.5,76,29
+Urdu,AASIST-L,85306,Opus (WhatsApp Std),opus,16 kbps,61,46,71,37
+Urdu,AASIST-L,85306,Opus (Telegram HQ),opus,32 kbps,59,43.5,63,50
+Urdu,AASIST-L,85306,AAC (iOS Messaging),aac,32 kbps,58,41,56,62
+,,,,,,,,,
+Total Evaluated Examples = 200 50/50 split of Real/Fake,,,,,,,,,

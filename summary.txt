@@ -1,0 +1,12 @@
+1. wav2vec 2.0 -> instead of log mel spectograms (need to study), multilayer CNN and transformer encoder. 
+2. AASIST audio anti spoofing using integrated spectro tempororal graphs using graph attention networks.
+3. Whatsapp/Telegram OPUS audio encoding (verify ?)  and bitrate (verify?).
+4. tagging real humans as deepfakes false positives (PCL-NET to prevent this, need to study) and vice versa. //high chance of improvement
+5. Benchmark on Indian languages and Hindi, explore if already done. 
+6. AASIST vs AASIST-L (ssl) and how they benchmark across codecs
+7. Transfer learning for models for on device in real time detection. //high chance of improvement
+
+
+FAR -> false acceptance rate, basically deepfakes tagged as real 
+FRR -> false rejection rate, real audio tagged as deepfake (can work in here since compression affects this the most, as FRR increases as compression occurs)
+also EER -> It is the threshold where the probability of letting a deepfake in is exactly equal to the probability of locking a real person out.
