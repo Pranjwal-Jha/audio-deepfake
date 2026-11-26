@@ -1,0 +1,6708 @@
+{
+  "experiment": "AASIST-L Indic fine-tuning: clean vs codec-augmented (CSALT Urdu)",
+  "generated_at": "2026-11-26T20:53:22",
+  "config": {
+    "base_weights": "/home/pranj/Documents/Zed/BtechProj/models/weights/AASIST-L.pth",
+    "train_speakers": [
+      "Speaker_01",
+      "Speaker_02",
+      "Speaker_03",
+      "Speaker_04",
+      "Speaker_05",
+      "Speaker_06",
+      "Speaker_07",
+      "Speaker_08",
+      "Speaker_09",
+      "Speaker_10"
+    ],
+    "test_speakers": [
+      "Speaker_11",
+      "Speaker_12",
+      "Speaker_13",
+      "Speaker_14",
+      "Speaker_15"
+    ],
+    "n_train": 120,
+    "n_test": 60,
+    "epochs": 8,
+    "lr": 0.0001,
+    "batch_size": 16,
+    "codec_aug_prob": 0.5,
+    "codec_aug_conditions": [
+      "opus-12k",
+      "opus-16k",
+      "aac-32k"
+    ],
+    "eval_conditions": [
+      "clean",
+      "opus-12k",
+      "opus-16k",
+      "aac-32k",
+      "multihop-2x"
+    ],
+    "seed": 1234
+  },
+  "weights_saved": {
+    "B_clean_finetuned": "/home/pranj/Documents/Zed/BtechProj/models/weights/AASIST-L-indic-clean.pth",
+    "C_codec_augmented": "/home/pranj/Documents/Zed/BtechProj/models/weights/AASIST-L-indic-codec.pth"
+  },
+  "training_log": {
+    "B": {
+      "epoch_losses": [
+        3.1158348247408867,
+        1.3320468552410603,
+        0.7233409457840025,
+        0.7914823931951105,
+        0.5681339377588301,
+        0.33588964455884707,
+        0.4504119580151382,
+        0.4429793313238406
+      ],
+      "aug_mix": {
+        "clean": 960,
+        "opus-12k": 0,
+        "opus-16k": 0,
+        "aac-32k": 0
+      },
+      "train_seconds": 31.1830096244812
+    },
+    "C": {
+      "epoch_losses": [
+        3.2150196582078934,
+        1.7991617359220982,
+        0.8463355216663331,
+        0.7208440675312886,
+        0.9796186032726837,
+        0.5004402954946272,
+        0.5171843352945871,
+        0.3184396559408924
+      ],
+      "aug_mix": {
+        "clean": 509,
+        "opus-12k": 141,
+        "opus-16k": 154,
+        "aac-32k": 156
+      },
+      "train_seconds": 29.407719612121582
+    }
+  },
+  "results": [
+    {
+      "variant": "A",
+      "model_name": "ZeroShot-AASIST-L",
+      "condition": "clean",
+      "raw_eer_pct": 46.666666666666664,
+      "calibrated_eer_pct": 46.666666666666664,
+      "eer_threshold": -1.2828686237335205,
+      "frr_at_eer_pct": 46.666666666666664,
+      "frr_at_far_5pct": 90.0,
+      "fixed_thr_frr_pct": 73.33333333333333,
+      "fixed_thr_far_pct": 23.333333333333332,
+      "accuracy_pct": 51.66666666666667,
+      "mean_bonafide_score": -1.013516751428445,
+      "mean_spoof_score": -2.114656396955252,
+      "score_polarity_ok": true,
+      "num_real": 30,
+      "num_fake": 30,
+      "frozen_thr": -4.017579841613769,
+      "frozen_thr_frr_pct": 6.666666666666667,
+      "frozen_thr_far_pct": 73.33333333333333
+    },
+    {
+      "variant": "A",
+      "model_name": "ZeroShot-AASIST-L",
+      "condition": "opus-12k",
+      "raw_eer_pct": 56.666666666666664,
+      "calibrated_eer_pct": 43.333333333333336,
+      "eer_threshold": -2.0366716384887695,
+      "frr_at_eer_pct": 56.666666666666664,
+      "frr_at_far_5pct": 80.0,
+      "fixed_thr_frr_pct": 80.0,
+      "fixed_thr_far_pct": 6.666666666666667,
+      "accuracy_pct": 56.666666666666664,
+      "mean_bonafide_score": -1.8529637058575947,
+      "mean_spoof_score": -2.5768001476923623,
+      "score_polarity_ok": true,
+      "num_real": 30,
+      "num_fake": 30,
+      "frozen_thr": -4.017579841613769,
+      "frozen_thr_frr_pct": 13.333333333333334,
+      "frozen_thr_far_pct": 70.0
+    },
+    {
+      "variant": "A",
+      "model_name": "ZeroShot-AASIST-L",
+      "condition": "opus-16k",
+      "raw_eer_pct": 53.333333333333336,
+      "calibrated_eer_pct": 46.666666666666664,
+      "eer_threshold": -1.9246129989624023,
+      "frr_at_eer_pct": 53.333333333333336,
+      "frr_at_far_5pct": 86.66666666666667,
+      "fixed_thr_frr_pct": 76.66666666666667,
+      "fixed_thr_far_pct": 13.333333333333334,
+      "accuracy_pct": 55.00000000000001,
+      "mean_bonafide_score": -1.6459341858824095,
+      "mean_spoof_score": -2.2821376313765844,
+      "score_polarity_ok": true,
+      "num_real": 30,
+      "num_fake": 30,
+      "frozen_thr": -4.017579841613769,
+      "frozen_thr_frr_pct": 16.666666666666664,
+      "frozen_thr_far_pct": 70.0
+    },
+    {
+      "variant": "A",
+      "model_name": "ZeroShot-AASIST-L",
+      "condition": "aac-32k",
+      "raw_eer_pct": 50.0,
+      "calibrated_eer_pct": 50.0,
+      "eer_threshold": -1.1892213821411133,
+      "frr_at_eer_pct": 50.0,
+      "frr_at_far_5pct": 86.66666666666667,
+      "fixed_thr_frr_pct": 73.33333333333333,
+      "fixed_thr_far_pct": 23.333333333333332,
+      "accuracy_pct": 51.66666666666667,
+      "mean_bonafide_score": -1.071067426353693,
+      "mean_spoof_score": -1.9639409417907396,
+      "score_polarity_ok": true,
+      "num_real": 30,
+      "num_fake": 30,
+      "frozen_thr": -4.017579841613769,
+      "frozen_thr_frr_pct": 13.333333333333334,
+      "frozen_thr_far_pct": 73.33333333333333
+    },
+    {
+      "variant": "A",
+      "model_name": "ZeroShot-AASIST-L",
+      "condition": "multihop-2x",
+      "raw_eer_pct": 53.333333333333336,
+      "calibrated_eer_pct": 46.666666666666664,
+      "eer_threshold": -2.4652886390686035,
+      "frr_at_eer_pct": 53.333333333333336,
+      "frr_at_far_5pct": 86.66666666666667,
+      "fixed_thr_frr_pct": 80.0,
+      "fixed_thr_far_pct": 10.0,
+      "accuracy_pct": 55.00000000000001,
+      "mean_bonafide_score": -2.1701916699608166,
+      "mean_spoof_score": -2.8330727284153303,
+      "score_polarity_ok": true,
+      "num_real": 30,
+      "num_fake": 30,
+      "frozen_thr": -4.017579841613769,
+      "frozen_thr_frr_pct": 20.0,
+      "frozen_thr_far_pct": 70.0
+    },
+    {
+      "variant": "B",
+      "model_name": "CleanFinetuned-AASIST-L",
+      "condition": "clean",
+      "raw_eer_pct": 3.3333333333333335,
+      "calibrated_eer_pct": 3.3333333333333335,
+      "eer_threshold": -6.823673248291016,
+      "frr_at_eer_pct": 3.3333333333333335,
+      "frr_at_far_5pct": 3.3333333333333335,
+      "fixed_thr_frr_pct": 10.0,
+      "fixed_thr_far_pct": 0.0,
+      "accuracy_pct": 95.0,
+      "mean_bonafide_score": 5.768412222464879,
+      "mean_spoof_score": -14.369084533055624,
+      "score_polarity_ok": true,
+      "num_real": 30,
+      "num_fake": 30,
+      "frozen_thr": -1.2265288859605785,
+      "frozen_thr_frr_pct": 6.666666666666667,
+      "frozen_thr_far_pct": 0.0
+    },
+    {
+      "variant": "B",
+      "model_name": "CleanFinetuned-AASIST-L",
+      "condition": "opus-12k",
+      "raw_eer_pct": 3.3333333333333335,
+      "calibrated_eer_pct": 3.3333333333333335,
+      "eer_threshold": -8.005661010742188,
+      "frr_at_eer_pct": 3.3333333333333335,
+      "frr_at_far_5pct": 3.3333333333333335,
+      "fixed_thr_frr_pct": 23.333333333333332,
+      "fixed_thr_far_pct": 0.0,
+      "accuracy_pct": 88.33333333333333,
+      "mean_bonafide_score": 4.352472945054372,
+      "mean_spoof_score": -14.83289451599121,
+      "score_polarity_ok": true,
+      "num_real": 30,
+      "num_fake": 30,
+      "frozen_thr": -1.2265288859605785,
+      "frozen_thr_frr_pct": 13.333333333333334,
+      "frozen_thr_far_pct": 0.0
+    },
+    {
+      "variant": "B",
+      "model_name": "CleanFinetuned-AASIST-L",
+      "condition": "opus-16k",
+      "raw_eer_pct": 3.3333333333333335,
+      "calibrated_eer_pct": 3.3333333333333335,
+      "eer_threshold": -7.702148914337158,
+      "frr_at_eer_pct": 3.3333333333333335,
+      "frr_at_far_5pct": 3.3333333333333335,
+      "fixed_thr_frr_pct": 20.0,
+      "fixed_thr_far_pct": 0.0,
+      "accuracy_pct": 90.0,
+      "mean_bonafide_score": 4.441977370778719,
+      "mean_spoof_score": -14.785722653071085,
+      "score_polarity_ok": true,
+      "num_real": 30,
+      "num_fake": 30,
+      "frozen_thr": -1.2265288859605785,
+      "frozen_thr_frr_pct": 13.333333333333334,
+      "frozen_thr_far_pct": 0.0
+    },
+    {
+      "variant": "B",
+      "model_name": "CleanFinetuned-AASIST-L",
+      "condition": "aac-32k",
+      "raw_eer_pct": 3.3333333333333335,
+      "calibrated_eer_pct": 3.3333333333333335,
+      "eer_threshold": -6.70682430267334,
+      "frr_at_eer_pct": 3.3333333333333335,
+      "frr_at_far_5pct": 3.3333333333333335,
+      "fixed_thr_frr_pct": 6.666666666666667,
+      "fixed_thr_far_pct": 0.0,
+      "accuracy_pct": 96.66666666666667,
+      "mean_bonafide_score": 5.381593079368273,
+      "mean_spoof_score": -14.49473573366801,
+      "score_polarity_ok": true,
+      "num_real": 30,
+      "num_fake": 30,
+      "frozen_thr": -1.2265288859605785,
+      "frozen_thr_frr_pct": 6.666666666666667,
+      "frozen_thr_far_pct": 0.0
+    },
+    {
+      "variant": "B",
+      "model_name": "CleanFinetuned-AASIST-L",
+      "condition": "multihop-2x",
+      "raw_eer_pct": 0.0,
+      "calibrated_eer_pct": 0.0,
+      "eer_threshold": -8.055295944213867,
+      "frr_at_eer_pct": 0.0,
+      "frr_at_far_5pct": 0.0,
+      "fixed_thr_frr_pct": 26.666666666666668,
+      "fixed_thr_far_pct": 0.0,
+      "accuracy_pct": 86.66666666666667,
+      "mean_bonafide_score": 3.7559015865127248,
+      "mean_spoof_score": -15.231298033396403,
+      "score_polarity_ok": true,
+      "num_real": 30,
+      "num_fake": 30,
+      "frozen_thr": -1.2265288859605785,
+      "frozen_thr_frr_pct": 16.666666666666664,
+      "frozen_thr_far_pct": 0.0
+    },
+    {
+      "variant": "C",
+      "model_name": "CodecAugmented-AASIST-L",
+      "condition": "clean",
+      "raw_eer_pct": 3.3333333333333335,
+      "calibrated_eer_pct": 3.3333333333333335,
+      "eer_threshold": -6.164130687713623,
+      "frr_at_eer_pct": 3.3333333333333335,
+      "frr_at_far_5pct": 3.3333333333333335,
+      "fixed_thr_frr_pct": 16.666666666666664,
+      "fixed_thr_far_pct": 0.0,
+      "accuracy_pct": 91.66666666666666,
+      "mean_bonafide_score": 5.048473050196965,
+      "mean_spoof_score": -13.935393317540486,
+      "score_polarity_ok": true,
+      "num_real": 30,
+      "num_fake": 30,
+      "frozen_thr": -1.4020902574062346,
+      "frozen_thr_frr_pct": 6.666666666666667,
+      "frozen_thr_far_pct": 0.0
+    },
+    {
+      "variant": "C",
+      "model_name": "CodecAugmented-AASIST-L",
+      "condition": "opus-12k",
+      "raw_eer_pct": 3.3333333333333335,
+      "calibrated_eer_pct": 3.3333333333333335,
+      "eer_threshold": -7.700717449188232,
+      "frr_at_eer_pct": 3.3333333333333335,
+      "frr_at_far_5pct": 3.3333333333333335,
+      "fixed_thr_frr_pct": 26.666666666666668,
+      "fixed_thr_far_pct": 0.0,
+      "accuracy_pct": 86.66666666666667,
+      "mean_bonafide_score": 3.5507422665754955,
+      "mean_spoof_score": -14.392422485351563,
+      "score_polarity_ok": true,
+      "num_real": 30,
+      "num_fake": 30,
+      "frozen_thr": -1.4020902574062346,
+      "frozen_thr_frr_pct": 20.0,
+      "frozen_thr_far_pct": 0.0
+    },
+    {
+      "variant": "C",
+      "model_name": "CodecAugmented-AASIST-L",
+      "condition": "opus-16k",
+      "raw_eer_pct": 3.3333333333333335,
+      "calibrated_eer_pct": 3.3333333333333335,
+      "eer_threshold": -7.609812259674072,
+      "frr_at_eer_pct": 3.3333333333333335,
+      "frr_at_far_5pct": 3.3333333333333335,
+      "fixed_thr_frr_pct": 30.0,
+      "fixed_thr_far_pct": 0.0,
+      "accuracy_pct": 85.0,
+      "mean_bonafide_score": 3.673026332507531,
+      "mean_spoof_score": -14.32154795328776,
+      "score_polarity_ok": true,
+      "num_real": 30,
+      "num_fake": 30,
+      "frozen_thr": -1.4020902574062346,
+      "frozen_thr_frr_pct": 23.333333333333332,
+      "frozen_thr_far_pct": 0.0
+    },
+    {
+      "variant": "C",
+      "model_name": "CodecAugmented-AASIST-L",
+      "condition": "aac-32k",
+      "raw_eer_pct": 3.3333333333333335,
+      "calibrated_eer_pct": 3.3333333333333335,
+      "eer_threshold": -5.780196666717529,
+      "frr_at_eer_pct": 3.3333333333333335,
+      "frr_at_far_5pct": 3.3333333333333335,
+      "fixed_thr_frr_pct": 13.333333333333334,
+      "fixed_thr_far_pct": 0.0,
+      "accuracy_pct": 93.33333333333333,
+      "mean_bonafide_score": 4.660764488826195,
+      "mean_spoof_score": -14.002786620457966,
+      "score_polarity_ok": true,
+      "num_real": 30,
+      "num_fake": 30,
+      "frozen_thr": -1.4020902574062346,
+      "frozen_thr_frr_pct": 10.0,
+      "frozen_thr_far_pct": 0.0
+    },
+    {
+      "variant": "C",
+      "model_name": "CodecAugmented-AASIST-L",
+      "condition": "multihop-2x",
+      "raw_eer_pct": 3.3333333333333335,
+      "calibrated_eer_pct": 3.3333333333333335,
+      "eer_threshold": -8.03386116027832,
+      "frr_at_eer_pct": 3.3333333333333335,
+      "frr_at_far_5pct": 0.0,
+      "fixed_thr_frr_pct": 36.666666666666664,
+      "fixed_thr_far_pct": 0.0,
+      "accuracy_pct": 81.66666666666667,
+      "mean_bonafide_score": 2.781484003861745,
+      "mean_spoof_score": -14.99692866007487,
+      "score_polarity_ok": true,
+      "num_real": 30,
+      "num_fake": 30,
+      "frozen_thr": -1.4020902574062346,
+      "frozen_thr_frr_pct": 23.333333333333332,
+      "frozen_thr_far_pct": 0.0
+    }
+  ],
+  "sample_records": [
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_11_10",
+      "label": 1,
+      "score": 1.2576984167099
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_11_102",
+      "label": 1,
+      "score": -1.9159212112426758
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_11_264",
+      "label": 1,
+      "score": -0.8821797966957092
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_11_298",
+      "label": 1,
+      "score": -0.5279776453971863
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_11_328",
+      "label": 1,
+      "score": -2.4608805179595947
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_11_505",
+      "label": 1,
+      "score": -2.599534273147583
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_12_110",
+      "label": 1,
+      "score": -1.2828686237335205
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_12_111",
+      "label": 1,
+      "score": -1.8460689783096313
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_12_272",
+      "label": 1,
+      "score": -0.25718146562576294
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_12_313",
+      "label": 1,
+      "score": 0.9005657434463501
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_12_449",
+      "label": 1,
+      "score": -0.5741972327232361
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_12_513",
+      "label": 1,
+      "score": 1.4469566345214844
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_13_116",
+      "label": 1,
+      "score": -1.173624873161316
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_13_139",
+      "label": 1,
+      "score": -0.9644725322723389
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_13_288",
+      "label": 1,
+      "score": -2.918166160583496
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_13_329",
+      "label": 1,
+      "score": -0.14570944011211395
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_13_463",
+      "label": 1,
+      "score": -2.7485809326171875
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_13_663",
+      "label": 1,
+      "score": 0.3982146680355072
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_14_139",
+      "label": 1,
+      "score": 0.9633818864822388
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_14_249",
+      "label": 1,
+      "score": -3.241166591644287
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_14_301",
+      "label": 1,
+      "score": -0.44480255246162415
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_14_461",
+      "label": 1,
+      "score": -4.189557075500488
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_14_472",
+      "label": 1,
+      "score": -3.5952563285827637
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_14_671",
+      "label": 1,
+      "score": -3.154529571533203
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_15_248",
+      "label": 1,
+      "score": -3.8073854446411133
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_15_274",
+      "label": 1,
+      "score": 5.276724338531494
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_15_311",
+      "label": 1,
+      "score": -2.777592658996582
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_15_471",
+      "label": 1,
+      "score": 3.8074426651000977
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_15_489",
+      "label": 1,
+      "score": -6.381689071655273
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_15_703",
+      "label": 1,
+      "score": 3.4328560829162598
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_10",
+      "label": 0,
+      "score": 0.5968803763389587
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_262",
+      "label": 0,
+      "score": 0.24341925978660583
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_317",
+      "label": 0,
+      "score": 0.6267141699790955
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_106",
+      "label": 0,
+      "score": -0.03706663101911545
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_271",
+      "label": 0,
+      "score": -1.7476921081542969
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_448",
+      "label": 0,
+      "score": -1.3371424674987793
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_114",
+      "label": 0,
+      "score": 1.5116908550262451
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_28",
+      "label": 0,
+      "score": -5.744684219360352
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_463",
+      "label": 0,
+      "score": -1.6395378112792969
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_13",
+      "label": 0,
+      "score": -1.2636821269989014
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_300",
+      "label": 0,
+      "score": -0.1722627580165863
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_472",
+      "label": 0,
+      "score": -3.4273922443389893
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_202",
+      "label": 0,
+      "score": 0.18418559432029724
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_307",
+      "label": 0,
+      "score": -0.24241110682487488
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_489",
+      "label": 0,
+      "score": -2.021158218383789
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_10",
+      "label": 0,
+      "score": -2.5039758682250977
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_262",
+      "label": 0,
+      "score": -4.832223892211914
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_317",
+      "label": 0,
+      "score": -5.80284309387207
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_106",
+      "label": 0,
+      "score": -0.3527888357639313
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_271",
+      "label": 0,
+      "score": 0.0732070654630661
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_448",
+      "label": 0,
+      "score": -1.2107503414154053
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_114",
+      "label": 0,
+      "score": -4.533538341522217
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_28",
+      "label": 0,
+      "score": -4.942055702209473
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_463",
+      "label": 0,
+      "score": -8.897481918334961
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_13",
+      "label": 0,
+      "score": -7.232537269592285
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_300",
+      "label": 0,
+      "score": -8.377981185913086
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_472",
+      "label": 0,
+      "score": -2.4461607933044434
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_202",
+      "label": 0,
+      "score": -0.24821612238883972
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_307",
+      "label": 0,
+      "score": 3.72713041305542
+    },
+    {
+      "variant": "A",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_489",
+      "label": 0,
+      "score": -1.3893365859985352
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_10",
+      "label": 1,
+      "score": 1.0758498907089233
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_102",
+      "label": 1,
+      "score": -3.944871187210083
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_264",
+      "label": 1,
+      "score": -3.5427558422088623
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_298",
+      "label": 1,
+      "score": -2.306262493133545
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_328",
+      "label": 1,
+      "score": -3.014712333679199
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_505",
+      "label": 1,
+      "score": -1.721510410308838
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_110",
+      "label": 1,
+      "score": -2.9982943534851074
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_111",
+      "label": 1,
+      "score": -2.3508055210113525
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_272",
+      "label": 1,
+      "score": -1.858721375465393
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_313",
+      "label": 1,
+      "score": -0.6548190712928772
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_449",
+      "label": 1,
+      "score": -2.0893394947052
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_513",
+      "label": 1,
+      "score": 0.9807648658752441
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_116",
+      "label": 1,
+      "score": -3.2092769145965576
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_139",
+      "label": 1,
+      "score": -1.253594160079956
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_288",
+      "label": 1,
+      "score": -3.6439576148986816
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_329",
+      "label": 1,
+      "score": -1.642191767692566
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_463",
+      "label": 1,
+      "score": -2.2525055408477783
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_663",
+      "label": 1,
+      "score": -0.7462610602378845
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_139",
+      "label": 1,
+      "score": 1.1214799880981445
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_249",
+      "label": 1,
+      "score": -3.3996505737304688
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_301",
+      "label": 1,
+      "score": -1.0822803974151611
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_461",
+      "label": 1,
+      "score": -4.514032363891602
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_472",
+      "label": 1,
+      "score": -4.9997358322143555
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_671",
+      "label": 1,
+      "score": -2.399705410003662
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_248",
+      "label": 1,
+      "score": -4.745943069458008
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_274",
+      "label": 1,
+      "score": 4.442176818847656
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_311",
+      "label": 1,
+      "score": -3.287118911743164
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_471",
+      "label": 1,
+      "score": 3.6030473709106445
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_489",
+      "label": 1,
+      "score": -6.967492580413818
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_703",
+      "label": 1,
+      "score": 1.813608169555664
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_10",
+      "label": 0,
+      "score": 0.16797348856925964
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_262",
+      "label": 0,
+      "score": -1.4267234802246094
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_317",
+      "label": 0,
+      "score": -0.5055098533630371
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_106",
+      "label": 0,
+      "score": -1.4588842391967773
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_271",
+      "label": 0,
+      "score": -1.3990254402160645
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_448",
+      "label": 0,
+      "score": -1.2562966346740723
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_114",
+      "label": 0,
+      "score": -0.3466508984565735
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_28",
+      "label": 0,
+      "score": -5.368302822113037
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_463",
+      "label": 0,
+      "score": -2.948854923248291
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_13",
+      "label": 0,
+      "score": -2.0366716384887695
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_300",
+      "label": 0,
+      "score": -1.349837303161621
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_472",
+      "label": 0,
+      "score": -4.571410179138184
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_202",
+      "label": 0,
+      "score": -1.4426367282867432
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_307",
+      "label": 0,
+      "score": -1.2088947296142578
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_489",
+      "label": 0,
+      "score": -1.8701138496398926
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_10",
+      "label": 0,
+      "score": -2.7861149311065674
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_262",
+      "label": 0,
+      "score": -5.802738666534424
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_317",
+      "label": 0,
+      "score": -5.3602142333984375
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_106",
+      "label": 0,
+      "score": -0.1994403898715973
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_271",
+      "label": 0,
+      "score": -1.0143086910247803
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_448",
+      "label": 0,
+      "score": -1.6201121807098389
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_114",
+      "label": 0,
+      "score": -4.957792282104492
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_28",
+      "label": 0,
+      "score": -5.699123382568359
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_463",
+      "label": 0,
+      "score": -5.392397403717041
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_13",
+      "label": 0,
+      "score": -7.37013053894043
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_300",
+      "label": 0,
+      "score": -7.26950740814209
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_472",
+      "label": 0,
+      "score": -3.4104254245758057
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_202",
+      "label": 0,
+      "score": -0.7541297674179077
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_307",
+      "label": 0,
+      "score": 2.18450927734375
+    },
+    {
+      "variant": "A",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_489",
+      "label": 0,
+      "score": -0.8302391767501831
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_10",
+      "label": 1,
+      "score": 0.8036293983459473
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_102",
+      "label": 1,
+      "score": -3.320251226425171
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_264",
+      "label": 1,
+      "score": -3.153524398803711
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_298",
+      "label": 1,
+      "score": -1.9246129989624023
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_328",
+      "label": 1,
+      "score": -2.458036422729492
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_505",
+      "label": 1,
+      "score": -2.357269287109375
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_110",
+      "label": 1,
+      "score": -2.4979400634765625
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_111",
+      "label": 1,
+      "score": -2.964538097381592
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_272",
+      "label": 1,
+      "score": -1.2357053756713867
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_313",
+      "label": 1,
+      "score": 0.03249278664588928
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_449",
+      "label": 1,
+      "score": -2.007063865661621
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_513",
+      "label": 1,
+      "score": 1.2758331298828125
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_116",
+      "label": 1,
+      "score": -1.7630796432495117
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_139",
+      "label": 1,
+      "score": -0.9669213891029358
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_288",
+      "label": 1,
+      "score": -4.163341045379639
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_329",
+      "label": 1,
+      "score": -0.14796629548072815
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_463",
+      "label": 1,
+      "score": -1.5444228649139404
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_663",
+      "label": 1,
+      "score": -0.1514808088541031
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_139",
+      "label": 1,
+      "score": 1.1424129009246826
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_249",
+      "label": 1,
+      "score": -3.8790106773376465
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_301",
+      "label": 1,
+      "score": -0.34050044417381287
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_461",
+      "label": 1,
+      "score": -4.717293739318848
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_472",
+      "label": 1,
+      "score": -5.255115509033203
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_671",
+      "label": 1,
+      "score": -2.2712483406066895
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_248",
+      "label": 1,
+      "score": -4.103437900543213
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_274",
+      "label": 1,
+      "score": 4.500411510467529
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_311",
+      "label": 1,
+      "score": -3.4051694869995117
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_471",
+      "label": 1,
+      "score": 3.6044721603393555
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_489",
+      "label": 1,
+      "score": -6.91117000579834
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_703",
+      "label": 1,
+      "score": 0.8018224239349365
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_10",
+      "label": 0,
+      "score": 0.18166328966617584
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_262",
+      "label": 0,
+      "score": 0.25436198711395264
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_317",
+      "label": 0,
+      "score": -0.019385382533073425
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_106",
+      "label": 0,
+      "score": -0.28337880969047546
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_271",
+      "label": 0,
+      "score": -2.142953395843506
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_448",
+      "label": 0,
+      "score": -1.6849815845489502
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_114",
+      "label": 0,
+      "score": 1.0094748735427856
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_28",
+      "label": 0,
+      "score": -5.468101501464844
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_463",
+      "label": 0,
+      "score": -2.2935214042663574
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_13",
+      "label": 0,
+      "score": -2.3157100677490234
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_300",
+      "label": 0,
+      "score": -0.060853511095047
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_472",
+      "label": 0,
+      "score": -4.6128249168396
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_202",
+      "label": 0,
+      "score": -0.6007734537124634
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_307",
+      "label": 0,
+      "score": -1.603929042816162
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_489",
+      "label": 0,
+      "score": -2.3302531242370605
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_10",
+      "label": 0,
+      "score": -1.654984474182129
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_262",
+      "label": 0,
+      "score": -4.570399284362793
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_317",
+      "label": 0,
+      "score": -5.3230390548706055
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_106",
+      "label": 0,
+      "score": -0.2922183573246002
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_271",
+      "label": 0,
+      "score": -0.18472406268119812
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_448",
+      "label": 0,
+      "score": -1.0730171203613281
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_114",
+      "label": 0,
+      "score": -4.669100761413574
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_28",
+      "label": 0,
+      "score": -5.426758766174316
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_463",
+      "label": 0,
+      "score": -7.035581588745117
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_13",
+      "label": 0,
+      "score": -7.798198699951172
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_300",
+      "label": 0,
+      "score": -7.944988250732422
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_472",
+      "label": 0,
+      "score": -2.096139430999756
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_202",
+      "label": 0,
+      "score": -0.4722718596458435
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_307",
+      "label": 0,
+      "score": 3.541731357574463
+    },
+    {
+      "variant": "A",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_489",
+      "label": 0,
+      "score": -1.4932725429534912
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_10",
+      "label": 1,
+      "score": 1.8613550662994385
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_102",
+      "label": 1,
+      "score": -1.1068081855773926
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_264",
+      "label": 1,
+      "score": -1.0577261447906494
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_298",
+      "label": 1,
+      "score": -0.6832560300827026
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_328",
+      "label": 1,
+      "score": -2.2509288787841797
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_505",
+      "label": 1,
+      "score": -3.276169776916504
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_110",
+      "label": 1,
+      "score": -1.4502166509628296
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_111",
+      "label": 1,
+      "score": -1.8089094161987305
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_272",
+      "label": 1,
+      "score": -0.31637898087501526
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_313",
+      "label": 1,
+      "score": 1.4372731447219849
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_449",
+      "label": 1,
+      "score": -0.4808116555213928
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_513",
+      "label": 1,
+      "score": 2.206310749053955
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_116",
+      "label": 1,
+      "score": -1.7219699621200562
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_139",
+      "label": 1,
+      "score": -1.4563438892364502
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_288",
+      "label": 1,
+      "score": -2.4106788635253906
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_329",
+      "label": 1,
+      "score": -0.6415920853614807
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_463",
+      "label": 1,
+      "score": -2.3106226921081543
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_663",
+      "label": 1,
+      "score": 0.021045781672000885
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_139",
+      "label": 1,
+      "score": 0.35246169567108154
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_249",
+      "label": 1,
+      "score": -3.417367458343506
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_301",
+      "label": 1,
+      "score": -0.649638295173645
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_461",
+      "label": 1,
+      "score": -4.051494598388672
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_472",
+      "label": 1,
+      "score": -4.133746147155762
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_671",
+      "label": 1,
+      "score": -2.5932486057281494
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_248",
+      "label": 1,
+      "score": -4.889918327331543
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_274",
+      "label": 1,
+      "score": 5.044550895690918
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_311",
+      "label": 1,
+      "score": -2.1493847370147705
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_471",
+      "label": 1,
+      "score": 2.749483585357666
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_489",
+      "label": 1,
+      "score": -6.488770961761475
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_703",
+      "label": 1,
+      "score": 3.5414786338806152
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_10",
+      "label": 0,
+      "score": 1.6398651599884033
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_262",
+      "label": 0,
+      "score": 0.26188531517982483
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_317",
+      "label": 0,
+      "score": 2.1560211181640625
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_106",
+      "label": 0,
+      "score": -0.3001534938812256
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_271",
+      "label": 0,
+      "score": -1.2451660633087158
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_448",
+      "label": 0,
+      "score": -1.0345737934112549
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_114",
+      "label": 0,
+      "score": 1.2784161567687988
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_28",
+      "label": 0,
+      "score": -4.33499813079834
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_463",
+      "label": 0,
+      "score": -1.0045835971832275
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_13",
+      "label": 0,
+      "score": -1.7587246894836426
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_300",
+      "label": 0,
+      "score": 0.2768353223800659
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_472",
+      "label": 0,
+      "score": -3.454094409942627
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_202",
+      "label": 0,
+      "score": -1.1892213821411133
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_307",
+      "label": 0,
+      "score": -0.250511109828949
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_489",
+      "label": 0,
+      "score": -1.9419320821762085
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_10",
+      "label": 0,
+      "score": -0.9256201982498169
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_262",
+      "label": 0,
+      "score": -5.102686405181885
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_317",
+      "label": 0,
+      "score": -5.952527046203613
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_106",
+      "label": 0,
+      "score": 0.6600730419158936
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_271",
+      "label": 0,
+      "score": -0.18282361328601837
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_448",
+      "label": 0,
+      "score": -1.1799256801605225
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_114",
+      "label": 0,
+      "score": -4.371040344238281
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_28",
+      "label": 0,
+      "score": -4.590082168579102
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_463",
+      "label": 0,
+      "score": -8.750507354736328
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_13",
+      "label": 0,
+      "score": -7.104712009429932
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_300",
+      "label": 0,
+      "score": -7.954265117645264
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_472",
+      "label": 0,
+      "score": -3.4025449752807617
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_202",
+      "label": 0,
+      "score": -0.5298696756362915
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_307",
+      "label": 0,
+      "score": 2.5650291442871094
+    },
+    {
+      "variant": "A",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_489",
+      "label": 0,
+      "score": -1.19579017162323
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_11_10",
+      "label": 1,
+      "score": 0.6182791590690613
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_11_102",
+      "label": 1,
+      "score": -2.8397812843322754
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_11_264",
+      "label": 1,
+      "score": -4.3806867599487305
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_11_298",
+      "label": 1,
+      "score": -2.3534140586853027
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_11_328",
+      "label": 1,
+      "score": -2.8418965339660645
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_11_505",
+      "label": 1,
+      "score": -2.9141082763671875
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_12_110",
+      "label": 1,
+      "score": -3.615673303604126
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_12_111",
+      "label": 1,
+      "score": -3.4319214820861816
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_12_272",
+      "label": 1,
+      "score": -2.0677356719970703
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_12_313",
+      "label": 1,
+      "score": -0.12531039118766785
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_12_449",
+      "label": 1,
+      "score": -2.4652886390686035
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_12_513",
+      "label": 1,
+      "score": 0.1975041925907135
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_13_116",
+      "label": 1,
+      "score": -1.855058193206787
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_13_139",
+      "label": 1,
+      "score": -1.6948833465576172
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_13_288",
+      "label": 1,
+      "score": -3.914094924926758
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_13_329",
+      "label": 1,
+      "score": -1.0227487087249756
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_13_463",
+      "label": 1,
+      "score": -3.3381991386413574
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_13_663",
+      "label": 1,
+      "score": -1.270127296447754
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_14_139",
+      "label": 1,
+      "score": -0.20726925134658813
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_14_249",
+      "label": 1,
+      "score": -3.977639675140381
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_14_301",
+      "label": 1,
+      "score": 0.16703377664089203
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_14_461",
+      "label": 1,
+      "score": -4.179265022277832
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_14_472",
+      "label": 1,
+      "score": -5.638077735900879
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_14_671",
+      "label": 1,
+      "score": -2.676396608352661
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_15_248",
+      "label": 1,
+      "score": -4.7284393310546875
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_15_274",
+      "label": 1,
+      "score": 4.5100579261779785
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_15_311",
+      "label": 1,
+      "score": -5.390357971191406
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_15_471",
+      "label": 1,
+      "score": 3.5022311210632324
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_15_489",
+      "label": 1,
+      "score": -7.823566436767578
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_15_703",
+      "label": 1,
+      "score": 0.651083767414093
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_10",
+      "label": 0,
+      "score": 0.13169437646865845
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_262",
+      "label": 0,
+      "score": -0.08025243878364563
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_317",
+      "label": 0,
+      "score": -0.8471046686172485
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_106",
+      "label": 0,
+      "score": 0.22918739914894104
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_271",
+      "label": 0,
+      "score": -1.9048826694488525
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_448",
+      "label": 0,
+      "score": -2.5245437622070312
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_114",
+      "label": 0,
+      "score": -0.33675411343574524
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_28",
+      "label": 0,
+      "score": -5.746579170227051
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_463",
+      "label": 0,
+      "score": -2.2879152297973633
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_13",
+      "label": 0,
+      "score": -3.2347378730773926
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_300",
+      "label": 0,
+      "score": -1.713702917098999
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_472",
+      "label": 0,
+      "score": -5.132572650909424
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_202",
+      "label": 0,
+      "score": -2.559046983718872
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_307",
+      "label": 0,
+      "score": -1.7528963088989258
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_489",
+      "label": 0,
+      "score": -2.207246780395508
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_10",
+      "label": 0,
+      "score": -0.9805725812911987
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_262",
+      "label": 0,
+      "score": -6.288453102111816
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_317",
+      "label": 0,
+      "score": -6.0970306396484375
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_106",
+      "label": 0,
+      "score": -1.5000455379486084
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_271",
+      "label": 0,
+      "score": -1.3023654222488403
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_448",
+      "label": 0,
+      "score": -2.6937999725341797
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_114",
+      "label": 0,
+      "score": -4.920517921447754
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_28",
+      "label": 0,
+      "score": -5.286447525024414
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_463",
+      "label": 0,
+      "score": -6.268241882324219
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_13",
+      "label": 0,
+      "score": -8.517663955688477
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_300",
+      "label": 0,
+      "score": -7.38778018951416
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_472",
+      "label": 0,
+      "score": -3.147167205810547
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_202",
+      "label": 0,
+      "score": -0.029970869421958923
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_307",
+      "label": 0,
+      "score": 1.292684555053711
+    },
+    {
+      "variant": "A",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_489",
+      "label": 0,
+      "score": -1.8974558115005493
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_11_10",
+      "label": 1,
+      "score": 4.275464057922363
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_11_102",
+      "label": 1,
+      "score": 5.618595123291016
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_11_264",
+      "label": 1,
+      "score": 6.818004608154297
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_11_298",
+      "label": 1,
+      "score": 3.8210177421569824
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_11_328",
+      "label": 1,
+      "score": 0.7324656248092651
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_11_505",
+      "label": 1,
+      "score": 5.777503490447998
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_12_110",
+      "label": 1,
+      "score": 9.1435546875
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_12_111",
+      "label": 1,
+      "score": 8.43578815460205
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_12_272",
+      "label": 1,
+      "score": 9.741695404052734
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_12_313",
+      "label": 1,
+      "score": 12.133466720581055
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_12_449",
+      "label": 1,
+      "score": 10.132744789123535
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_12_513",
+      "label": 1,
+      "score": 11.048847198486328
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_13_116",
+      "label": 1,
+      "score": 6.078075408935547
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_13_139",
+      "label": 1,
+      "score": -8.04396915435791
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_13_288",
+      "label": 1,
+      "score": 2.0261361598968506
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_13_329",
+      "label": 1,
+      "score": -0.1440780758857727
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_13_463",
+      "label": 1,
+      "score": 3.996837615966797
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_13_663",
+      "label": 1,
+      "score": 5.5517578125
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_14_139",
+      "label": 1,
+      "score": 8.462273597717285
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_14_249",
+      "label": 1,
+      "score": 8.264509201049805
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_14_301",
+      "label": 1,
+      "score": 4.6066083908081055
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_14_461",
+      "label": 1,
+      "score": 5.826363563537598
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_14_472",
+      "label": 1,
+      "score": 2.368067502975464
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_14_671",
+      "label": 1,
+      "score": 1.7600984573364258
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_15_248",
+      "label": 1,
+      "score": 1.5479615926742554
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_15_274",
+      "label": 1,
+      "score": 15.340215682983398
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_15_311",
+      "label": 1,
+      "score": 3.366938352584839
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_15_471",
+      "label": 1,
+      "score": 13.620984077453613
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_15_489",
+      "label": 1,
+      "score": -2.112170457839966
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_15_703",
+      "label": 1,
+      "score": 12.856609344482422
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_10",
+      "label": 0,
+      "score": -6.823673248291016
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_262",
+      "label": 0,
+      "score": -8.297931671142578
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_317",
+      "label": 0,
+      "score": -6.168870449066162
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_106",
+      "label": 0,
+      "score": -15.352145195007324
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_271",
+      "label": 0,
+      "score": -10.999464988708496
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_448",
+      "label": 0,
+      "score": -14.093564987182617
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_114",
+      "label": 0,
+      "score": -18.018207550048828
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_28",
+      "label": 0,
+      "score": -16.775711059570312
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_463",
+      "label": 0,
+      "score": -15.962408065795898
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_13",
+      "label": 0,
+      "score": -13.51301383972168
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_300",
+      "label": 0,
+      "score": -13.60163688659668
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_472",
+      "label": 0,
+      "score": -12.635069847106934
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_202",
+      "label": 0,
+      "score": -8.243324279785156
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_307",
+      "label": 0,
+      "score": -10.900636672973633
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_489",
+      "label": 0,
+      "score": -9.751014709472656
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_10",
+      "label": 0,
+      "score": -17.255592346191406
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_262",
+      "label": 0,
+      "score": -18.289257049560547
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_317",
+      "label": 0,
+      "score": -19.141029357910156
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_106",
+      "label": 0,
+      "score": -9.262040138244629
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_271",
+      "label": 0,
+      "score": -13.518190383911133
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_448",
+      "label": 0,
+      "score": -17.804473876953125
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_114",
+      "label": 0,
+      "score": -20.49203109741211
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_28",
+      "label": 0,
+      "score": -17.90020751953125
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_463",
+      "label": 0,
+      "score": -19.212261199951172
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_13",
+      "label": 0,
+      "score": -21.46408462524414
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_300",
+      "label": 0,
+      "score": -16.11819839477539
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_472",
+      "label": 0,
+      "score": -22.36294174194336
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_202",
+      "label": 0,
+      "score": -16.773910522460938
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_307",
+      "label": 0,
+      "score": -12.671401977539062
+    },
+    {
+      "variant": "B",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_489",
+      "label": 0,
+      "score": -7.6702423095703125
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_10",
+      "label": 1,
+      "score": 3.3679914474487305
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_102",
+      "label": 1,
+      "score": 3.9396841526031494
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_264",
+      "label": 1,
+      "score": 3.4434828758239746
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_298",
+      "label": 1,
+      "score": -2.387575387954712
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_328",
+      "label": 1,
+      "score": -1.936159610748291
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_505",
+      "label": 1,
+      "score": 6.095787525177002
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_110",
+      "label": 1,
+      "score": 7.873728275299072
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_111",
+      "label": 1,
+      "score": 8.30251407623291
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_272",
+      "label": 1,
+      "score": 8.522933959960938
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_313",
+      "label": 1,
+      "score": 10.859489440917969
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_449",
+      "label": 1,
+      "score": 8.957950592041016
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_513",
+      "label": 1,
+      "score": 10.071313858032227
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_116",
+      "label": 1,
+      "score": 5.932952404022217
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_139",
+      "label": 1,
+      "score": -8.262916564941406
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_288",
+      "label": 1,
+      "score": 0.7263495922088623
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_329",
+      "label": 1,
+      "score": -0.7147046327590942
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_463",
+      "label": 1,
+      "score": 3.850980758666992
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_663",
+      "label": 1,
+      "score": 4.506043434143066
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_139",
+      "label": 1,
+      "score": 7.006830215454102
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_249",
+      "label": 1,
+      "score": 6.7068071365356445
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_301",
+      "label": 1,
+      "score": 2.9834656715393066
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_461",
+      "label": 1,
+      "score": 3.373025894165039
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_472",
+      "label": 1,
+      "score": -0.9675869941711426
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_671",
+      "label": 1,
+      "score": -0.13768577575683594
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_248",
+      "label": 1,
+      "score": 1.524271011352539
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_274",
+      "label": 1,
+      "score": 14.546560287475586
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_311",
+      "label": 1,
+      "score": 1.795328140258789
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_471",
+      "label": 1,
+      "score": 13.349037170410156
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_489",
+      "label": 1,
+      "score": -4.7939605712890625
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_703",
+      "label": 1,
+      "score": 12.038249969482422
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_10",
+      "label": 0,
+      "score": -8.499574661254883
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_262",
+      "label": 0,
+      "score": -12.548307418823242
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_317",
+      "label": 0,
+      "score": -8.005661010742188
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_106",
+      "label": 0,
+      "score": -16.779361724853516
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_271",
+      "label": 0,
+      "score": -10.192331314086914
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_448",
+      "label": 0,
+      "score": -15.078824996948242
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_114",
+      "label": 0,
+      "score": -18.542951583862305
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_28",
+      "label": 0,
+      "score": -17.104022979736328
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_463",
+      "label": 0,
+      "score": -18.189151763916016
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_13",
+      "label": 0,
+      "score": -16.316471099853516
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_300",
+      "label": 0,
+      "score": -15.22815227508545
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_472",
+      "label": 0,
+      "score": -13.87257194519043
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_202",
+      "label": 0,
+      "score": -10.48875617980957
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_307",
+      "label": 0,
+      "score": -10.286173820495605
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_489",
+      "label": 0,
+      "score": -12.770145416259766
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_10",
+      "label": 0,
+      "score": -16.809354782104492
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_262",
+      "label": 0,
+      "score": -18.939424514770508
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_317",
+      "label": 0,
+      "score": -18.761844635009766
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_106",
+      "label": 0,
+      "score": -8.049392700195312
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_271",
+      "label": 0,
+      "score": -11.891901016235352
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_448",
+      "label": 0,
+      "score": -21.805007934570312
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_114",
+      "label": 0,
+      "score": -20.860322952270508
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_28",
+      "label": 0,
+      "score": -17.096464157104492
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_463",
+      "label": 0,
+      "score": -12.701620101928711
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_13",
+      "label": 0,
+      "score": -21.292287826538086
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_300",
+      "label": 0,
+      "score": -13.688438415527344
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_472",
+      "label": 0,
+      "score": -22.19716453552246
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_202",
+      "label": 0,
+      "score": -15.877252578735352
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_307",
+      "label": 0,
+      "score": -13.283061981201172
+    },
+    {
+      "variant": "B",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_489",
+      "label": 0,
+      "score": -7.830839157104492
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_10",
+      "label": 1,
+      "score": 3.64547061920166
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_102",
+      "label": 1,
+      "score": 3.473654270172119
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_264",
+      "label": 1,
+      "score": 3.59428071975708
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_298",
+      "label": 1,
+      "score": -1.8569326400756836
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_328",
+      "label": 1,
+      "score": -1.8615336418151855
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_505",
+      "label": 1,
+      "score": 5.666715145111084
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_110",
+      "label": 1,
+      "score": 8.229635238647461
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_111",
+      "label": 1,
+      "score": 8.437063217163086
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_272",
+      "label": 1,
+      "score": 8.861976623535156
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_313",
+      "label": 1,
+      "score": 11.196981430053711
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_449",
+      "label": 1,
+      "score": 9.235782623291016
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_513",
+      "label": 1,
+      "score": 9.951080322265625
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_116",
+      "label": 1,
+      "score": 6.480938911437988
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_139",
+      "label": 1,
+      "score": -10.104677200317383
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_288",
+      "label": 1,
+      "score": 0.5611189603805542
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_329",
+      "label": 1,
+      "score": 0.7421321868896484
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_463",
+      "label": 1,
+      "score": 3.983278274536133
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_663",
+      "label": 1,
+      "score": 4.355132102966309
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_139",
+      "label": 1,
+      "score": 7.517116546630859
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_249",
+      "label": 1,
+      "score": 5.93239164352417
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_301",
+      "label": 1,
+      "score": 3.3912353515625
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_461",
+      "label": 1,
+      "score": 3.822831153869629
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_472",
+      "label": 1,
+      "score": -0.4866458773612976
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_671",
+      "label": 1,
+      "score": -0.348440021276474
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_248",
+      "label": 1,
+      "score": 2.2350828647613525
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_274",
+      "label": 1,
+      "score": 14.573562622070312
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_311",
+      "label": 1,
+      "score": 0.4694588780403137
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_471",
+      "label": 1,
+      "score": 12.893415451049805
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_489",
+      "label": 1,
+      "score": -3.1401023864746094
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_703",
+      "label": 1,
+      "score": 11.807317733764648
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_10",
+      "label": 0,
+      "score": -8.324920654296875
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_262",
+      "label": 0,
+      "score": -9.965492248535156
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_317",
+      "label": 0,
+      "score": -7.538571357727051
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_106",
+      "label": 0,
+      "score": -16.646711349487305
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_271",
+      "label": 0,
+      "score": -11.156017303466797
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_448",
+      "label": 0,
+      "score": -13.369836807250977
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_114",
+      "label": 0,
+      "score": -18.756999969482422
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_28",
+      "label": 0,
+      "score": -16.450136184692383
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_463",
+      "label": 0,
+      "score": -16.84062385559082
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_13",
+      "label": 0,
+      "score": -15.928582191467285
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_300",
+      "label": 0,
+      "score": -13.952588081359863
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_472",
+      "label": 0,
+      "score": -14.26495361328125
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_202",
+      "label": 0,
+      "score": -9.944796562194824
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_307",
+      "label": 0,
+      "score": -11.77973747253418
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_489",
+      "label": 0,
+      "score": -11.57526969909668
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_10",
+      "label": 0,
+      "score": -16.93667984008789
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_262",
+      "label": 0,
+      "score": -19.172513961791992
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_317",
+      "label": 0,
+      "score": -18.043546676635742
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_106",
+      "label": 0,
+      "score": -9.887456893920898
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_271",
+      "label": 0,
+      "score": -13.184292793273926
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_448",
+      "label": 0,
+      "score": -19.385215759277344
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_114",
+      "label": 0,
+      "score": -21.395137786865234
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_28",
+      "label": 0,
+      "score": -19.004199981689453
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_463",
+      "label": 0,
+      "score": -15.728084564208984
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_13",
+      "label": 0,
+      "score": -21.2089786529541
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_300",
+      "label": 0,
+      "score": -15.958349227905273
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_472",
+      "label": 0,
+      "score": -22.292171478271484
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_202",
+      "label": 0,
+      "score": -16.140888214111328
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_307",
+      "label": 0,
+      "score": -11.03677749633789
+    },
+    {
+      "variant": "B",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_489",
+      "label": 0,
+      "score": -7.702148914337158
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_10",
+      "label": 1,
+      "score": 3.1951117515563965
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_102",
+      "label": 1,
+      "score": 7.671910285949707
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_264",
+      "label": 1,
+      "score": 6.227931022644043
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_298",
+      "label": 1,
+      "score": 0.9915739297866821
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_328",
+      "label": 1,
+      "score": 0.5278557538986206
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_505",
+      "label": 1,
+      "score": 6.369833946228027
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_110",
+      "label": 1,
+      "score": 9.060690879821777
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_111",
+      "label": 1,
+      "score": 8.642023086547852
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_272",
+      "label": 1,
+      "score": 9.684438705444336
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_313",
+      "label": 1,
+      "score": 12.847383499145508
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_449",
+      "label": 1,
+      "score": 10.430379867553711
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_513",
+      "label": 1,
+      "score": 11.25851821899414
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_116",
+      "label": 1,
+      "score": 4.027554512023926
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_139",
+      "label": 1,
+      "score": -8.570281982421875
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_288",
+      "label": 1,
+      "score": 2.133995532989502
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_329",
+      "label": 1,
+      "score": 0.3233746588230133
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_463",
+      "label": 1,
+      "score": 2.0392980575561523
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_663",
+      "label": 1,
+      "score": 3.8042829036712646
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_139",
+      "label": 1,
+      "score": 7.97410774230957
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_249",
+      "label": 1,
+      "score": 8.197044372558594
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_301",
+      "label": 1,
+      "score": 4.849457740783691
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_461",
+      "label": 1,
+      "score": 6.211826801300049
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_472",
+      "label": 1,
+      "score": 2.0749876499176025
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_671",
+      "label": 1,
+      "score": 1.523209571838379
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_248",
+      "label": 1,
+      "score": 0.6977271437644958
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_274",
+      "label": 1,
+      "score": 15.111345291137695
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_311",
+      "label": 1,
+      "score": 1.7164571285247803
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_471",
+      "label": 1,
+      "score": 13.788588523864746
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_489",
+      "label": 1,
+      "score": -3.8530209064483643
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_703",
+      "label": 1,
+      "score": 12.49018669128418
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_10",
+      "label": 0,
+      "score": -7.950899600982666
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_262",
+      "label": 0,
+      "score": -9.132325172424316
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_317",
+      "label": 0,
+      "score": -6.70682430267334
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_106",
+      "label": 0,
+      "score": -15.16873550415039
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_271",
+      "label": 0,
+      "score": -11.388973236083984
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_448",
+      "label": 0,
+      "score": -13.652433395385742
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_114",
+      "label": 0,
+      "score": -18.68055534362793
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_28",
+      "label": 0,
+      "score": -17.031089782714844
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_463",
+      "label": 0,
+      "score": -17.038890838623047
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_13",
+      "label": 0,
+      "score": -14.732924461364746
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_300",
+      "label": 0,
+      "score": -14.732444763183594
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_472",
+      "label": 0,
+      "score": -12.615217208862305
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_202",
+      "label": 0,
+      "score": -9.830906867980957
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_307",
+      "label": 0,
+      "score": -10.831537246704102
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_489",
+      "label": 0,
+      "score": -10.25115966796875
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_10",
+      "label": 0,
+      "score": -16.648813247680664
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_262",
+      "label": 0,
+      "score": -18.337932586669922
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_317",
+      "label": 0,
+      "score": -19.501235961914062
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_106",
+      "label": 0,
+      "score": -6.995247840881348
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_271",
+      "label": 0,
+      "score": -13.021881103515625
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_448",
+      "label": 0,
+      "score": -17.427791595458984
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_114",
+      "label": 0,
+      "score": -21.06359100341797
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_28",
+      "label": 0,
+      "score": -17.66969871520996
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_463",
+      "label": 0,
+      "score": -18.846508026123047
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_13",
+      "label": 0,
+      "score": -20.873611450195312
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_300",
+      "label": 0,
+      "score": -16.383220672607422
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_472",
+      "label": 0,
+      "score": -22.81454849243164
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_202",
+      "label": 0,
+      "score": -16.440467834472656
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_307",
+      "label": 0,
+      "score": -12.92924976348877
+    },
+    {
+      "variant": "B",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_489",
+      "label": 0,
+      "score": -6.1433563232421875
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_11_10",
+      "label": 1,
+      "score": 3.99277400970459
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_11_102",
+      "label": 1,
+      "score": 3.218363046646118
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_11_264",
+      "label": 1,
+      "score": 1.2715792655944824
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_11_298",
+      "label": 1,
+      "score": -1.2752054929733276
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_11_328",
+      "label": 1,
+      "score": -0.5267820358276367
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_11_505",
+      "label": 1,
+      "score": 4.472540855407715
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_12_110",
+      "label": 1,
+      "score": 7.627108097076416
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_12_111",
+      "label": 1,
+      "score": 7.997852802276611
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_12_272",
+      "label": 1,
+      "score": 8.096771240234375
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_12_313",
+      "label": 1,
+      "score": 10.724006652832031
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_12_449",
+      "label": 1,
+      "score": 8.883675575256348
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_12_513",
+      "label": 1,
+      "score": 10.514028549194336
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_13_116",
+      "label": 1,
+      "score": 5.144330024719238
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_13_139",
+      "label": 1,
+      "score": -7.6451735496521
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_13_288",
+      "label": 1,
+      "score": -1.483405351638794
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_13_329",
+      "label": 1,
+      "score": 0.17508576810359955
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_13_463",
+      "label": 1,
+      "score": 2.1472601890563965
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_13_663",
+      "label": 1,
+      "score": 3.819572925567627
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_14_139",
+      "label": 1,
+      "score": 4.720857620239258
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_14_249",
+      "label": 1,
+      "score": 4.773881435394287
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_14_301",
+      "label": 1,
+      "score": 1.8249375820159912
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_14_461",
+      "label": 1,
+      "score": 2.7135610580444336
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_14_472",
+      "label": 1,
+      "score": -2.166666030883789
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_14_671",
+      "label": 1,
+      "score": -0.4170002043247223
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_15_248",
+      "label": 1,
+      "score": -0.18251952528953552
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_15_274",
+      "label": 1,
+      "score": 14.951953887939453
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_15_311",
+      "label": 1,
+      "score": 0.5326883792877197
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_15_471",
+      "label": 1,
+      "score": 12.576351165771484
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_15_489",
+      "label": 1,
+      "score": -4.496958255767822
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_15_703",
+      "label": 1,
+      "score": 10.691577911376953
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_10",
+      "label": 0,
+      "score": -10.472610473632812
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_262",
+      "label": 0,
+      "score": -11.716154098510742
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_317",
+      "label": 0,
+      "score": -10.238871574401855
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_106",
+      "label": 0,
+      "score": -17.348705291748047
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_271",
+      "label": 0,
+      "score": -10.671199798583984
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_448",
+      "label": 0,
+      "score": -14.885957717895508
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_114",
+      "label": 0,
+      "score": -19.108078002929688
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_28",
+      "label": 0,
+      "score": -18.067123413085938
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_463",
+      "label": 0,
+      "score": -17.8035888671875
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_13",
+      "label": 0,
+      "score": -16.029420852661133
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_300",
+      "label": 0,
+      "score": -14.849203109741211
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_472",
+      "label": 0,
+      "score": -16.13903045654297
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_202",
+      "label": 0,
+      "score": -10.119989395141602
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_307",
+      "label": 0,
+      "score": -10.871891021728516
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_489",
+      "label": 0,
+      "score": -11.631341934204102
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_10",
+      "label": 0,
+      "score": -17.04353904724121
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_262",
+      "label": 0,
+      "score": -19.451831817626953
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_317",
+      "label": 0,
+      "score": -19.161884307861328
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_106",
+      "label": 0,
+      "score": -8.64137077331543
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_271",
+      "label": 0,
+      "score": -13.779950141906738
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_448",
+      "label": 0,
+      "score": -20.453433990478516
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_114",
+      "label": 0,
+      "score": -21.20132827758789
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_28",
+      "label": 0,
+      "score": -19.073184967041016
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_463",
+      "label": 0,
+      "score": -14.593953132629395
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_13",
+      "label": 0,
+      "score": -20.789268493652344
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_300",
+      "label": 0,
+      "score": -14.65090560913086
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_472",
+      "label": 0,
+      "score": -22.450571060180664
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_202",
+      "label": 0,
+      "score": -15.11328125
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_307",
+      "label": 0,
+      "score": -12.525976181030273
+    },
+    {
+      "variant": "B",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_489",
+      "label": 0,
+      "score": -8.055295944213867
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_11_10",
+      "label": 1,
+      "score": 4.016201972961426
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_11_102",
+      "label": 1,
+      "score": 6.609375953674316
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_11_264",
+      "label": 1,
+      "score": 5.692071914672852
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_11_298",
+      "label": 1,
+      "score": 2.8695874214172363
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_11_328",
+      "label": 1,
+      "score": 1.2351576089859009
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_11_505",
+      "label": 1,
+      "score": 4.996750354766846
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_12_110",
+      "label": 1,
+      "score": 7.867650032043457
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_12_111",
+      "label": 1,
+      "score": 7.480190277099609
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_12_272",
+      "label": 1,
+      "score": 8.803322792053223
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_12_313",
+      "label": 1,
+      "score": 10.962672233581543
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_12_449",
+      "label": 1,
+      "score": 9.248579025268555
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_12_513",
+      "label": 1,
+      "score": 10.557666778564453
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_13_116",
+      "label": 1,
+      "score": 5.984532356262207
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_13_139",
+      "label": 1,
+      "score": -7.4851579666137695
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_13_288",
+      "label": 1,
+      "score": -0.09335988759994507
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_13_329",
+      "label": 1,
+      "score": -1.7339063882827759
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_13_463",
+      "label": 1,
+      "score": 4.654109001159668
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_13_663",
+      "label": 1,
+      "score": 2.9849884510040283
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_14_139",
+      "label": 1,
+      "score": 7.434621810913086
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_14_249",
+      "label": 1,
+      "score": 5.553253173828125
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_14_301",
+      "label": 1,
+      "score": 4.905478477478027
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_14_461",
+      "label": 1,
+      "score": 3.7824721336364746
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_14_472",
+      "label": 1,
+      "score": 0.7551909685134888
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_14_671",
+      "label": 1,
+      "score": -0.6078320741653442
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_15_248",
+      "label": 1,
+      "score": 1.5733866691589355
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_15_274",
+      "label": 1,
+      "score": 14.833006858825684
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_15_311",
+      "label": 1,
+      "score": 3.085084915161133
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_15_471",
+      "label": 1,
+      "score": 13.774154663085938
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_15_489",
+      "label": 1,
+      "score": -0.9965372085571289
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Bonafide_Speaker_15_703",
+      "label": 1,
+      "score": 12.711479187011719
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_10",
+      "label": 0,
+      "score": -7.792262554168701
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_262",
+      "label": 0,
+      "score": -8.704458236694336
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_317",
+      "label": 0,
+      "score": -6.164130687713623
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_106",
+      "label": 0,
+      "score": -14.867847442626953
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_271",
+      "label": 0,
+      "score": -9.92007827758789
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_448",
+      "label": 0,
+      "score": -12.987764358520508
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_114",
+      "label": 0,
+      "score": -18.767501831054688
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_28",
+      "label": 0,
+      "score": -16.545507431030273
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_463",
+      "label": 0,
+      "score": -16.177339553833008
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_13",
+      "label": 0,
+      "score": -13.354096412658691
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_300",
+      "label": 0,
+      "score": -13.1256103515625
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_472",
+      "label": 0,
+      "score": -13.662734985351562
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_202",
+      "label": 0,
+      "score": -6.006411552429199
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_307",
+      "label": 0,
+      "score": -9.018016815185547
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_489",
+      "label": 0,
+      "score": -8.219846725463867
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_10",
+      "label": 0,
+      "score": -17.816715240478516
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_262",
+      "label": 0,
+      "score": -18.40034294128418
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_317",
+      "label": 0,
+      "score": -18.100502014160156
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_106",
+      "label": 0,
+      "score": -8.502540588378906
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_271",
+      "label": 0,
+      "score": -12.51351261138916
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_448",
+      "label": 0,
+      "score": -16.716876983642578
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_114",
+      "label": 0,
+      "score": -20.120254516601562
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_28",
+      "label": 0,
+      "score": -19.172191619873047
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_463",
+      "label": 0,
+      "score": -18.348691940307617
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_13",
+      "label": 0,
+      "score": -21.465980529785156
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_300",
+      "label": 0,
+      "score": -15.091744422912598
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_472",
+      "label": 0,
+      "score": -22.041316986083984
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_202",
+      "label": 0,
+      "score": -15.798378944396973
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_307",
+      "label": 0,
+      "score": -11.93330192565918
+    },
+    {
+      "variant": "C",
+      "condition": "clean",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_489",
+      "label": 0,
+      "score": -6.725841045379639
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_10",
+      "label": 1,
+      "score": 2.9997777938842773
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_102",
+      "label": 1,
+      "score": 4.750370979309082
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_264",
+      "label": 1,
+      "score": 2.4859421253204346
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_298",
+      "label": 1,
+      "score": -2.7677783966064453
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_328",
+      "label": 1,
+      "score": -0.5910136699676514
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_505",
+      "label": 1,
+      "score": 4.599937438964844
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_110",
+      "label": 1,
+      "score": 6.596263408660889
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_111",
+      "label": 1,
+      "score": 7.349620819091797
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_272",
+      "label": 1,
+      "score": 7.563477993011475
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_313",
+      "label": 1,
+      "score": 9.51622200012207
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_449",
+      "label": 1,
+      "score": 7.691555023193359
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_513",
+      "label": 1,
+      "score": 9.182916641235352
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_116",
+      "label": 1,
+      "score": 5.646405220031738
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_139",
+      "label": 1,
+      "score": -8.089008331298828
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_288",
+      "label": 1,
+      "score": -1.3511102199554443
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_329",
+      "label": 1,
+      "score": -2.9776296615600586
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_463",
+      "label": 1,
+      "score": 3.9542460441589355
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_663",
+      "label": 1,
+      "score": 1.4888719320297241
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_139",
+      "label": 1,
+      "score": 5.136814594268799
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_249",
+      "label": 1,
+      "score": 4.290366172790527
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_301",
+      "label": 1,
+      "score": 4.327834129333496
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_461",
+      "label": 1,
+      "score": 1.0069637298583984
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_472",
+      "label": 1,
+      "score": -2.3337669372558594
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_671",
+      "label": 1,
+      "score": -2.0569710731506348
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_248",
+      "label": 1,
+      "score": 0.27500492334365845
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_274",
+      "label": 1,
+      "score": 14.038796424865723
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_311",
+      "label": 1,
+      "score": 1.4857726097106934
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_471",
+      "label": 1,
+      "score": 13.261180877685547
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_489",
+      "label": 1,
+      "score": -2.922146797180176
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_703",
+      "label": 1,
+      "score": 11.96335220336914
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_10",
+      "label": 0,
+      "score": -9.101112365722656
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_262",
+      "label": 0,
+      "score": -13.874582290649414
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_317",
+      "label": 0,
+      "score": -8.627252578735352
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_106",
+      "label": 0,
+      "score": -15.956035614013672
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_271",
+      "label": 0,
+      "score": -8.526352882385254
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_448",
+      "label": 0,
+      "score": -12.85560417175293
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_114",
+      "label": 0,
+      "score": -18.0948486328125
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_28",
+      "label": 0,
+      "score": -17.510025024414062
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_463",
+      "label": 0,
+      "score": -18.520015716552734
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_13",
+      "label": 0,
+      "score": -16.26844596862793
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_300",
+      "label": 0,
+      "score": -14.795852661132812
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_472",
+      "label": 0,
+      "score": -14.736213684082031
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_202",
+      "label": 0,
+      "score": -7.807396411895752
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_307",
+      "label": 0,
+      "score": -8.969034194946289
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_489",
+      "label": 0,
+      "score": -11.68973159790039
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_10",
+      "label": 0,
+      "score": -18.128124237060547
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_262",
+      "label": 0,
+      "score": -18.718233108520508
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_317",
+      "label": 0,
+      "score": -18.09105682373047
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_106",
+      "label": 0,
+      "score": -7.700717449188232
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_271",
+      "label": 0,
+      "score": -10.31608772277832
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_448",
+      "label": 0,
+      "score": -21.492040634155273
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_114",
+      "label": 0,
+      "score": -20.469722747802734
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_28",
+      "label": 0,
+      "score": -16.76669692993164
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_463",
+      "label": 0,
+      "score": -10.816866874694824
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_13",
+      "label": 0,
+      "score": -21.63048553466797
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_300",
+      "label": 0,
+      "score": -13.631609916687012
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_472",
+      "label": 0,
+      "score": -21.980224609375
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_202",
+      "label": 0,
+      "score": -15.590770721435547
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_307",
+      "label": 0,
+      "score": -11.996185302734375
+    },
+    {
+      "variant": "C",
+      "condition": "opus-12k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_489",
+      "label": 0,
+      "score": -7.1113481521606445
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_10",
+      "label": 1,
+      "score": 3.107135772705078
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_102",
+      "label": 1,
+      "score": 4.759448528289795
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_264",
+      "label": 1,
+      "score": 1.1624212265014648
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_298",
+      "label": 1,
+      "score": -1.7142055034637451
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_328",
+      "label": 1,
+      "score": -0.3714931607246399
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_505",
+      "label": 1,
+      "score": 3.7651681900024414
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_110",
+      "label": 1,
+      "score": 7.022087097167969
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_111",
+      "label": 1,
+      "score": 7.118934631347656
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_272",
+      "label": 1,
+      "score": 8.02613353729248
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_313",
+      "label": 1,
+      "score": 9.934844970703125
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_449",
+      "label": 1,
+      "score": 8.105417251586914
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_513",
+      "label": 1,
+      "score": 9.10123348236084
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_116",
+      "label": 1,
+      "score": 6.338632583618164
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_139",
+      "label": 1,
+      "score": -9.072361946105957
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_288",
+      "label": 1,
+      "score": -2.160268783569336
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_329",
+      "label": 1,
+      "score": -1.5043541193008423
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_463",
+      "label": 1,
+      "score": 3.6812124252319336
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_663",
+      "label": 1,
+      "score": 2.5261785984039307
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_139",
+      "label": 1,
+      "score": 6.500820159912109
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_249",
+      "label": 1,
+      "score": 3.481950283050537
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_301",
+      "label": 1,
+      "score": 4.477751731872559
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_461",
+      "label": 1,
+      "score": 1.8151936531066895
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_472",
+      "label": 1,
+      "score": -1.9250727891921997
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_671",
+      "label": 1,
+      "score": -2.2345263957977295
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_248",
+      "label": 1,
+      "score": 1.2749311923980713
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_274",
+      "label": 1,
+      "score": 14.117754936218262
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_311",
+      "label": 1,
+      "score": -0.11420311778783798
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_471",
+      "label": 1,
+      "score": 13.085988998413086
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_489",
+      "label": 1,
+      "score": -1.734856128692627
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_703",
+      "label": 1,
+      "score": 11.618892669677734
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_10",
+      "label": 0,
+      "score": -7.912476539611816
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_262",
+      "label": 0,
+      "score": -10.416556358337402
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_317",
+      "label": 0,
+      "score": -7.963623046875
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_106",
+      "label": 0,
+      "score": -15.365208625793457
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_271",
+      "label": 0,
+      "score": -9.865703582763672
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_448",
+      "label": 0,
+      "score": -11.781588554382324
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_114",
+      "label": 0,
+      "score": -19.74469757080078
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_28",
+      "label": 0,
+      "score": -16.32825469970703
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_463",
+      "label": 0,
+      "score": -16.356658935546875
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_13",
+      "label": 0,
+      "score": -16.51559829711914
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_300",
+      "label": 0,
+      "score": -13.93830680847168
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_472",
+      "label": 0,
+      "score": -15.528706550598145
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_202",
+      "label": 0,
+      "score": -7.609812259674072
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_307",
+      "label": 0,
+      "score": -10.548639297485352
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_489",
+      "label": 0,
+      "score": -10.070674896240234
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_10",
+      "label": 0,
+      "score": -16.907604217529297
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_262",
+      "label": 0,
+      "score": -19.4195556640625
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_317",
+      "label": 0,
+      "score": -17.129291534423828
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_106",
+      "label": 0,
+      "score": -8.485794067382812
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_271",
+      "label": 0,
+      "score": -12.30213737487793
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_448",
+      "label": 0,
+      "score": -18.364168167114258
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_114",
+      "label": 0,
+      "score": -21.138057708740234
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_28",
+      "label": 0,
+      "score": -19.591670989990234
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_463",
+      "label": 0,
+      "score": -14.992390632629395
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_13",
+      "label": 0,
+      "score": -21.019393920898438
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_300",
+      "label": 0,
+      "score": -15.253965377807617
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_472",
+      "label": 0,
+      "score": -22.064029693603516
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_202",
+      "label": 0,
+      "score": -15.463813781738281
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_307",
+      "label": 0,
+      "score": -10.60690689086914
+    },
+    {
+      "variant": "C",
+      "condition": "opus-16k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_489",
+      "label": 0,
+      "score": -6.96115255355835
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_10",
+      "label": 1,
+      "score": 3.0339887142181396
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_102",
+      "label": 1,
+      "score": 8.208955764770508
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_264",
+      "label": 1,
+      "score": 5.70643424987793
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_298",
+      "label": 1,
+      "score": 0.4022344946861267
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_328",
+      "label": 1,
+      "score": 1.8488197326660156
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_11_505",
+      "label": 1,
+      "score": 5.125470161437988
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_110",
+      "label": 1,
+      "score": 7.625828742980957
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_111",
+      "label": 1,
+      "score": 7.652966022491455
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_272",
+      "label": 1,
+      "score": 8.771453857421875
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_313",
+      "label": 1,
+      "score": 11.734973907470703
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_449",
+      "label": 1,
+      "score": 9.237266540527344
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_12_513",
+      "label": 1,
+      "score": 10.327705383300781
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_116",
+      "label": 1,
+      "score": 4.293404579162598
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_139",
+      "label": 1,
+      "score": -8.61121654510498
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_288",
+      "label": 1,
+      "score": 0.03538388013839722
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_329",
+      "label": 1,
+      "score": -1.9626940488815308
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_463",
+      "label": 1,
+      "score": 3.1764492988586426
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_13_663",
+      "label": 1,
+      "score": 1.236842155456543
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_139",
+      "label": 1,
+      "score": 6.928582668304443
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_249",
+      "label": 1,
+      "score": 5.370575904846191
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_301",
+      "label": 1,
+      "score": 5.797701835632324
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_461",
+      "label": 1,
+      "score": 3.1500110626220703
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_472",
+      "label": 1,
+      "score": 0.12669843435287476
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_14_671",
+      "label": 1,
+      "score": -0.05530615895986557
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_248",
+      "label": 1,
+      "score": 0.16596895456314087
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_274",
+      "label": 1,
+      "score": 14.866914749145508
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_311",
+      "label": 1,
+      "score": 2.0601470470428467
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_471",
+      "label": 1,
+      "score": 13.921028137207031
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_489",
+      "label": 1,
+      "score": -2.793933868408203
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Bonafide_Speaker_15_703",
+      "label": 1,
+      "score": 12.440279006958008
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_10",
+      "label": 0,
+      "score": -8.337333679199219
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_262",
+      "label": 0,
+      "score": -9.314685821533203
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_317",
+      "label": 0,
+      "score": -6.944894790649414
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_106",
+      "label": 0,
+      "score": -14.728673934936523
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_271",
+      "label": 0,
+      "score": -10.00501537322998
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_448",
+      "label": 0,
+      "score": -12.500526428222656
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_114",
+      "label": 0,
+      "score": -19.04349136352539
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_28",
+      "label": 0,
+      "score": -16.56285285949707
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_463",
+      "label": 0,
+      "score": -17.489818572998047
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_13",
+      "label": 0,
+      "score": -14.791460990905762
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_300",
+      "label": 0,
+      "score": -14.076850891113281
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_472",
+      "label": 0,
+      "score": -12.987186431884766
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_202",
+      "label": 0,
+      "score": -7.766066551208496
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_307",
+      "label": 0,
+      "score": -8.433572769165039
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_489",
+      "label": 0,
+      "score": -9.01736068725586
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_10",
+      "label": 0,
+      "score": -16.620718002319336
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_262",
+      "label": 0,
+      "score": -18.882888793945312
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_317",
+      "label": 0,
+      "score": -18.835933685302734
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_106",
+      "label": 0,
+      "score": -5.524320602416992
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_271",
+      "label": 0,
+      "score": -11.527034759521484
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_448",
+      "label": 0,
+      "score": -16.46825408935547
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_114",
+      "label": 0,
+      "score": -20.987794876098633
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_28",
+      "label": 0,
+      "score": -18.291919708251953
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_463",
+      "label": 0,
+      "score": -18.26437759399414
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_13",
+      "label": 0,
+      "score": -21.123878479003906
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_300",
+      "label": 0,
+      "score": -15.126937866210938
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_472",
+      "label": 0,
+      "score": -22.660491943359375
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_202",
+      "label": 0,
+      "score": -15.520170211791992
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_307",
+      "label": 0,
+      "score": -12.468890190124512
+    },
+    {
+      "variant": "C",
+      "condition": "aac-32k",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_489",
+      "label": 0,
+      "score": -5.780196666717529
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_11_10",
+      "label": 1,
+      "score": 3.6816153526306152
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_11_102",
+      "label": 1,
+      "score": 4.227327823638916
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_11_264",
+      "label": 1,
+      "score": -0.40725868940353394
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_11_298",
+      "label": 1,
+      "score": -4.7350077629089355
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_11_328",
+      "label": 1,
+      "score": 1.122802495956421
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_11_505",
+      "label": 1,
+      "score": 2.267404556274414
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_12_110",
+      "label": 1,
+      "score": 6.08521842956543
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_12_111",
+      "label": 1,
+      "score": 6.2590861320495605
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_12_272",
+      "label": 1,
+      "score": 6.992465496063232
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_12_313",
+      "label": 1,
+      "score": 9.38326644897461
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_12_449",
+      "label": 1,
+      "score": 7.886940002441406
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_12_513",
+      "label": 1,
+      "score": 10.021217346191406
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_13_116",
+      "label": 1,
+      "score": 4.75345516204834
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_13_139",
+      "label": 1,
+      "score": -8.03386116027832
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_13_288",
+      "label": 1,
+      "score": -3.739664077758789
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_13_329",
+      "label": 1,
+      "score": -1.6811015605926514
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_13_463",
+      "label": 1,
+      "score": 1.6631792783737183
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_13_663",
+      "label": 1,
+      "score": 1.4695690870285034
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_14_139",
+      "label": 1,
+      "score": 3.2030155658721924
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_14_249",
+      "label": 1,
+      "score": 2.5391018390655518
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_14_301",
+      "label": 1,
+      "score": 3.1434080600738525
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_14_461",
+      "label": 1,
+      "score": -0.23347151279449463
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_14_472",
+      "label": 1,
+      "score": -3.082111120223999
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_14_671",
+      "label": 1,
+      "score": -2.681746006011963
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_15_248",
+      "label": 1,
+      "score": -0.5690509080886841
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_15_274",
+      "label": 1,
+      "score": 14.370412826538086
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_15_311",
+      "label": 1,
+      "score": -0.42065542936325073
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_15_471",
+      "label": 1,
+      "score": 12.710302352905273
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_15_489",
+      "label": 1,
+      "score": -3.5068483352661133
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Bonafide_Speaker_15_703",
+      "label": 1,
+      "score": 10.755508422851562
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_10",
+      "label": 0,
+      "score": -9.98878288269043
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_262",
+      "label": 0,
+      "score": -12.354253768920898
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_11_317",
+      "label": 0,
+      "score": -10.927864074707031
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_106",
+      "label": 0,
+      "score": -16.69253158569336
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_271",
+      "label": 0,
+      "score": -9.251068115234375
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_12_448",
+      "label": 0,
+      "score": -13.106289863586426
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_114",
+      "label": 0,
+      "score": -19.86544418334961
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_28",
+      "label": 0,
+      "score": -17.41642951965332
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_13_463",
+      "label": 0,
+      "score": -18.21565055847168
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_13",
+      "label": 0,
+      "score": -16.529767990112305
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_300",
+      "label": 0,
+      "score": -15.521592140197754
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_14_472",
+      "label": 0,
+      "score": -17.310806274414062
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_202",
+      "label": 0,
+      "score": -8.48937702178955
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_307",
+      "label": 0,
+      "score": -9.672672271728516
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_TTS_Speaker_15_489",
+      "label": 0,
+      "score": -11.338340759277344
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_10",
+      "label": 0,
+      "score": -18.057939529418945
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_262",
+      "label": 0,
+      "score": -19.39378547668457
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_11_317",
+      "label": 0,
+      "score": -18.084186553955078
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_106",
+      "label": 0,
+      "score": -8.531373977661133
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_271",
+      "label": 0,
+      "score": -12.639495849609375
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_12_448",
+      "label": 0,
+      "score": -20.338918685913086
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_114",
+      "label": 0,
+      "score": -21.62652587890625
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_28",
+      "label": 0,
+      "score": -18.809043884277344
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_13_463",
+      "label": 0,
+      "score": -13.480920791625977
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_13",
+      "label": 0,
+      "score": -20.536928176879883
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_300",
+      "label": 0,
+      "score": -14.585671424865723
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_14_472",
+      "label": 0,
+      "score": -22.511810302734375
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_202",
+      "label": 0,
+      "score": -15.628809928894043
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_307",
+      "label": 0,
+      "score": -11.567595481872559
+    },
+    {
+      "variant": "C",
+      "condition": "multihop-2x",
+      "sample_id": "FTTest_Spoofed_Tacotron_Speaker_15_489",
+      "label": 0,
+      "score": -7.433982849121094
+    }
+  ]
+}

@@ -9,3 +9,6 @@ wheels/
 # Virtual environments
 .venv
 models/
+
+# Experiment data caches (downloaded + transcoded audio)
+data_cache/

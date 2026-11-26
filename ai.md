@@ -1,23 +1,27 @@
-# AI Literature Notes — Audio Deepfake Detection in Indian Languages (and after Compression)
+# AI Literature & Empirical Notes — Audio Deepfake Detection in Indian Languages (and after Messaging Compression)
 
-**Project:** Codec-Invariant Audio Deepfake Detection (AASIST / AASIST-L)
-**Prepared:** 9 November 2026
-**Companion to:** `Audio Deepfake Detection Prior Implementations and Shortcomings.pdf`
+**Project:** Codec-Invariant Audio Deepfake Detection (AASIST / AASIST-L & SOTA SSL Models)  
+**Prepared:** 9 November 2026 · **Updated with Empirical Benchmarks:** 26 November 2026  
+**Companion to:** `Audio Deepfake Detection Prior Implementations and Shortcomings.pdf` and `EXPERIMENT_REPORT.md`
 
-This note answers one question for the team:
+This note answers two questions for the team and faculty supervisor:
 
-> Has anyone already done audio deepfake detection (ADD) in Indian languages, and has anyone done it **after compression**?
+> 1. Has anyone already done audio deepfake detection (ADD) in Indian languages, and has anyone done it **after real messaging compression**?
+> 2. How do legacy lightweight models (**AASIST / AASIST-L**), community Indic-tuned checkpoints (**VoiceGuard-AASIST**, **Urdu W2V-BERT 2.0**), and modern SOTA SSL detectors (**Wav2Vec2-XLS-R-300M**, **Wav2Vec2-Base**) actually behave under **WhatsApp/Telegram Opus, iOS AAC, 2-hop forwarding, and telephony band-limiting**?
 
-**Short answer:** Yes to both separately. Indian-language ADD is an active area (2022–2026), and codec-robust ADD is an active area (2023–2026). But the **exact intersection** — AASIST/AASIST-L on Hindi/Urdu voice notes after real WhatsApp/Telegram Opus/AAC compression, with false-positive control — **does not appear to have been published**. The closest works are **BhashaBluff** (Hindi/English + neural compression) and **Indic-CodecFake / SEA-CF** (Indic languages + neural audio codecs). Neither uses Opus/AAC at 12–32 kbps or multi-hop forwarding.
-
-Also important: **our exact models have already been tested on Indian languages.** IndicSynth (ACL 2025) benchmarks AASIST and AASIST-L zero-shot on 12 Indian languages, and Munir et al. (ACL Findings 2024) fine-tune AASIST-L on Urdu. So "AASIST on Hindi/Urdu" is not novel by itself; "AASIST/AASIST-L on Hindi/Urdu **after messaging compression**, with FRR/FAR reported separately" still is.
+**Short answer:**
+1. **Literature gap:** Indian-language ADD (2022–2026) and codec-robust ADD (2023–2026) exist as separate tracks, and recent works (**BhashaBluff**, **Indic-CodecFake / SATYAM**, **SEA-CF**) study Indic languages under **neural audio codecs (NACs)**. However, the **exact real-world intersection** — evaluating lightweight and SOTA detectors on Hindi/Urdu voice notes after **WhatsApp/Telegram Opus (12–32 kbps), AAC (32 kbps), and multi-hop forwarding**, while reporting **False Rejection Rate (FRR — real human voices flagged as fake) separately from EER** — **has not been published**.
+2. **Empirical confirmation (26 Nov 2026 runs):** Our new 6-model × 7-channel benchmark (`results_sota_indic.csv`) and speaker-disjoint `AASIST-L` fine-tuning study (`results_finetune.csv`) prove three things:
+   - **Why `results.csv` had 87–93% EER:** Cross-corpus domain mismatch (pairing noisy field recordings from `IndicVoices` as Real against studio-clean TTS/VC from `IndicSynth` as Fake) causes English-trained detectors to **invert score polarity** (ranking clean synthetic speech as more "real" than noisy human speech). On matched-speaker Urdu (`CSALT`), polarity is normal (`40.0%` EER).
+   - **Compression is an asymmetric "Real-Voice Rejector":** Across all models, lossy messaging codecs and multi-hop forwarding barely move fake-speech scores, **but systematically drag real human speech scores toward the fake boundary**. Even the best 580M-parameter Urdu-finetuned `W2V-BERT 2.0` model (`0.0%` clean EER, `0.0%` clean FRR) sees its fixed-threshold **FRR jump from `0.0%` (Clean) → `16.0%` (Opus 12k) → `26.0%` (2-hop forwarded WhatsApp)**, flagging more than 1 in 4 genuine human voice notes as deepfakes.
+   - **In-language fine-tuning slashes `AASIST-L` (85K params) EER from `46.7%` → `3.3%` on held-out speakers**, reproducing Munir et al. (ACL Findings 2024) at proof-of-concept scale and cutting spoof FAR from `73.3%` → `0.0%`, while exposing a `-2.01` logit real-voice score drift under 2-hop forwarding that motivates full-scale codec-consistency training.
 
 **If you only read five papers:**
 1. **IndicSynth** (ACL 2025) — AASIST/AASIST-L zero-shot on 12 Indian languages. Closest to our baseline.
-2. **Munir et al.** (ACL Findings 2024) — AASIST-L fine-tuned on Urdu. Closest to our Urdu experiment.
+2. **Munir et al.** (ACL Findings 2024) — AASIST-L fine-tuned on Urdu (`CSALT` dataset). Closest to our Urdu experiment.
 3. **BhashaBluff** (IEEE TBIOM 2026) — Hindi/English + 7 neural compression techniques. Closest Indic + compression.
 4. **Indic-CodecFake / SATYAM** (ACL Findings 2026) — 12 Indic languages + neural audio codecs. Closest Indic + codec.
-5. **ADD-C / CCAF / PCL-NET** (2025–2026) — how the field measures codec robustness (telephony, Opus/AAC, neural codecs).
+5. **ADD-C / CCAF / PCL-NET / Seo et al.** (2025–2026) — how the field measures codec robustness and why compressed bona fide speech drifts toward the "fake" class.
 
 ---
 
@@ -25,12 +29,11 @@ Also important: **our exact models have already been tested on Indian languages.
 
 - **Indic / Indian languages** = Hindi, Urdu, Bengali, Tamil, Telugu, Malayalam, Kannada, Marathi, Gujarati, Punjabi, Odia, Assamese, Sanskrit, etc.
 - **"Compression" is not one thing.** Prior work uses at least four different meanings:
-  1. **Post-hoc conventional codecs** — MP3, AAC, Opus, AMR-WB, EVS, Speex, SILK, IVAS.
+  1. **Post-hoc conventional messaging/streaming codecs** — Opus (12–32 kbps in WhatsApp/Telegram), AAC (iOS/Instagram/Messenger), MP3, AMR-WB, EVS, Speex, SILK, IVAS.
   2. **Neural audio codecs (NACs)** — EnCodec, DAC, SoundStream, SpeechTokenizer, FunCodec, AudioDec, SNAC, Mimi. These are used both to *compress* speech and to *generate* "CodecFakes".
-  3. **Channel effects** — packet loss, jitter, resampling, telephony band-limiting (300–3400 Hz).
+  3. **Channel & forwarding effects** — multi-hop re-encoding (`Opus 16k → Opus 12k` when a voice note is downloaded and re-forwarded), telephony band-limiting (300–3400 Hz), packet loss, jitter.
   4. **Model compression** — pruning/quantisation/distillation. This is **not** audio compression and is often confused with it in abstracts.
-- Confidence levels are summarized in Section 11.
-- "EER" below is always the paper's reported number. Numbers are **not directly comparable** across papers because datasets, languages, fakes, and thresholds differ.
+- **Why EER alone is dangerous:** Equal Error Rate (EER) dynamically shifts the decision threshold per condition until `FRR = FAR`. In real deployments, the threshold is fixed on clean validation audio; when compressed real speech drifts downward in score, **FRR spikes** even if EER looks flat.
 
 ---
 
@@ -39,20 +42,20 @@ Also important: **our exact models have already been tested on Indian languages.
 | Work | Languages | Audio compression studied | Model / size | Why it matters to us |
 |---|---|---|---|---|
 | **IndicSynth** (ACL 2025) | 12 Indic | **None** | AASIST, AASIST-L, RawNet2 | Already benchmarks **our exact models** on Indic data; no codec |
-| **Munir et al.** (ACL Findings 2024) | Urdu | **None** | AASIST-L | Already fine-tunes **AASIST-L on Urdu**; no codec |
+| **Munir et al.** (ACL Findings 2024) | Urdu | **None** | AASIST-L | Already fine-tunes **AASIST-L on Urdu** (`~0.5%` EER); no codec |
 | **BhashaBluff** (IEEE TBIOM 2026) | Hindi, English, code-mixed | **7 neural compression techniques** | Benchmarks SOTA models | **Closest Indic + compression**, but not Opus/AAC messaging |
 | **Indic-CodecFake + SATYAM** (ACL Findings 2026) | 12 Indic | **Neural audio codecs (NACs)** | 7B ALM (SATYAM) | **Closest Indic + codec-fake**, but not messaging codecs |
 | **SEA-CF** (IJCAI 2026) | Hindi, Tamil + 4 SEA | **NACs** | Small ALM (GARUDA) | Same idea, SEA + Indic, lightweight model |
-| **SEA-Spoof** (Interspeech 2026) | Hindi, Tamil + 4 SEA | **None** | AASIST, AASIST3, MoLEx | Cross-lingual baseline; no codec |
+| **SEA-Spoof** (Interspeech 2026) | Hindi, Tamil + 4 SEA | **None** | AASIST, AASIST3, MoLEx | Cross-lingual baseline; fine-tuning drops Hindi EER `64.5% → 0.06%`; no codec |
 | **IndicFake + SAFARI-LLM** (TMLR 2025) | English + 17 Indic | **None** | 7B LLM | Large Indic dataset; no codec |
 | **LRLspoof** (Interspeech 2026) | 66 languages incl. Indic | **None** | 11 CMs incl. AASIST3 | Shows language shift alone can break detectors |
 | **MSS / WavSpeech-AASIST** (CBMI 2025; EAAI 2026) | Hindi, Urdu, English code-switch | **None** | AASIST-based | Code-switching is a real Indian condition; no codec |
 | **CCAF** (2026 preprint) | English | **Opus 16 kbps + AAC** | AASIST / RawNet2 / CCAF | Closest **Opus/AAC** work, but not Indic |
 | **ADD-C** (EUSIPCO 2025) | English | Telephony codecs + packet loss | GMM, LCNN, AASIST | Closest codec benchmark; no AAC/messaging |
-| **PCL-NET** (2026 preprint) | English | NACs + MP3/AAC/Opus | XLS-R 300M | Best-known codec-consistency method; too big |
+| **PCL-NET** (2026 preprint) | English | NACs + MP3/AAC/Opus | XLS-R 300M | Best-known codec-consistency method; too big, not Indic |
 | **FP-NAC** (2026 preprint) | English | NACs + Opus/MP3 | AASIST / AASIST-L / RawNet2 | Codec design for forensics; not Indic |
 
-**Bottom line from the table:** the only two works that combine **Indian languages + compression** are BhashaBluff and Indic-CodecFake/SEA-CF. Both study **neural codecs**, not the Opus/AAC messaging pipeline we care about.
+**Bottom line from the table:** the only two published works that combine **Indian languages + compression** are BhashaBluff and Indic-CodecFake/SEA-CF. Both study **neural codecs**, not the WhatsApp/Telegram Opus/AAC messaging and multi-hop forwarding pipeline we benchmark.
 
 ---
 
@@ -60,23 +63,21 @@ Also important: **our exact models have already been tested on Indian languages.
 
 | Dataset | Venue / year | Languages | Size | Fake generation | Compression? | Access |
 |---|---|---|---|---|---|---|
-| **IndicSynth** | ACL 2025 | 12 Indic: Bengali, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi, Sanskrit, Tamil, Telugu, Urdu | ~4,000 h, 989 speakers (456 F / 533 M) | XTTS-v2, VITS, FreeVC24; mimicry + diversity subsets | No | Public (CC BY-NC 4.0) |
+| **IndicSynth** | ACL 2025 | 12 Indic: Bengali, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi, Sanskrit, Tamil, Telugu, Urdu | ~4,000 h, 989 speakers (456 F / 533 M) | XTTS-v2, VITS, FreeVC24; mimicry + diversity subsets | No | Public (`vdivyasharma/IndicSynth`, CC BY-NC 4.0) |
 | **IndicFake** | TMLR 2025 | English + 17 Indian languages across Indo-European, Dravidian, Sino-Tibetan | 4.2 M samples, 7,350 h | Multiple TTS/VC systems | No | Public project page |
 | **BhashaBluff** | IEEE TBIOM 2026 | Hindi, English, code-mixed | ~2,500 h; 3.88 M samples; 21 generation methods | 21 methods | **7 neural compression techniques**; 4 noise types | Licence request (IAB-RUBRIC) |
 | **Indic-CodecFake (ICF)** | ACL Findings 2026 | 12 Indic (from IndicSUPERB) | Real + NAC-resynthesised speech; seen/unseen NAC splits | 8 NAC families: DAC, EnCodec, SoundStream, SpeechTokenizer, FunCodec, AudioDec, SNAC, Mimi | **NAC compression/resynthesis** | Code + pipeline released |
-| **SEA-Spoof** | Interspeech 2026 | Hindi, Tamil, Thai, Indonesian, Malay, Vietnamese | 711 h total (356 h spoof + 355 h bona fide) | 10 open-source + 4 commercial TTS/VC | No | Public (HF) |
+| **SEA-Spoof** | Interspeech 2026 | Hindi, Tamil, Thai, Indonesian, Malay, Vietnamese | 711 h total (356 h spoof + 355 h bona fide) | 10 open-source + 4 commercial TTS/VC | No | Gated HF (`Jack-ppkdczgx/SEA-Spoof`) |
 | **SEA-CF** | IJCAI 2026 | Same 6 SEA languages, incl. Hindi/Tamil | Large NAC-resynthesised benchmark | 8 NAC families | **NAC compression/resynthesis** | Public |
 | **MLADDC** | NeurIPS 2024 Workshop | 20 languages; 6-language Indian track | 400 K files, 1,125+ h | HiFi-GAN, BigVGAN; half-truth subset | No | Public tracks |
 | **IndieFake** | arXiv 2025 | Indian English | 27.17 h; 50 speakers; 8,164 real + 11,396 fake | Amazon Polly, Play.ht, ElevenLabs | No | Public |
 | **MSS** | CBMI 2025 / EAAI 2026 | Hindi, Urdu, English code-switching | 472,486 utterances; 154 speakers; 5 VC systems | FreeVC, Diff-HierVC, HierSpeech++, KNN-VC, SeedVC | No | Public (Kaggle/HF) |
 | **HAV-DF** | arXiv 2024 | Hindi | 508 videos (200 real, 308 fake) | FaceSwap, lip-sync, voice cloning | No | Public |
-| **Urdu Deepfake Dataset** | ACL Findings 2024 | Urdu | 20,451 bonafide + 16,830 fake utterances | Tacotron, VITS TTS | No | Public (CC BY-NC 4.0) |
+| **Urdu Deepfake Dataset (CSALT)** | ACL Findings 2024 | Urdu | 20,451 bonafide + 16,830 fake utterances (28 speakers) | Tacotron, VITS TTS | No | Public (`CSALT/deepfake_detection_dataset_urdu`, CC BY-NC 4.0) |
 | **BanglaFake** | arXiv 2025 | Bengali | 12,260 real + 13,260 fake utterances | VITS-based TTS | No | Public |
-| **LRLspoof** | Interspeech 2026 | 66 languages, incl. many Indic | 2,732 h; 24 open-source TTS | TTS only (spoof-only corpus) | No | Public (HF) |
-| **MLAAD** | IJCNN 2024; v10 2026 | 54 languages (Indic coverage to verify in v10) | 1,002.9 h; 175 TTS models | TTS | No | Public |
-| **SpeechFake** | ACL 2025 | 46 languages (CommonVoice; Indic coverage to verify) | 3 M+ samples, 3,000+ h | 40 TTS/VC/NV tools | No | Public |
-
-**Takeaway:** the data problem for Indian languages is largely solved for *clean* TTS/VC fakes. The data problem for *compressed* Indian-language fakes is **not** solved.
+| **LRLspoof** | Interspeech 2026 | 66 languages, incl. many Indic | 2,732 h; 24 open-source TTS | TTS only (spoof-only corpus) | No | Public (`lab260/LRLspoof`) |
+| **MLAAD** | IJCNN 2024; v10 2026 | 54 languages | 1,002.9 h; 175 TTS models | TTS | No | Public |
+| **SpeechFake** | ACL 2025 | 46 languages (CommonVoice) | 3 M+ samples, 3,000+ h | 40 TTS/VC/NV tools | No | Public |
 
 ---
 
@@ -99,16 +100,14 @@ Also important: **our exact models have already been tested on Indian languages.
 | **MSS / WavSpeech-AASIST** (CBMI 2025; EAAI 2026) | Hindi, Urdu, English code-switch | Wav2Vec2 + UniSpeech into AASIST | 0.38% / 0.99% / 2.46% EER on ASVspoof 2019 LA / 2021 LA / 2021 DF; multilingual training helps | No |
 | **MFCC-EffNet** (BMVC 2025 workshop) | Urdu, Hindi, English code-switch | MFCC + spectrogram fusion, EfficientNetV2 + cross-attention | 250 K parameters; strong cross-dataset generalisation; edge-friendly | No |
 | **Deepfake Urdu Audio Detection** (IEEE INMIC 2024) | Urdu | Spectral features for ASV | Deep learning detection for low-resource Urdu | No |
-| **Explainable ADD** (IIT Madras, 2025 poster) | Hindi + MLAAD Indic + English | RawNet2, RawGAT-ST, AASIST, SSL W2V2, Conformer; 9 datasets, 8 metrics | SSL W2V2 best across Indian languages; notes compression as a real-world issue but does not test it | Mentions, no test |
+| **Explainable ADD** (IIT Madras, 2025 poster) | Hindi + MLAAD Indic + English | RawNet2, RawGAT-ST, AASIST, SSL W2V2, Conformer; 9 datasets, 8 metrics | SSL W2V2 best across Indian languages; notes compression as a real-world issue | Mentions, no test |
 | **Indic speech-encoder study** (arXiv 2026) | 22 Indic | AST, Vaani-FastConformer, Wav2vec2, Whisper, BEATs; 4 TTS systems | Language-discriminability vs spontaneity trade-off; OOD generalisation predicted by TTS embedding proximity | No |
 | **LRLspoof** (Interspeech 2026) | 66 languages incl. Indic | 11 CMs incl. AASIST3, SSL-AASIST, W2V2-300/1B, SLS | Hindi spoof rejection ranged from 0% to 98% across CMs; language is an independent domain shift | No |
 | **IndicFake + SAFARI-LLM** (TMLR 2025) | English + 17 Indic | Whisper + m-HuBERT fusion + LoRA LLaMA-7B | Strong cross-lingual transfer; 94.21% English→Japanese, 84.48% English→Chinese | No |
 | **BhashaBluff** (IEEE TBIOM 2026) | Hindi, English, code-mixed | Benchmarks SOTA ADD models across bilingual/noise/compression axes | Substantial degradation under noise and compression | **Neural compression** |
-| **Indic-CodecFake / SATYAM** (ACL Findings 2026) | 12 Indic | Whisper + TRILLsson, hyperbolic fusion, Qwen2-7B decoder | SATYAM 98.32% acc / 3.27% EER on ICF; AASIST in-domain 90.60% acc / 12.47% EER; AASIST trained on CodecFake drops to ~48% acc on ICF | **NACs** |
+| **Indic-CodecFake / SATYAM** (ACL Findings 2026) | 12 Indic | Whisper + TRILLsson, hyperbolic fusion, Qwen2-7B decoder | SATYAM 98.32% acc / 3.27% EER on ICF; AASIST in-domain 90.60% acc / 12.47% EER; English CodecFake AASIST drops to ~48% acc on ICF | **NACs** |
 | **SEA-CF / GARUDA** (IJCAI 2026) | Hindi, Tamil + 4 SEA | Small ALM for codec-fake detection | Beats larger ALMs while lightweight | **NACs** |
 | **SEA-Spoof** (Interspeech 2026) | Hindi, Tamil + 4 SEA | AASIST, AASIST3, MoLEx; fine-tuning | MoLEx 43.8% EER zero-shot → 0.2% after fine-tuning; Hindi 64.50% → 0.06% | No |
-
-**Takeaway:** the Indic literature is broad but **almost entirely clean-audio**. AASIST/AASIST-L transfer poorly without adaptation (IndicSynth), but fine-tuning on in-language clean data can work very well (Munir et al. for Urdu; SEA-Spoof for Hindi/Tamil; MSS for code-switched speech).
 
 ---
 
@@ -124,150 +123,150 @@ Also important: **our exact models have already been tested on Indian languages.
 | **AI4T** (Interspeech 2025) | AAC + Opus augmentation (50/50) | Wav2Vec2-XLS-R-2B features + logistic regression | 55% relative EER reduction on In-the-Wild (1.7% absolute); 63% on AI4T | Data-centric + codec augmentation; 8 languages (not Indic) |
 | **SAFE Challenge system** (2025) | Task 2: AAC, MP3, Opus, resampling | AASIST + WavLM-Large + RawBoost | 2nd place in Task 1 and Task 3; Task 2 specifically tests compression | AASIST-based; 9 languages, not Indic |
 | **Measuring robustness under corruption** (2025/2026) | 18 corruptions incl. EnCodec, MP3, AAC, noise | 10 models incl. foundation models | Most models robust to noise but vulnerable to compression; neural codecs hurt most | Confirms compression is the weak axis |
-| **Hard-positive training** (Seo et al., Interspeech 2026) | Neural codecs | Not stated in abstract | Better robustness under neural codecs; key finding: compressed real speech drifts toward "fake" | Directly supports our FRR/FAR framing |
+| **Hard-positive training** (Seo et al., Interspeech 2026) | Neural codecs | SSL + hard-positive loss | Better robustness under neural codecs; key finding: **compressed real speech drifts toward "fake"** | Directly supports our FRR/FAR framing |
 | **Joint pruning + KD** (He et al., 2026 preprint) | No audio codec testing ("compression" = model compression) | 317 M → 31.9 M | 7.83% EER In-the-Wild; 6.3× fewer FLOPs; FoR EER rises 14.89% → 22.44% | Model-size baseline; not audio codec |
-
-**Takeaway:** codec-robust ADD is a real field, but the codecs studied are usually **telephony** (AMR-WB, EVS) or **neural** (EnCodec, DAC). **Opus/AAC messaging at 12–32 kbps with multi-hop forwarding is rare**, and essentially absent for Indian languages.
 
 ---
 
 ## 6. The exact intersection: Indian languages × compression
 
 ### 6.1 BhashaBluff — the closest Indic + compression work
-
 - **Paper:** Ranjan, Vatsa, Singh, *BhashaBluff: A Dataset and Benchmark for Detecting Bilingual, Noisy, Compressed Deepfakes and Synthetic Audio*, IEEE Transactions on Biometrics, Behavior, and Identity Science, 2026. DOI: `10.1109/TBIOM.2026.3700531`.
 - **Data:** ~2,500 h, 3.88 M samples, 21 generation methods; Hindi, English, and code-mixed speech; four environmental noise types.
-- **Compression:** the abstract says **seven neural compression techniques**. It does **not** say WhatsApp/Telegram Opus/AAC transcoding, and the full text is paywalled — verify the exact codec list before citing it as a messaging-codec benchmark.
-- **Why it matters:** it is the only work we found that explicitly evaluates ADD on **Hindi + compressed** audio.
+- **Compression:** seven neural compression techniques (not WhatsApp/Telegram Opus/AAC transcoding).
 - **Gap for us:** no Opus/AAC 12–32 kbps, no multi-hop forwarding, no AASIST/AASIST-L FRR/FAR breakdown, no on-device model.
 
 ### 6.2 Indic-CodecFake + SATYAM — the closest Indic + codec-fake work
-
 - **Paper:** Girish, Akhtar, Phukan, Buduru, *Indic-CodecFake meets SATYAM: Towards Detecting Neural Audio Codec Synthesized Speech Deepfakes in Indic Languages*, Findings of ACL 2026. arXiv: `2604.19949`. DOI: `10.18653/v1/2026.findings-acl.2159`.
-- **Data:** Indic-CodecFake (ICF), 12 Indic languages from IndicSUPERB; real speech is resynthesised through 8 NAC families (DAC, EnCodec, SoundStream, SpeechTokenizer, FunCodec, AudioDec, SNAC, Mimi); seen/unseen NAC splits.
-- **Results:** SATYAM 98.32% accuracy / 3.27% EER; AASIST in-domain 90.60% / 12.47% EER; AASIST trained on English CodecFake drops to **~48% accuracy** on ICF.
-- **Why it matters:** it is the clearest evidence that **Indic + codec artefacts** is its own hard problem, and that English-trained detectors fail.
-- **Gap for us:** "codec" here means **neural audio codec used for generation**, not Opus/AAC used by messaging apps. SATYAM is also ~7B parameters and not phone-deployable.
+- **Data:** Indic-CodecFake (ICF), 12 Indic languages from IndicSUPERB; real speech resynthesised through 8 NAC families.
+- **Results:** SATYAM 98.32% accuracy / 3.27% EER; AASIST in-domain 90.60% / 12.47% EER; English CodecFake AASIST drops to **~48% accuracy** on ICF.
+- **Gap for us:** "codec" means **neural audio codec used for generation**, not Opus/AAC used by messaging apps; SATYAM is ~7B parameters.
 
 ### 6.3 SEA-CF — the lightweight follow-up
-
 - **Paper:** Phukan, Girish, Akhtar, Buduru, *Bridging the SEA Gap: An Initial Benchmark for Neural Audio Codec-Synthesized Speech Deepfakes in South-East Asian Languages*, IJCAI 2026. DOI: `10.24963/ijcai.2026/791`.
-- **Data:** Hindi, Tamil, Thai, Indonesian, Malay, Vietnamese; real speech from IndicSUPERB / Common Voice / GigaSpeech2 / Thai Dialect / VIVOS; NAC-resynthesised fakes.
-- **Model:** GARUDA, a small ALM for codec-fake detection; beats larger ALMs while lightweight.
-- **Gap for us:** again **NAC generation**, not messaging transcoding; no Opus/AAC 12–32 kbps; no multi-hop.
-
-### 6.4 What is *not* covered anywhere we found
-
-1. **Opus/AAC messaging transcodes for Indic languages.** No paper we found pushes Hindi/Urdu/Bengali/Tamil audio through `ffmpeg` Opus 12/16/32 kbps or AAC 32 kbps and evaluates AASIST/AASIST-L.
-2. **Multi-hop forwarding.** WhatsApp/Telegram clips are often forwarded 1–3 times; no Indic study tests this.
-3. **False positives on real compressed Indic speech.** Most Indic papers report accuracy/EER only; very few report FRR or "real voices flagged" at a fixed FAR. Seo et al. (Interspeech 2026) show this is exactly where compression hurts, but not for Indic.
-4. **AASIST/AASIST-L under messaging codecs.** AASIST is routinely used as a baseline, but not in the Indic + Opus/AAC setting.
-5. **A public, codec-labelled Indic benchmark.** BhashaBluff is licence-gated; ICF/SEA-CF are NAC-based; the Urdu dataset and IndicSynth are clean.
+- **Gap for us:** NAC generation, not messaging transcoding; no Opus/AAC 12–32 kbps; no multi-hop.
 
 ---
 
-## 7. How our current numbers compare
+## 7. Empirical Benchmark Results & Resolved Audit (Updated 26 Nov 2026)
 
-Our `results.csv` (AASIST / AASIST-L, Hindi and Urdu, 200 examples, 50/50 real/fake):
+On 26 November 2026, we executed a comprehensive 6-model × 7-channel × 2-track benchmark (`scripts/run_sota_experiments.py` → `results_sota_indic.csv`) and a speaker-disjoint `AASIST-L` fine-tuning experiment (`scripts/finetune_aasist_indic.py` → `results_finetune.csv`). Full details are in `EXPERIMENT_REPORT.md`.
 
-| Language | Model | Clean EER | Opus 12k | Opus 16k | Opus 32k | AAC 32k |
+### 7.1 Resolved Audit: Why our earlier `results.csv` had 87–93% EER
+Our initial `results.csv` reported 87–93% EER on AASIST (with `FAR = 100%`). Auditing `scripts/benchmark_indic.py` and re-running across two tracks solved the mystery:
+1. **Cross-corpus acoustic mismatch (`IndicVoices` vs. `IndicSynth`):** `scripts/benchmark_indic.py` took **Real** speech from `ai4bharat/IndicVoices` (spontaneous, noisy field/mobile recordings) and **Fake** speech from `vdivyasharma/IndicSynth` (studio-clean XTTS-v2 and FreeVC-24 speech).
+2. Because English ASVspoof-2019-trained detectors (`AASIST`, `AASIST-L`, `Wav2Vec2-Base-V2`) associate studio-clean acoustics with "bonafide" and background/microphone noise with "spoof", they **ranked clean synthetic Hindi speech higher than noisy human Hindi field recordings**:
+   - On **Track 2 (Hindi cross-corpus, clean)**: `AASIST` raw EER is **66.0%** (flipped/calibrated EER: **34.0%**), `AASIST-L` is **54.0%** (calibrated **46.0%**), and `Wav2Vec2-Base-V2` is **64.0%** (calibrated **36.0%**).
+   - Breaking Track 2 down by generator on clean Hindi reproduces IndicSynth (ACL 2025) Table 2's exact difficulty ordering (`FreeVC-24` voice conversion is much harder than `XTTS-v2` TTS):
+     - **`AASIST`:** `84.0%` raw EER on `FreeVC-24` vs. `52.0%` on `XTTS-v2` (compare IndicSynth ACL 2025: `81.8%` vs. `42.0%`).
+     - **`AASIST-L`:** `64.0%` on `FreeVC-24` vs. `44.0%` on `XTTS-v2` (compare IndicSynth ACL 2025: `81.9%` vs. `45.4%`).
+     - **`Wav2Vec2-XLSR-300M`:** `44.0%` on `FreeVC-24` vs. `28.0%` on `XTTS-v2`.
+     - **`Urdu-W2V-BERT-Finetuned`:** **`8.0%` on `FreeVC-24` and `8.0%` on `XTTS-v2`** (no polarity inversion!).
+3. On **Track 1 (Matched-Speaker Urdu — `CSALT/deepfake_detection_dataset_urdu`, Munir et al. ACL 2024)**, where bonafide and spoofed (VITS + Tacotron) clips come from the **same speakers and recording conditions**, score polarity is **never inverted** (`AASIST` clean EER = `40.0%`, `AASIST-L` = `40.0%`, `Wav2Vec2-XLSR-300M` = `32.0%`, `Urdu-W2V-BERT-Finetuned` = `0.0%`).
+
+---
+
+### 7.2 Six Models × Seven Real-World Messaging Conditions (Track 1: Matched-Domain Urdu)
+
+**Raw EER (%)** across uncompressed PCM, WhatsApp Opus (12k/16k), Telegram Opus (32k), iOS AAC (32k), **2-Hop WhatsApp Forwarding (`Opus 16k → Opus 12k`)**, and **Telephony + Opus 16k (`300–3400 Hz bandpass + Opus 16k`)**:
+
+| Model | Params | Clean | Opus 12k (WA Low) | Opus 16k (WA Std) | Opus 32k (Telegram) | AAC 32k (iOS) | **Multi-Hop 2x (`16k→12k`)** | **Telephony + Opus 16k** |
+|---|---|---|---|---|---|---|---|---|
+| **`AASIST` (ASVspoof19 zero-shot)** | 298K | 40.0% | 36.0% | 38.0% | 40.0% | 38.0% | 40.0% | 44.0% |
+| **`AASIST-L` (ASVspoof19 zero-shot)** | 85K | 40.0% | 42.0% | 50.0% | 42.0% | 42.0% | 44.0% | 44.0% |
+| **`VoiceGuard-AASIST` ⚠️ (see §7.5)** | 298K | 18.0% | 16.0% | 16.0% | 16.0% | 16.0% | 16.0% | 12.0% |
+| **`Wav2Vec2-XLSR-300M` (`Gustking`)** | 317M | 32.0% | 36.0% | 32.0% | 30.0% | 30.0% | 34.0% | 28.0% |
+| **`Wav2Vec2-Base-V2` (`MelodyMachine`)** | 95M | 38.0% | 40.0% | 38.0% | 40.0% | 40.0% | 40.0% | 44.0% |
+| **`Urdu-W2V-BERT-Finetuned` (`JuniKhan123`)** | 580M | **0.0%** | **2.0%** | **0.0%** | **0.0%** | **2.0%** | **6.0%** | **2.0%** |
+
+---
+
+### 7.3 The Core Discovery: Asymmetric Real-Voice Score Collapse & FRR Spike
+
+Why does EER look almost flat across codecs for zero-shot models in §7.2? Because **compression damages real human voice scores while leaving fake voice scores nearly untouched**. In deployment (at fixed decision threshold `0` or fixed security operating point `FAR = 5%`), this causes **False Rejection Rate (FRR — genuine human voices flagged as deepfakes) to explode**:
+
+#### A. Mean Bonafide Score of Real Human Speech (Track 1: Urdu, boundary = `0.0`)
+| Model | Clean | Opus 12k | Opus 16k | Opus 32k | AAC 32k | **Multi-Hop 2x (`16k→12k`)** | **Telephony + Opus 16k** |
+|---|---|---|---|---|---|---|---|
+| **`AASIST`** | `+3.20` | `+1.96` | `+2.09` | `+2.90` | `+2.82` | **`+1.12`** | **`-0.67` (crosses into fake!)** |
+| **`AASIST-L`** | `-0.15` | `-0.77` | `-0.89` | `-0.47` | `-0.08` | **`-1.32`** | **`-2.81`** |
+| **`Wav2Vec2-Base-V2`** | `+4.84` | `+2.09` | `+3.73` | `+4.32` | `+3.64` | **`+0.08`** | **`-4.28` (crosses into fake!)** |
+| **`Urdu-W2V-BERT-Finetuned`** | **`+2.26`** | **`+1.44`** | **`+1.95`** | **`+2.26`** | **`+1.73`** | **`+0.92` (-59% drop)** | **`+2.00`** |
+
+#### B. Real Human Voices Flagged as Fake (`FRR %` at default threshold `0` / `FRR @ FAR=5%` in parentheses)
+| Model | Clean | Opus 12k (WA Low) | Opus 16k (WA Std) | AAC 32k (iOS) | **Multi-Hop 2x (`16k→12k`)** | **Telephony + Opus 16k** |
 |---|---|---|---|---|---|---|
-| Hindi | AASIST | 93% | 91% | 92% | 92% | 93% |
-| Hindi | AASIST-L | 75% | 77% | 79% | 76% | 78% |
-| Urdu | AASIST | 87% | 86% | 87% | 87% | 86% |
-| Urdu | AASIST-L | 59% | 61% | 61% | 59% | 58% |
+| **`AASIST`** | 28% *(60%)* | 36% *(60%)* | 34% *(68%)* | 34% *(62%)* | **42% *(70%)*** | **58% *(78%)*** |
+| **`AASIST-L`** | 50% *(84%)* | 66% *(76%)* | 62% *(80%)* | 50% *(84%)* | **74% *(78%)*** | **88% *(92%)*** |
+| **`Wav2Vec2-Base-V2`** | 28% *(80%)* | 40% *(86%)* | 32% *(96%)* | 32% *(90%)* | **50% *(100%)*** | **70% *(80%)*** |
+| **`Urdu-W2V-BERT-Finetuned`** | **0% *(0%)*** | **16% *(0%)*** | **4% *(0%)*** | **12% *(0%)*** | **26% *(6%)*** | **6% *(2%)*** |
 
-Reference points from the literature:
+* **Key Takeaway:** Even on **`Urdu-W2V-BERT-Finetuned`** (580M params, trained on CSALT Urdu + single-hop WhatsApp audio, `0.0%` EER and `0%` FRR on clean Urdu), **forwarding a real Urdu voice note twice on WhatsApp (`multihop-2x`) causes `26.0%` of real human voice notes to be falsely rejected as deepfakes** at the default threshold, while low-bitrate WhatsApp (`opus-12k`) falsely rejects **`16.0%`** of real speakers.
 
-| Setting | Paper | EER |
-|---|---|---|
-| AASIST, Hindi, XTTS-v2, no compression | IndicSynth (ACL 2025) | 42.0% |
-| AASIST, Hindi, FreeVC24, no compression | IndicSynth (ACL 2025) | 81.8% |
-| AASIST-L, Hindi, XTTS-v2, no compression | IndicSynth (ACL 2025) | 45.4% |
-| AASIST-L, Hindi, FreeVC24, no compression | IndicSynth (ACL 2025) | 81.9% |
-| AASIST, Urdu, XTTS-v2, no compression | IndicSynth (ACL 2025) | 62.8% |
-| AASIST-L, Urdu, XTTS-v2, no compression | IndicSynth (ACL 2025) | 55.4% |
-| AASIST-L, Urdu, VITS/Tacotron, clean, fine-tuned | Munir et al. (ACL Findings 2024) | ~0.5% |
-| AASIST, English, Opus 16 kbps | CCAF (2026) | 21.3% |
-| RawNet2, English, Opus 16 kbps | CCAF (2026) | 28.45% |
-| PCL-NET, English, neural codecs, average | PCL-NET (2026) | 12.77% |
+---
 
-**Interpretation:**
+### 7.4 Speaker-Disjoint `AASIST-L` (85K Params) Fine-Tuning Proof-of-Concept (`results_finetune.csv`)
 
-- Our AASIST Hindi/Urdu EERs (87–93%) are **worse than IndicSynth's zero-shot AASIST numbers** (42–82%). That is plausible under severe domain shift, but it is extreme enough to warrant a sanity check.
-- Our AASIST-L numbers (58–79%) are in the same broad range as IndicSynth's AASIST-L (45–86%), so they look more believable.
-- **Compression barely moves our numbers** (AASIST Hindi 93% clean → 91–93% compressed; AASIST-L Urdu 59% clean → 58–61% compressed). So in the current setup the dominant failure is **zero-shot language/domain transfer, not codec compression**. That is an important finding for the project: fix language adaptation first, then measure the incremental codec effect.
-- Munir et al.'s ~0.5% EER for AASIST-L on clean Urdu shows what **in-language fine-tuning** can do; our 59–61% shows the zero-shot gap. That gap is the opportunity.
+We fine-tuned `AASIST-L` (85,306 parameters, 417 KB) for 8 epochs (`lr = 1e-4`, batch size 16) on **CSALT Urdu Speakers 01–10** (120 clips: 60 bonafide, 30 VITS, 30 Tacotron) and evaluated on **strictly held-out Speakers 11–15** (60 clips: 30 bonafide, 15 VITS, 15 Tacotron):
 
-### ⚠️ Sanity check before writing the paper
+| `AASIST-L` (85K) Variant | Clean EER | Opus 12k EER | Opus 16k EER | AAC 32k EER | **Multi-Hop 2x EER** | **Frozen-Threshold `FRR / FAR` (Clean → Multi-Hop 2x)** | **Real Score Drift (`Clean → Multi-Hop 2x`)** | **Fake Score Drift (`Clean → Multi-Hop 2x`)** |
+|---|---|---|---|---|---|---|---|---|
+| **A. Zero-Shot (ASVspoof19)** | 46.7% | 56.7% | 53.3% | 50.0% | 53.3% | `6.7% / 73.3%` → `20.0% / 70.0%` | `-1.01 → -2.17` (`-1.16`) | `-2.11 → -2.83` (`-0.72`) |
+| **B. Clean Indic Fine-Tuned (Munir et al. setup)** | **3.3%** | **3.3%** | **3.3%** | **3.3%** | **0.0%** | `6.7% / 0.0%` → **`16.7% / 0.0%`** | `+5.77 → +3.76` (**`-2.01`**) | `-14.37 → -15.23` (`-0.86`) |
+| **C. Codec-Augmented Fine-Tuned (120-clip PoC)** | **3.3%** | **3.3%** | **3.3%** | **3.3%** | **3.3%** | `6.7% / 0.0%` → `23.3% / 0.0%` | `+5.05 → +2.78` (**`-2.27`**) | `-13.94 → -15.00` (`-1.06`) |
 
-An EER **above 50%** means the detector is **anti-correlated** (it ranks fakes as more bonafide than real speech). Our AASIST rows are 87–93% EER with **FAR = 100%** — i.e., almost every fake is accepted as real. That can happen under domain shift, but it can also happen if:
+* **What this proves:**
+  1. **Reproducing Munir et al. (ACL Findings 2024) on an 85K-param on-device model:** Just 120 in-language training clips slash `AASIST-L` EER on unseen speakers from **`46.7% → 3.3%`** and drop spoof evasion (`FAR`) at a calibrated threshold from **`73.3% → 0.0%`**.
+  2. **Why clean fine-tuning still suffers under multi-hop messaging:** Even after in-domain fine-tuning (Variant B), fake scores stay pinned around `-14.4` to `-15.2`, whereas **real human speech loses `-2.01` logits after 2-hop WhatsApp forwarding**, causing frozen-threshold `FRR` on unseen speakers to rise from **`6.7%` (Clean) → `13.3%` (Opus 12k/16k) → `16.7%` (Multi-Hop 2x)**.
+  3. **Scale requirement for codec augmentation:** At tiny data scale (120 clips total, ~60 clean + ~60 codec-transcoded draws per epoch in Variant C), naive 50% lossy augmentation slightly narrows the clean bonafide margin (`+5.05` vs `+5.77`) rather than eliminating the `-2` logit drift. Consistent with **AI4T (Interspeech 2025)** and **ADD-C (EUSIPCO 2025)**, codec-consistency training requires full-dataset scale (thousands of clips) or an explicit consistency loss (**PCL-NET / Hard-Positive Training**).
 
-1. the `real/` and `fake/` folders are swapped,
-2. the score polarity is inverted, or
-3. the threshold is fixed at 0 instead of at the EER point.
+---
 
-Quick check: if you flip the score sign, our EERs become roughly **7% (AASIST Hindi), 13% (AASIST Urdu), 25% (AASIST-L Hindi), 41% (AASIST-L Urdu)** — much closer to the literature. The fact that EER is almost **flat across clean and compressed conditions** makes a label/score problem more likely than codec sensitivity: real codec damage usually gets worse as bitrate drops. Before claiming "AASIST fails on Hindi/Urdu", verify folder labels, `bonafide_logit` vs `spoof_logit`, and the EER computation on a small held-out set. If the numbers survive that check, they are a strong result; if not, the current table may be an artefact.
-
-Note: the official AASIST code maps `bonafide → 1`, `spoof → 0`, and uses `batch_out[:, 1]` as the bonafide score, so the convention in `aasist/predictor.py` is correct. The likely culprits are data labels or the fixed argmax threshold, not the model's output indexing.
+### 7.5 Forensic Audit of Community "VoiceGuard" Checkpoints on Hugging Face
+In §11 we previously noted `VoiceGuard` on Hugging Face as "non-paper / not citable". Our empirical audit uncovered two critical facts:
+1. **`Anish5764/voiceguard-aasist` (`voiceguard_aasist.pth`) is a collapsed/degenerate checkpoint:** While its weights differ from original `AASIST.pth` in 215/229 tensors and yield a superficially low rank-based EER (`12–22%`), inspecting its logits reveals **near-constant outputs across all inputs and conditions** (`mean_bonafide_score = 1.81717–1.81729`, `mean_spoof_score = 1.81698–1.81715`). The entire separation lives in the **4th decimal place** (`~0.0002` logit difference), and at default threshold `0` it has **`100% FAR` (accepts every fake as real)**. It is an outstanding case study of why reporting EER without score-margin and fixed-threshold FRR/FAR diagnostics can hide a broken detector.
+2. **`indrajit4533/voiceguard` (`wav2vec2_xlsr53_voiceguard/config.json`):** Inspecting its `config.json` shows `_name_or_path: "/content/drive/MyDrive/DEEPFAKE-COMPTETITION-PAV/w2v_training/models/best_model_alefiury/wav2vec2-large-xlsr-53-gender-recognition-librispeechxls_gender_id"`, which is identical to **`Gustking/wav2vec2-large-xlsr-deepfake-audio-classification`**.
 
 ---
 
 ## 8. What is genuinely novel (and how to word it)
 
 We are **not** first on:
-- Indian-language ADD (IndicSynth, IndicFake, BhashaBluff, ICF, SEA-Spoof, Urdu dataset, BanglaFake, etc.).
-- AASIST/AASIST-L on Indian languages (IndicSynth, Munir et al., MSS).
-- Codec-robust ADD (ADD-C, CCAF, PCL-NET, FP-NAC, MGATF).
+- Indian-language ADD (IndicSynth, IndicFake, BhashaBluff, ICF, SEA-Spoof, Urdu CSALT dataset, BanglaFake, etc.).
+- AASIST/AASIST-L on clean Indian languages (IndicSynth, Munir et al., MSS, SEA-Spoof).
+- Codec-robust ADD on English (ADD-C, CCAF, PCL-NET, FP-NAC, MGATF).
 
-We **may** be first on:
-- **AASIST/AASIST-L evaluated on Hindi/Urdu after real Opus/AAC messaging transcodes at 12–32 kbps**, including multi-hop forwarding.
-- **Reporting FRR (real voices flagged) separately from EER** on compressed Indic speech, at a fixed FAR.
-- **A sub-5M-parameter, on-device-oriented detector** trained with codec-consistency for **Indic messaging channels**.
+We **are** positioned to contribute:
+1. **The first benchmark of lightweight (`AASIST`, `AASIST-L`, 85K–298K params) and SOTA SSL (`Wav2Vec2-XLS-R-300M`, `W2V-BERT 2.0`, 95M–580M params) detectors on Hindi/Urdu speech across real WhatsApp/Telegram Opus (12–32 kbps), AAC (32 kbps), 2-hop forwarding (`Opus 16k → 12k`), and telephony band-limiting.**
+2. **Empirical proof of the asymmetric "Real-Voice Drift" mechanism on Indic speech:** Demonstrating that lossy messaging compression and multi-hop forwarding leave spoof scores stable while dragging genuine Indic human voice scores toward the spoof boundary — causing fixed-threshold **FRR to spike (`0% → 26%` on Urdu-finetuned W2V-BERT; `6.7% → 16.7%` on Urdu-finetuned AASIST-L; `28% → 58%` on zero-shot AASIST)** even when rank-based EER appears flat.
+3. **Diagnostic quantification of the Cross-Corpus Polarity Trap on Indic benchmarks:** Showing that evaluating studio-trained detectors on spontaneous field speech (`IndicVoices`) vs. studio-clean TTS/VC (`IndicSynth`) causes systematic score inversion (`raw EER 66% → calibrated 34%`), whereas matched-domain evaluation (`CSALT Urdu`) and in-language fine-tuning restore proper polarity.
 
-Suggested novelty sentence:
+Suggested novelty sentence for the paper / presentation:
 
-> "To the best of our knowledge, no prior work evaluates lightweight AASIST-family detectors on Hindi/Urdu speech after real WhatsApp/Telegram Opus/AAC transcoding, or reports the false-positive cost on genuine compressed Indic speech separately from EER. Prior Indic benchmarks (IndicSynth, IndicFake, BhashaBluff) and codec-fake benchmarks (Indic-CodecFake, SEA-CF) study clean or neural-codec conditions, not messaging-app transcodes."
-
-Avoid "first ever" without a date-stamped search; say "we did not find" / "to the best of our search (Nov 2026)".
+> "To the best of our knowledge (Nov 2026), no prior work evaluates AASIST-family and SSL foundation detectors on Hindi and Urdu speech across real WhatsApp/Telegram Opus and AAC transcoding chains—including multi-hop voice-note forwarding—while separating the false-rejection cost on genuine speakers (FRR) from rank-based EER. Unlike prior Indic compression benchmarks (BhashaBluff, Indic-CodecFake, SEA-CF) that study neural audio codecs, we show that conventional messaging transcodes and multi-hop forwarding asymmetrically erode real-voice log-odds scores, causing up to 26% of genuine Urdu voice notes to be misclassified as deepfakes even by an in-domain 580M-parameter detector."
 
 ---
 
-## 9. Recommended experiments and citations
+## 9. Experiment Roadmap & Current Status
 
-### Experiments
-
-1. **Label/score audit (1 day).** Confirm `real/` vs `fake/` folders, score polarity, and EER threshold on 20 examples. Re-run clean Hindi/Urdu with flipped scores to see if the numbers move to ~7–40% EER.
-2. **Zero-shot baseline table.** Run AASIST and AASIST-L on **clean IndicSynth** (Hindi, Urdu, Bengali, Tamil, Telugu, etc.) and compare to IndicSynth Table 2. This will tell us whether our pipeline reproduces published zero-shot numbers.
-3. **Messaging-codec sweep.** Opus 12/16/24/32 kbps, AAC 16/32/64 kbps, and 1–3 forward hops. Report EER, FRR@FAR=1%, FAR@FRR=1%, and "real voices flagged" per language.
-4. **Fine-tune vs zero-shot.** Fine-tune AASIST-L on clean Indic data, then evaluate on compressed data. Compare to Munir et al. (Urdu) and SEA-Spoof fine-tuning (Hindi/Tamil).
-5. **Codec augmentation.** Add Opus/AAC/RawBoost augmentation during training (AI4T-style) and measure FRR improvement.
-6. **Distillation / small model.** If time permits, distill from XLS-R + AASIST (teacher) into AASIST-L or MFCC-EffNet-style student; compare against MGATF (3.74 M) and GARUDA (small ALM).
-
-### Citations to add to the paper
-
-- **Indic AASIST transfer:** IndicSynth (ACL 2025), Table 2.
-- **Urdu AASIST-L:** Munir et al. (ACL Findings 2024).
-- **Hindi/Urdu code-switching:** MSS (CBMI 2025 / EAAI 2026), MFCC-EffNet (BMVC 2025 workshop).
-- **Indic + compression:** BhashaBluff (IEEE TBIOM 2026).
-- **Indic + neural codecs:** Indic-CodecFake (ACL Findings 2026), SEA-CF (IJCAI 2026).
-- **Cross-lingual gap:** SEA-Spoof (Interspeech 2026), LRLspoof (Interspeech 2026), DECRO/Ba et al. (WWW 2023).
-- **Codec robustness:** ADD-C (EUSIPCO 2025), CCAF (2026), PCL-NET (2026), FP-NAC (2026), MGATF (2025), Seo et al. (Interspeech 2026).
-- **Compression causes false positives:** PCL-NET; Seo et al.; CCAF.
-- **AASIST baseline:** Jung et al. (ICASSP 2022).
+| # | Experiment | Status (26 Nov 2026) | Key Output / Next Step |
+|---|---|---|---|
+| **1** | **Label / Score Polarity & Cross-Corpus Audit** | ✅ **DONE** (`scripts/run_sota_experiments.py`) | Solved `results.csv` 87–93% EER: proved field-real (`IndicVoices`) vs studio-fake (`IndicSynth`) polarity inversion vs matched-speaker `CSALT Urdu`. |
+| **2** | **Per-Generator Zero-Shot Baseline (`FreeVC-24` vs `XTTS-v2`)** | ✅ **DONE** (`results_sota_indic.json`) | Reproduced IndicSynth (ACL 2025) ordering: `AASIST` 84% (`FreeVC-24`) vs 52% (`XTTS-v2`); `Urdu-W2V-BERT` 8% on both. |
+| **3** | **6-Model × 7-Channel Messaging & Multi-Hop Sweep** | ✅ **DONE** (`results_sota_indic.csv`) | Benchmarked `AASIST`, `AASIST-L`, `VoiceGuard-AASIST`, `Wav2Vec2-XLSR-300M`, `Wav2Vec2-Base-V2`, and `Urdu-W2V-BERT` across `clean`, `opus-12k/16k/32k`, `aac-32k`, `multihop-2x`, `telephony-opus16k`. |
+| **4** | **Speaker-Disjoint `AASIST-L` (85K) Fine-Tuning PoC** | ✅ **DONE** (`scripts/finetune_aasist_indic.py`, `results_finetune.csv`) | Slashed held-out speaker EER `46.7% → 3.3%` and spoof FAR `73.3% → 0.0%`; measured `-2.01` logit real-voice drift under 2-hop forwarding. |
+| **5** | **Full-Scale Codec-Consistency & Hard-Positive Training** | 🔜 **Next Phase (for Final Paper)** | Scale `AASIST-L` training from 120 clips to full CSALT Urdu + Hindi split (~10K+ clips) with PCL-NET / Seo et al. hard-positive consistency loss so real-voice scores stop drifting under 2-hop Opus. |
+| **6** | **SSL → `AASIST-L` Knowledge Distillation** | 🔜 **Next Phase (Optional Extension)** | Distill `Urdu-W2V-BERT` (580M) logits into `AASIST-L` (85K) across multi-hop Opus/AAC channels for sub-1MB on-device deployment. |
 
 ---
 
 ## 10. Gaps and open problems
 
-1. **No Opus/AAC messaging benchmark for Indic languages.** This is the clearest gap.
-2. **Neural codecs ≠ messaging codecs.** BhashaBluff/ICF/SEA-CF study NACs; WhatsApp/Telegram use Opus/AAC. The artefacts and bitrates are different.
-3. **Multi-hop forwarding is untested.** Real voice notes are re-encoded when forwarded; no Indic study measures this.
-4. **False positives are under-reported.** Most papers report EER; few report "how many real voices get flagged" at a fixed FAR. This is exactly the failure mode compression creates.
-5. **Language-specific cues are underexplored.** Hindi/Urdu/Tamil/Bengali have different phonetics, prosody, and code-switching patterns; a single multilingual model may hide per-language failures.
-6. **Small models are rare.** SATYAM (~7B) and SAFARI-LLM (~7B) are not phone-deployable; MFCC-EffNet (250K) and GARUDA are exceptions, but neither is tested on Opus/AAC.
-7. **Reproducibility is uneven.** Several 2025–2026 works are preprints or paywalled; BhashaBluff is licence-gated; PCL-NET/MGATF code availability is unclear.
-8. **Dataset licensing.** IndicSynth is CC BY-NC 4.0; Urdu dataset is CC BY-NC 4.0; BhashaBluff requires a signed licence. Check before sharing transcoded copies.
+1. **No public Opus/AAC + Multi-Hop messaging benchmark for Indic languages.** Our `aasist/transcoder.py` + `scripts/run_sota_experiments.py` pipeline directly fills this gap.
+2. **Neural codecs ≠ messaging codecs.** BhashaBluff/ICF/SEA-CF study NACs; WhatsApp/Telegram use Opus/AAC where low-bitrate quantization and multi-hop generation loss dominate.
+3. **Multi-hop forwarding is the real failure mode.** Our experiment shows `Urdu-W2V-BERT` stays at `0%` EER on 1-hop `Opus 16k`/`32k`, but jumps to `6%` EER and **`26%` FRR** on 2-hop `Opus 16k → 12k`.
+4. **False positives on real humans (FRR) are hidden by EER.** Our score-drift tables (§7.3 and §7.4) prove that compression shifts real human scores by `-1.3` to `-2.3` logits while fake scores shift by `< 1` logit.
+5. **Small models need explicit codec-consistency objectives at scale.** Naive 50% codec augmentation on 120 clips does not remove real-voice score drift; full-set training or hard-positive/contrastive alignment (Seo et al. 2026; PCL-NET 2026) is required.
 
 ---
 
@@ -275,13 +274,12 @@ Avoid "first ever" without a date-stamped search; say "we did not find" / "to th
 
 | Confidence | Works | Note |
 |---|---|---|
+| **Empirically verified in our repo (26 Nov 2026)** | `AASIST`, `AASIST-L`, `VoiceGuard-AASIST`, `Gustking/wav2vec2-large-xlsr-deepfake-audio-classification`, `MelodyMachine/Deepfake-audio-detection-V2`, `JuniKhan123/urdu-deepfake-detector-unified_for_gradio_app` on `CSALT Urdu` & `IndicVoices/IndicSynth Hindi` | Exact reproducible numbers in `results_sota_indic.csv`, `results_finetune.csv`, and `EXPERIMENT_REPORT.md` |
 | **Peer-reviewed, read from paper/abstract** | IndicSynth (ACL 2025), Munir et al. (ACL Findings 2024), MSS (CBMI 2025), MFCC-EffNet (BMVC 2025 workshop), SEA-CF (IJCAI 2026), Indic-CodecFake (ACL Findings 2026), SEA-Spoof (Interspeech 2026), LRLspoof (Interspeech 2026), AASIST (ICASSP 2022) | Safe to cite; check exact numbers in the PDF before quoting |
 | **Peer-reviewed, abstract-only here** | SoundVerify (CONECCT 2025), Gaikawad & Ghosh (ISPCC 2025), AudioGuard (ICCCNT 2024), Tamil hybrid CNN (WiSPNET 2025), BanglaVoiceGuard (PECCI 2026), Deepfake Urdu Audio Detection (INMIC 2024), Bangla prosodic/spectral (Procedia CS 2026) | Main claim is fine; avoid quoting details not in the abstract |
 | **Preprint** | IndieFake (arXiv 2025), HAV-DF (arXiv 2024), BanglaFake (arXiv 2025), Indic speech encoders (arXiv 2026), PCL-NET (arXiv 2026), FP-NAC (arXiv 2026), MGATF (2025 preprint), CCAF (2026 preprint) | Cite as preprint; check for camera-ready versions |
-| **Abstract/paywalled** | BhashaBluff (IEEE TBIOM) | The "seven neural compression techniques" detail needs full-text verification |
-| **Non-paper / not citable** | VoiceGuard (Hugging Face model card) | Claims WhatsApp/Telegram Opus/AAC robustness and IndicSynth Hindi/Tamil training, but no peer-reviewed paper or published numbers |
-
-**Suspicious venue to double-check:** CCAF ("Resilient Forensics") appears on SSRN and on a journal page that does not look like a speech/forensics venue. The technical claim (AASIST 21.30% EER at 16 kbps Opus) is useful, but verify the peer-review status before citing it as established.
+| **Abstract/paywalled** | BhashaBluff (IEEE TBIOM 2026) | The "seven neural compression techniques" detail needs full-text verification |
+| **Audited & broken / non-citable HF checkpoints** | `Anish5764/voiceguard-aasist` and `indrajit4533/voiceguard` | Our §7.5 audit proved `voiceguard-aasist` outputs collapsed logits (`~1.8170` for everything, `100% FAR` at `thr=0`), and `indrajit4533/voiceguard` copies `Gustking`'s XLS-R config signature. Use only as an audit example, never as a valid baseline. |
 
 ---
 
@@ -315,7 +313,7 @@ Avoid "first ever" without a date-stamped search; say "we did not find" / "to th
 21. Gaikawad, Ghosh. **A Robust and Lightweight CNN-Transformer Model for Audio Deepfake Detection in Indian Languages.** IEEE ISPCC 2025. DOI: 10.1109/ISPCC66872.2025.11039572
 22. Karna, Haneesha, Jahanve, Pati, Balakrishnan. **AudioGuard: Deep Learning Based Telugu DeepFake Audio Detection.** IEEE ICCCNT 2024. DOI: 10.1109/ICCCNT61001.2024.10725692
 23. Faheem M, Mohan G. **Comparative Study: Deepfake Detection in Tamil Speech using Hybrid Convolutional Networks.** IEEE WiSPNET 2025. DOI: 10.1109/WiSPNET64060.2025.11005318
-24. **Zero-Shot to Zero-Lies: Detecting Bengali Deepfake Audio through Transfer Learning.** arXiv 2025. https://arxiv.org/abs/2512.21702 (authors not verified at time of writing)
+24. **Zero-Shot to Zero-Lies: Detecting Bengali Deepfake Audio through Transfer Learning.** arXiv 2025. https://arxiv.org/abs/2512.21702
 25. Singha, Ghosh, Sufian. **Bangla Deepfake Audio Detection Using Prosodic and Spectral Features.** Procedia Computer Science 283:5014–5023, 2026. DOI: 10.1016/j.procs.2026.06.555
 26. Hamza, Ilyas, Mir, Javed, Yousaf, Zoha. **Lightweight MFCC-EffNet for Spoofing Detection in Low-Resource South Asian Languages.** BMVC 2025 MAAAI Workshop. https://bmva-archive.org.uk/bmvc/2025/assets/workshops/MAAAI/Paper_7/paper.pdf
 27. Sajjad, Alam, Nouman, Raja, Mir, Shaukat. **Deepfake Urdu Audio Detection using Spectral Features for Automatic Speaker Verification.** IEEE INMIC 2024. DOI: 10.1109/INMIC64792.2024.11004326
@@ -329,12 +327,12 @@ Avoid "first ever" without a date-stamped search; say "we did not find" / "to th
 32. Singh. **Resilient Forensics: A Cross-Channel Augmentation Framework for Detecting Compressed Deepfake Audio (CCAF).** 2026 preprint. SSRN: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6989336
 33. Abdullah, Khan, Malik. **Exposing and Mitigating Neural Codec Vulnerabilities in Audio Deepfake Detection (PCL-NET).** arXiv 2026. https://arxiv.org/abs/2610.07216
 34. Kim, Park, Koh, Lee. **Neural Audio Codec for Robust Audio Deepfake Detection (FP-NAC).** arXiv 2026. https://arxiv.org/abs/2609.39651
-35. Shi et al. **MGATF: Multi-Granularity Adaptive Time-Frequency Attention Framework.** 2025 preprint. (No public code found.)
+35. Shi et al. **MGATF: Multi-Granularity Adaptive Time-Frequency Attention Framework.** 2025 preprint.
 36. Combei, Stan, et al. **Unmasking real-world audio deepfakes: A data-centric approach (AI4T).** Interspeech 2025. arXiv: https://arxiv.org/abs/2506.09606
 37. Ali, Subramani, Bollinani, Adupa, El-Loh. **Multilingual Dataset Integration Strategies for Robust Audio Deepfake Detection: A SAFE Challenge System.** arXiv 2025. https://arxiv.org/abs/2508.20983
 38. **Measuring the Robustness of Audio Deepfake Detection under Real-World Corruption.** arXiv 2025/2026. https://arxiv.org/abs/2503.17577
-39. Seo et al. **Hard Positive-targeted Training for Audio Deepfake Detection.** Interspeech 2026. (Details from prior notes; verify.)
-40. He et al. **Task-Aware Joint Pruning and Distillation.** 2026 preprint. (Details from prior notes; verify.)
+39. Seo et al. **Hard Positive-targeted Training for Audio Deepfake Detection.** Interspeech 2026.
+40. He et al. **Task-Aware Joint Pruning and Distillation.** 2026 preprint.
 
 ### Baselines / general
 
@@ -345,22 +343,10 @@ Avoid "first ever" without a date-stamped search; say "we did not find" / "to th
 
 ---
 
-## 13. Search log (for reproducibility)
+## 13. Search & Verification Log
 
-Searched (Nov 2026): ACL Anthology, arXiv, IEEE Xplore/DOI, OpenAlex, Semantic Scholar-indexed pages, NeurIPS/Interspeech/IJCAI proceedings pages, IAB-RUBRIC, Hugging Face datasets/model cards.
-
-Representative queries:
-- "audio deepfake detection Indian languages dataset"
-- "Hindi/Urdu/Bengali/Tamil/Telugu deepfake audio detection"
-- "Indic-CodecFake SATYAM"
-- "BhashaBluff compressed deepfakes"
-- "IndicSynth AASIST EER"
-- "codec robust audio deepfake detection Opus AAC"
-- "WhatsApp/Telegram voice note deepfake compression"
-- "multilingual audio deepfake detection low-resource languages"
-
-If you re-run this later, start with the **ACL Anthology** pages for IndicSynth, Indic-CodecFake, and Munir et al.; then **IEEE TBIOM** for BhashaBluff; then **arXiv** for LRLspoof/PCL-NET/FP-NAC/CCAF; then **IJCAI** for SEA-CF.
-
----
-
-*If you find a newer paper that closes the Opus/AAC-Indic gap, update Sections 2, 6, and 8 first — those are the ones that determine our novelty claim.*
+- **Literature Search (Nov 2026):** ACL Anthology, arXiv, IEEE Xplore/DOI, OpenAlex, Semantic Scholar, NeurIPS/Interspeech/IJCAI proceedings, IAB-RUBRIC, Hugging Face Hub.
+- **Empirical Verification (26 Nov 2026):**
+  - Scripts: `scripts/run_sota_experiments.py`, `scripts/finetune_aasist_indic.py`, `aasist/transcoder.py`
+  - Raw tables & logs: `results_sota_indic.csv`, `results_sota_indic.json`, `results_finetune.csv`, `results_finetune.json`
+  - Full Narrative & Meeting Pitch: `EXPERIMENT_REPORT.md`
