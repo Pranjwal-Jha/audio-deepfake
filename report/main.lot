@@ -1,0 +1,16 @@
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {1.1}{\ignorespaces Seven benchmark messaging and telephony channel conditions implemented in \texttt {aasist/transcoder.py}.}}{14}{table.caption.9}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces Source datasets, teacher checkpoint, generative architectures, and verified license constraints.}}{21}{table.caption.11}%
+\contentsline {table}{\numberline {2.2}{\ignorespaces Multi-model benchmark across seven channels (\texttt {results\_sota\_indic.csv}, 50 real vs.\ 50 fake per track). Urdu cells report Raw EER (\%) and $\text {FRR}_0/\text {FAR}_0$ (\%) at $\tau =0$; Hindi cells report Raw (Calibrated) EER (\%) where polarity inverts.}}{24}{table.caption.13}%
+\contentsline {table}{\numberline {2.3}{\ignorespaces Verified acoustic sub-band energy ratios, spectral flatness, centroid, and 95\% rolloff across compression regimes (\texttt {results\_codec\_forensics.json}).}}{24}{table.caption.14}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Structured synthesis of prior audio deepfake detection literature versus the proposed \texttt {Indic-CodecKD} framework.}}{32}{table.caption.17}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Track~1 (Urdu Held-Out \texttt {Speaker\_11}--\texttt {15}, $60$ clips/condition) \texttt {Indic-CodecKD} ablation across all seven channels. Each cell lists Raw EER (\%) / Frozen-Threshold FRR/FAR (\%) / Real Score Drift ($\Delta $) relative to clean speech.}}{42}{table.caption.27}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Track~2 (Hindi Disjoint, $100$ clips/condition: $50$ real / $50$ fake) \texttt {Indic-CodecKD} ablation across all seven channels, reporting raw EER (\%) per condition, $7$-condition mean EER, and telephony operating accuracy at $\tau =0$ vs.\ negative clean-frozen threshold.}}{42}{table.caption.28}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces On-device compression, hardware latency, and $7$-condition accuracy benchmark (\texttt {OD1}--\texttt {OD7}) over $4.0375\text { s}$ ($64{,}600$-sample) windows. Cloud-scale \texttt {Urdu-W2V-BERT} is included for parameter/storage/accuracy reference only (CPU latency unmeasured).}}{44}{table.caption.32}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Comparison of multi-model calibration/fusion baselines (\texttt {E1}--\texttt {E5}, $2$-fold out-of-fold Platt on \texttt {E3}/\texttt {E5}) versus single-model \texttt {Indic-CodecKD} students (\texttt {M5}, \texttt {OD3}, \texttt {M6}) across Track~1 (Urdu)$^*$ and Track~2 (Hindi).}}{46}{table.caption.34}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces Live CPU streaming scanner evaluation across $128$ unique voice notes (adaptive pass: $\tau _{\text {base}}=+1.5$, telephony $+2.3$; $8$ real $+$ $8$ fake per cell). Both adaptive and static passes achieved identical $96.9\%$ overall warning accuracy.}}{48}{table.caption.35}%
+\addvspace {10\p@ }

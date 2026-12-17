@@ -1,0 +1,220 @@
+% ============================================================================
+% Chapter 2: Technical Background & Forensic Diagnosis
+% ============================================================================
+\chapter{Technical Background and Forensic Diagnosis}
+\label{ch:background}
+
+This chapter establishes the architectural foundations, mathematical evaluation protocol, bilingual datasets and licensing boundaries, and acoustic forensic diagnosis underlying our system design. Every empirical claim in this chapter is computed directly from our verified evaluation logs across 84 multi-model benchmark cells, 3,500 fast and 1,820 detailed forensic waveforms, and 148 speaker-tagged bonafide recordings.
+
+\section{Audio Anti-Spoofing Architectures}
+\label{sec:bg_architectures}
+
+Modern speech anti-spoofing countermeasures fall into two broad architectural families: compact end-to-end waveform graph networks optimized for low-latency deployment and high-capacity self-supervised speech transformers pre-trained on large multilingual corpora.
+
+\subsection{Waveform Graph Attention Networks: AASIST and AASIST-L}
+\label{subsec:bg_aasist}
+
+Preceded by RawNet2~\cite{tak2021rawnet2}, which introduced parameterized Sinc-convolution filters followed by gated residual blocks directly over raw waveforms, \textbf{AASIST} (Audio Anti-Spoofing Using Integrated Spectro-Temporal Graph Attention Networks)~\cite{jung2022aasist} models both spectral sub-band correlations and temporal frame dynamics through heterogeneous graph attention. In our verified implementation (\texttt{aasist/config.py}, \texttt{aasist/model.py}), both \texttt{AASIST} and its lightweight sibling \texttt{AASIST-L} operate on 64,600-sample windows ($4.0375\,\text{s}$ at 16\,kHz) using a fixed front-end (\texttt{first\_conv=128}) consisting of 70 Hamming-windowed Sinc bandpass filters spaced linearly on the Mel scale from 0 to 8,000\,Hz. Crucially, these Sinc bandpass weights are stored as a non-learnable buffer tensor (\texttt{self.band\_pass}) rather than an \texttt{nn.Parameter}, which preserves fixed acoustic band filtering during training and requires explicit casting during half-precision serialization.
+
+The 70-channel front-end output passes through six residual encoder blocks (\texttt{filts = [70, [1,32], [32,32], [32,24], [24,24]]} in \texttt{AASIST-L}; \texttt{[70, [1,32], [32,32], [32,64], [64,64]]} in \texttt{AASIST}) to produce spectral and temporal node representations. Separate spectral and temporal \texttt{GraphAttentionLayer} modules extract intra-domain relations before two parallel heterogeneous \texttt{HtrgGraphAttentionLayer} branches fuse cross-domain spectro-temporal edges (\texttt{gat\_dims=[24,32]} in \texttt{AASIST-L}, \texttt{[64,32]} in \texttt{AASIST}; pooling ratios \texttt{[0.4, 0.5, 0.7, 0.5]} vs.\ \texttt{[0.5, 0.7, 0.5, 0.5]}; temperatures \texttt{[2.0, 2.0, 100.0, 100.0]}). Five readout vectors---spectral max/mean, temporal max/mean, and a master node---concatenate into a \textbf{160-dimensional} utterance embedding $e(x) \in \mathbb{R}^{160}$, followed by $\text{Dropout}(0.5)$ and a linear head $\text{Linear}(160, 2)$ producing logits $[z_0(x), z_1(x)] = [\text{spoof}, \text{bonafide}]$. This yields \textbf{85,306 parameters} (416.4\,KB base checkpoint) for \texttt{AASIST-L} and \textbf{297,866 parameters} (1,251.5\,KB base checkpoint) for \texttt{AASIST}.
+
+\subsection{Self-Supervised Speech Transformers}
+\label{subsec:bg_ssl}
+
+Self-supervised learning (SSL) speech encoders learn contextual acoustic-phonetic representations from unlabeled multilingual audio and attach linear sequence-classification heads during downstream fine-tuning~\cite{tak2022wav2vec}. Our diagnostic suite evaluates three public Hugging Face SSL checkpoints alongside \texttt{AASIST}, \texttt{AASIST-L}, and an audited third-party checkpoint (\texttt{VoiceGuard-AASIST}):
+
+\begin{itemize}[leftmargin=1.5em,itemsep=0.22em,topsep=2pt]
+  \item \textbf{\texttt{Wav2Vec2-Base-V2}} (94.6M params, 378.3\,MB FP32; HF: \texttt{MelodyMachine/\allowbreak Deepfake-\allowbreak audio-\allowbreak detection-\allowbreak V2}): A 12-layer Wav2Vec~2.0 transformer (\texttt{hidden=768}, \texttt{id2label=\allowbreak \{0:'fake', 1:'real'\}}) trained primarily on English deepfake corpora.
+  \item \textbf{\texttt{Wav2Vec2-XLSR-Deepfake}} (315.7M params, 1,262.9\,MB FP32; HF: \texttt{Gustking/\allowbreak wav2vec2-\allowbreak large-\allowbreak xlsr-\allowbreak deepfake-\allowbreak audio-\allowbreak classification}): A 24-layer cross-lingual XLS-R transformer (\texttt{hidden=1024}, \texttt{id2label=\allowbreak \{0:'real', 1:'fake'\}}) capturing multilingual phonetic structure.
+  \item \textbf{\texttt{Urdu-W2V-BERT-Finetuned}} (581.3M params, 2,325.2\,MB FP32; HF: \texttt{JuniKhan123/\allowbreak urdu-\allowbreak deepfake-\allowbreak detector-\allowbreak unified\_\allowbreak for\_\allowbreak gradio\_\allowbreak app}): Built atop the 24-layer Conformer \texttt{W2V-BERT~2.0} encoder (\texttt{hidden=1024}, \texttt{intermediate=4096}, 16 heads, \texttt{classifier\_\allowbreak proj\_\allowbreak size=768}) from Seamless~\cite{barrault2023seamless}, fine-tuned on Urdu and consumer deepfakes with layers 0--9 frozen (\texttt{lr=1e-5}, 2.65 epochs). Lacking \texttt{id2label} metadata, 5-vs.-5 CSALT probing established \texttt{logit[0]=real} (mean margin $+2.16$), remapped to \texttt{[spoof, bonafide]}.
+\end{itemize}
+
+We also audited \texttt{VoiceGuard-AASIST} (297,866 params; HF: \texttt{Anish5764/\allowbreak voiceguard-\allowbreak aasist}) and found it degenerate: across 1,400 Urdu/Hindi evaluations, its per-utterance margin fluctuates by only 0.0008 ($+1.8166$ to $+1.8174$; condition means $+1.8170$ to $+1.8173$), yielding 100\% FAR at $\tau=0$ despite an accidental 12\%--22\% ranking EER; it is excluded as a collapsed baseline.
+
+\section{Evaluation Metrics and Threshold Calibration Collapse}
+\label{sec:bg_metrics}
+
+Let a detector emit unnormalized class logits $z(x) = [z_{\text{fake}}(x), z_{\text{real}}(x)]^\top \in \mathbb{R}^2$. We quantify authenticity via the continuous bonafide log-odds margin:
+\begin{equation}
+  s(x) = z_{\text{real}}(x) - z_{\text{fake}}(x),
+  \label{eq:bonafide_margin}
+\end{equation}
+where positive values indicate bonafide human speech and negative values indicate spoofed speech under the canonical threshold $\tau = 0.0$. Given evaluation score sets $\mathcal{S}_{\text{real}}$ and $\mathcal{S}_{\text{fake}}$, the Detection Error Tradeoff (DET) curve traces False Rejection Rate and False Acceptance Rate across thresholds $\tau$:
+\begin{equation}
+  \text{FRR}(\tau) = \frac{1}{|\mathcal{S}_{\text{real}}|}\sum_{s \in \mathcal{S}_{\text{real}}} \mathbb{I}[s \le \tau],
+  \qquad
+  \text{FAR}(\tau) = \frac{1}{|\mathcal{S}_{\text{fake}}|}\sum_{s \in \mathcal{S}_{\text{fake}}} \mathbb{I}[s > \tau].
+  \label{eq:frr_far}
+\end{equation}
+Sorting pooled scores in ascending order yields discrete operating points $(\text{FRR}[i], \text{FAR}[i])$, from which the Equal Error Rate (EER, in percent) is defined at $i^* = \arg\min_i |\text{FRR}[i] - \text{FAR}[i]|$ as:
+\begin{equation}
+  \text{EER} = \frac{1}{2}\big(\text{FRR}[i^*] + \text{FAR}[i^*]\big) \times 100\%.
+  \label{eq:eer}
+\end{equation}
+
+Because EER evaluates pure score ranking under an oracle test-set threshold, it can remain deceptively low even when real-world deployment fails~\cite{wang2026asvspoof5}. To expose threshold mismatch and class-polarity failures, we evaluate four complementary operating metrics:
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.25em]
+  \item \textbf{Polarity Calibration Audit:} Under cross-corpus shift, detectors may invert score polarity ($\mu_{\text{real}} < \mu_{\text{fake}}$), yielding raw $\text{EER} > 50\%$. Defining $\text{EER}_{\text{cal}} = \min(\text{EER}_{\text{raw}}, 100\% - \text{EER}_{\text{raw}})$ separates ranking capacity from sign inversion.
+  \item \textbf{Fixed-Threshold Operating Error ($\text{FRR}_0, \text{FAR}_0$):} Error rates measured directly at $\tau = 0.0$.
+  \item \textbf{Clean-Calibrated Frozen Threshold ($\tau_{\text{frozen}}$):} Selecting the clean-test 5\% FRR quantile $\tau_{\text{frozen}} = \text{Quantile}_{0.05}(\mathcal{S}_{\text{real}}^{\text{clean}})$ and evaluating $\tau_{\text{frozen}}$ unchanged across all compressed channels, alongside $\text{FRR}@\text{FAR}5\%$.
+  \item \textbf{Asymmetric Real-Voice Score Drift:} $\Delta\mu_{\text{real}}(c) = \mu(s_{\text{real}}^c) - \mu(s_{\text{real}}^{\text{clean}})$, which quantifies how strongly channel $c$ pushes genuine human voices toward the spoof decision boundary.
+\end{enumerate}
+
+\section{Datasets, Speech Generators, and Verified Licensing}
+\label{sec:bg_datasets}
+
+Our bilingual evaluation spans two complementary acoustic regimes: a matched-domain Urdu track and a spontaneous-versus-studio cross-corpus Hindi track. Table~\ref{tab:datasets_licenses} summarizes the source corpora, generative architectures, split structure, and audited licensing terms.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Source datasets, teacher checkpoint, generative architectures, and verified license constraints.}
+  \label{tab:datasets_licenses}
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{@{}L{2.65cm}L{3.35cm}L{2.25cm}Y@{}}
+    \toprule
+    \textbf{Resource} & \textbf{Citation / Source} & \textbf{Verified License} & \textbf{Acoustic Domain \& Split Role} \\
+    \midrule
+    \textbf{CSALT Urdu} & Munir et al.~\cite{munir2024urdu} & \texttt{CC BY-NC 4.0} & Matched-domain Urdu (\texttt{Bonafide}, VITS \texttt{Spoofed\_TTS}, Tacotron2 \texttt{Spoofed\_Tacotron}; Speakers 01--17 cached; shorter clips tile-padded). \\
+    \textbf{IndicVoices (Hindi)} & Javed et al.~\cite{javed2024indicvoices} & \texttt{CC BY 4.0} (gated) & Spontaneous mobile and field Hindi recordings; filtered $\ge 4.6\,\text{s}$ (73,600 samples) and trimmed to 4.0375\,s (zero tile-padding). \\
+    \textbf{IndicSynth (Hindi)} & Sharma et al.~\cite{sharma2025indicsynth} & \texttt{CC BY-NC 4.0} & Studio-clean synthetic Hindi from \texttt{FreeVC-24} (WavLM-Large + VITS, 24$\to$16\,kHz) and \texttt{XTTS-v2} (GPT-2 neural-codec LM + HiFi-GAN/UnivNet); trimmed from $\ge 4.6\,\text{s}$. \\
+    \textbf{Teacher: Urdu-W2V-BERT} & \texttt{JuniKhan123/\allowbreak urdu-\allowbreak deepfake-\allowbreak detector-\allowbreak unified\_\allowbreak for\_\allowbreak gradio\_\allowbreak app} (\texttt{w2v-bert-2.0}~\cite{barrault2023seamless}) & Non-commercial research & Fine-tuned on 5,415 clips (4,754 random CSALT + 247 WhatsApp + 340 YouTube + 74 ElevenLabs); 99.83\% val / 99.32\% test acc. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Two methodological safeguards govern our data curation. First, \texttt{IndicVoices} carries a gated \texttt{CC BY 4.0} license, whereas \texttt{CSALT} and \texttt{IndicSynth} are strictly \texttt{CC BY-NC 4.0}; consequently, all distilled checkpoints and downstream artifacts in this project are restricted exclusively to non-commercial academic research. Second, because the public \texttt{Urdu-W2V-BERT-Finetuned} teacher was trained on a random 4,754-utterance split of CSALT, its Urdu evaluations are \textit{in-distribution} rather than speaker-disjoint, whereas Hindi (\texttt{IndicVoices} vs.\ \texttt{IndicSynth}) is strictly out-of-domain for the teacher. To eliminate padding artifacts present in an exploratory prototype (\texttt{results.csv}, where unfiltered short Urdu/Hindi utterances distorted by repetitive tile-padding caused 87\%--93\% clean EER), all systematic Hindi recordings enforce a minimum duration of $4.6\,\text{s}$ prior to $4.0375\,\text{s}$ cropping, and all student fine-tuning tracks enforce strict speaker-disjointness (Urdu train Speakers 01--10, held-out test Speakers 11--15; Hindi ID-disjoint training and test partitions).
+
+Specifically, the Track~1 Urdu SOTA benchmark evaluates 100 clips (50 bonafide, 25 VITS, 25 Tacotron2, seed~42) and Track~2 Hindi evaluates 100 clips (50 IndicVoices, 25 FreeVC-24, 25 XTTS-v2, seed~42) across all 7 conditions and 6 models (84 aggregate cells, 8,400 sample score records). Our codec-forensics suite extends across 1,680 fast blind-estimator training waveforms (240 clean clips $\times 7$ conditions) and 1,820 held-out forensic evaluation waveforms (260 clips $\times 7$ conditions; 1,560 paired clean-to-codec damage pairs), while speaker-level pitch profiling covers 148 speaker-tagged bonafide CSALT utterances across Speakers 01--17.
+
+\section{Forensic Diagnosis of Zero-Shot Failure Modes}
+\label{sec:bg_diagnosis}
+
+Evaluating all six detectors across all seven conditions exposes the physical, linguistic, and statistical mechanisms behind zero-shot failure. Figure~\ref{fig:sota_collapse} summarizes the cross-model raw/calibrated EER contrast, score-polarity inversion on Hindi, and fixed-threshold operating collapse across messaging channels.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig2_1_sota_collapse.pdf}
+  \caption{Zero-shot and SOTA benchmark across seven messaging and telephony channels (\texttt{results\_sota\_indic.csv}), illustrating cross-corpus polarity inversion on Hindi, fixed-threshold FRR escalation on Urdu, and the performance gap between compact waveform detectors and the 581.3M-parameter \texttt{W2V-BERT~2.0} teacher.}
+  \label{fig:sota_collapse}
+\end{figure}
+
+\subsection{Multi-Model Benchmark Across Seven Channels}
+\label{subsec:bg_sota_table}
+
+Table~\ref{tab:sota_benchmark} compiles the verified performance of all five functional detectors (plus the audited degenerate \texttt{VoiceGuard-AASIST} reference) on both Track~1 (CSALT Urdu) and Track~2 (Hindi IndicVoices/IndicSynth). Three patterns stand out:
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.25em]
+  \item \textbf{Near-Chance Matched-Domain Urdu Baselines:} On CSALT Urdu, English-trained \texttt{AASIST}, \texttt{AASIST-L}, and \texttt{Wav2Vec2-Base-V2} obtain 7-condition mean EERs of 39.43\%, 43.43\%, and 40.00\%, confirming Munir et al.'s finding that zero-shot \texttt{AASIST-L} operates near chance (49.5\%/52.4\% EER)~\cite{munir2024urdu}. Even multilingual \texttt{Wav2Vec2-\allowbreak XLSR-\allowbreak Deepfake} achieves only 31.71\% mean EER (90\%--100\% $\text{FAR}_0$ at $\tau=0$).
+  \item \textbf{Cross-Corpus Polarity Inversion on Hindi:} On Track~2 Hindi, \texttt{AASIST}, \texttt{AASIST-L}, and \texttt{Wav2Vec2-Base-V2} exhibit complete score inversion across all seven conditions ($\mu_{\text{real}} < \mu_{\text{fake}}$): clean raw EERs are 66.0\%, 54.0\%, and 64.0\% (67.43\%, 56.29\%, and 64.29\% 7-condition means), corresponding to 34.0\%, 46.0\%, and 36.0\% clean calibrated EERs once signs are inverted. Intuitively, these models mistake clean studio synthetic speech for authentic audio while penalizing noisy mobile field recordings from \texttt{IndicVoices}.
+  \item \textbf{Teacher Accuracy vs.\ Multihop Drift:} \texttt{Urdu-W2V-BERT-Finetuned} attains 1.71\% 7-condition mean EER on Urdu and 4.86\% on unseen Hindi (8.0\% \texttt{clean}, 6.0\% \texttt{aac-32k}, and 4.0\% across Opus, \texttt{multihop-2x}, and \texttt{telephony-opus16k}). Even this 581.3M-parameter model suffers real-voice drift under compounded compression on Urdu: mean bonafide scores drop from $+2.26$ (\texttt{clean}) to $+1.44$ (\texttt{opus-12k}, $\text{FRR}_0 = 16\%$) and $+0.92$ (\texttt{multihop-2x}, $\text{FRR}_0 = 26\%$, 6.0\% EER), while spoof scores remain pinned near $-2.30$.
+\end{enumerate}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Multi-model benchmark across seven channels (\texttt{results\_sota\_indic.csv}, 50 real vs.\ 50 fake per track). Urdu cells report Raw EER (\%) and $\text{FRR}_0/\text{FAR}_0$ (\%) at $\tau=0$; Hindi cells report Raw (Calibrated) EER (\%) where polarity inverts.}
+  \label{tab:sota_benchmark}
+  \scriptsize
+  \setlength{\tabcolsep}{2.4pt}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{@{}L{2.55cm}*{8}{>{\centering\arraybackslash}X}@{}}
+    \toprule
+    \textbf{Model} & \textbf{Clean} & \textbf{Opus-12k} & \textbf{Opus-16k} & \textbf{Opus-32k} & \textbf{AAC-32k} & \textbf{Multihop} & \textbf{Tele-16k} & \textbf{7-Cond Mean} \\
+    \midrule
+    \multicolumn{9}{@{}l}{\textbf{Track 1: Matched-Domain Urdu (CSALT)} --- \textit{Raw EER \%} ($\text{FRR}_0/\text{FAR}_0$)} \\
+    \midrule
+    \texttt{AASIST} (298K) & 40.0 (28/44) & 36.0 (36/34) & 38.0 (34/44) & 40.0 (26/44) & 38.0 (34/46) & 40.0 (42/36) & 44.0 (58/34) & \textbf{39.43\%} \\
+    \texttt{AASIST-L} (85K) & 40.0 (50/28) & 42.0 (66/28) & 50.0 (62/20) & 42.0 (58/24) & 42.0 (50/40) & 44.0 (74/18) & 44.0 (88/12) & \textbf{43.43\%} \\
+    \texttt{W2V2-Base-V2} & 38.0 (28/46) & 40.0 (40/40) & 38.0 (32/42) & 40.0 (30/46) & 40.0 (32/46) & 40.0 (50/36) & 44.0 (70/18) & \textbf{40.00\%} \\
+    \texttt{W2V2-XLSR} & 32.0 (0/98) & 36.0 (6/90) & 32.0 (4/96) & 30.0 (0/98) & 30.0 (2/92) & 34.0 (6/90) & 28.0 (0/100) & \textbf{31.71\%} \\
+    \texttt{Urdu-W2V-BERT} & 0.0 (0/0) & 2.0 (16/0) & 0.0 (4/0) & 0.0 (0/0) & 2.0 (12/2) & 6.0 (26/0) & 2.0 (6/2) & \textbf{1.71\%} \\
+    \texttt{VoiceGuard}$^\dagger$ & 18.0 (0/100) & 16.0 (0/100) & 16.0 (0/100) & 16.0 (0/100) & 16.0 (0/100) & 16.0 (0/100) & 12.0 (0/100) & \textit{15.71\%$^\dagger$} \\
+    \midrule
+    \multicolumn{9}{@{}l}{\textbf{Track 2: Cross-Corpus Hindi (IndicVoices vs.\ IndicSynth)} --- \textit{Raw EER \%} (Calibrated EER \% if inverted)} \\
+    \midrule
+    \texttt{AASIST} (inv.) & 66.0 (34.0) & 68.0 (32.0) & 70.0 (30.0) & 66.0 (34.0) & 66.0 (34.0) & 68.0 (32.0) & 68.0 (32.0) & \textbf{67.43\%} (32.6) \\
+    \texttt{AASIST-L} (inv.) & 54.0 (46.0) & 60.0 (40.0) & 56.0 (44.0) & 58.0 (42.0) & 56.0 (44.0) & 54.0 (46.0) & 56.0 (44.0) & \textbf{56.29\%} (43.7) \\
+    \texttt{W2V2-Base-V2} (inv.) & 64.0 (36.0) & 64.0 (36.0) & 62.0 (38.0) & 64.0 (36.0) & 66.0 (34.0) & 64.0 (36.0) & 66.0 (34.0) & \textbf{64.29\%} (35.7) \\
+    \texttt{W2V2-XLSR} & 34.0 & 34.0 & 36.0 & 34.0 & 36.0 & 32.0 & 40.0 & \textbf{35.14\%} \\
+    \texttt{Urdu-W2V-BERT} & \textbf{8.0} & \textbf{4.0} & \textbf{4.0} & \textbf{4.0} & \textbf{6.0} & \textbf{4.0} & \textbf{4.0} & \textbf{4.86\%} \\
+    \texttt{VoiceGuard}$^\dagger$ & 22.0 & 20.0 & 18.0 & 22.0 & 22.0 & 18.0 & 20.0 & \textit{20.29\%$^\dagger$} \\
+    \bottomrule
+  \end{tabularx}
+  \begin{flushleft}
+    \footnotesize $^\dagger$\texttt{VoiceGuard-AASIST} emits collapsed near-constant margins ($+1.8166$ to $+1.8174$ across individual utterances, spread $0.0008$; condition means $+1.8170$ to $+1.8173$, 100.0\% $\text{FAR}_0$ across all conditions on both tracks) and is excluded from valid baseline comparisons.
+  \end{flushleft}
+\end{table}
+
+\subsection{Acoustic Physics of Collapse: Sub-Band Erasure and Manifold Crossing}
+\label{subsec:bg_band_collapse}
+
+To pinpoint why genuine speech drifts monotonically toward spoof scores under compression, we computed Hann-windowed STFT spectra (\texttt{n\_fft=2048}, \texttt{hop=512}) over active frames (within $-50\,\text{dB}$ of peak frame power) across four frequency bands normalized by 0--8\,kHz active power: low ($0$--$300$\,Hz), mid ($300$--$3400$\,Hz), upper ($3.4$--$6$\,kHz), and high ($6$--$8$\,kHz). Table~\ref{tab:band_collapse} reports the verified group statistics directly from the forensics log (\texttt{results\_\allowbreak codec\_\allowbreak forensics.json}, 4,516 CSV rows), revealing two distinct physical mechanisms.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Verified acoustic sub-band energy ratios, spectral flatness, centroid, and 95\% rolloff across compression regimes (\texttt{results\_codec\_forensics.json}).}
+  \label{tab:band_collapse}
+  \scriptsize
+  \setlength{\tabcolsep}{1.6pt}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{@{}L{0.88cm}L{1.80cm}Y C{1.24cm}C{1.42cm}C{1.32cm}C{1.32cm}C{1.15cm}C{1.20cm}C{1.22cm}@{}}
+    \toprule
+    \textbf{Track} & \textbf{Condition} & \textbf{Group ($n$)} & \textbf{0--300\,Hz} & \textbf{0.3--3.4\,kHz} & \textbf{3.4--6\,kHz} & \textbf{6--8\,kHz} & \textbf{Flat.} & \textbf{Cent.\newline(Hz)} & \textbf{Roll95\newline(Hz)} \\
+    \midrule
+    Urdu & \texttt{clean} & Real Bonafide (80) & 0.3365 & 0.6526 & \textbf{0.00881} & \textbf{0.002040} & 0.0111 & 633.7 & 1474.6 \\
+         & \texttt{clean} & Fake VITS (40) & 0.3948 & 0.5978 & 0.00618 & 0.001235 & 0.0129 & 578.4 & 1368.1 \\
+         & \texttt{clean} & Fake Tacotron2 (40) & 0.2722 & 0.7232 & 0.00397 & 0.000649 & 0.0027 & 558.3 & 1028.9 \\
+         & \texttt{opus-16k} & Real Bonafide (80) & 0.3368 & 0.6553 & 0.00692 & 0.000976 & 0.0108 & 588.6 & 1341.7 \\
+         & \texttt{multihop-2x} & Real Bonafide (80) & 0.3377 & 0.6553 & 0.00631 & 0.000745 & 0.0099 & 572.8 & 1289.6 \\
+         & \texttt{tele-opus16k} & Real Bonafide (80) & 0.1274 & 0.8701 & \textbf{0.00246} & \textbf{0.000007} & 0.0040 & 637.2 & 1337.8 \\
+         & \texttt{tele-opus16k} & Fake VITS (40) & 0.1467 & 0.8516 & 0.00174 & 0.000004 & 0.0029 & 607.3 & 1284.2 \\
+         & \texttt{tele-opus16k} & Fake Tacotron2 (40) & 0.0935 & 0.9054 & 0.00109 & 0.000003 & 0.0009 & 579.4 & 975.9 \\
+    \midrule
+    Hindi & \texttt{clean} & Real IndicVoices (50) & 0.2915 & 0.6977 & 0.00880 & 0.001978 & 0.0116 & 666.2 & 1478.6 \\
+          & \texttt{clean} & Fake XTTS-v2 (25) & \textbf{0.5895} & 0.4050 & 0.00389 & 0.001601 & 0.0138 & 568.6 & 1284.1 \\
+          & \texttt{clean} & Fake FreeVC-24 (25) & 0.3191 & 0.6755 & 0.00415 & 0.001185 & 0.0123 & 571.3 & 1216.1 \\
+          & \texttt{tele-opus16k} & Real IndicVoices (50) & 0.1111 & 0.8855 & 0.00344 & 0.000009 & 0.0029 & 661.1 & 1337.8 \\
+          & \texttt{tele-opus16k} & Fake XTTS-v2 (25) & \textbf{0.2747} & 0.7242 & 0.00118 & 0.000005 & 0.0045 & 644.6 & 1302.1 \\
+          & \texttt{tele-opus16k} & Fake FreeVC-24 (25) & 0.1336 & 0.8653 & 0.00109 & 0.000004 & 0.0051 & 664.3 & 1242.7 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+First, high-frequency discriminability collapses asymmetrically across channels. In clean Urdu speech, bonafide audio carries nearly triple the 6--8\,kHz power of Tacotron2 (0.002040 vs.\ 0.000649) and 65\% more than VITS (0.001235). By \texttt{multihop-2x}, real 6--8\,kHz energy drops by 63.5\% (to 0.000745), and under \texttt{telephony-opus16k}, 3.4--6\,kHz energy drops by 72.0\% ($0.00881 \to 0.00246$) while 6--8\,kHz energy vanishes below $10^{-5}$ ($7\times 10^{-6}$ real, $4\times 10^{-6}$ VITS, $3\times 10^{-6}$ Tacotron2), compressing the pooled 3.4--8\,kHz separation gap between bonafide and spoofed speech by 78.2\% on Urdu (56.9\% on Hindi, 67.6\% cross-track average). Paired two-sided Wilcoxon signed-rank tests from \texttt{clean} to \texttt{telephony-opus16k} confirm highly significant degradation across all spectral cues for real Urdu ($n=80$: $\Delta\text{upper}$ median $-0.00199$, $p = 7.85\times 10^{-15}$; $\Delta\text{high}$ median $-0.00024$, $p = 7.85\times 10^{-15}$; $\Delta\text{flatness}$ median $-0.00393$, $p = 2.51\times 10^{-14}$; $\Delta\text{centroid}$ median $+33.98\,\text{Hz}$, $p = 0.0352$; $\Delta\text{rolloff95}$ median $-21.15\,\text{Hz}$, $p = 0.0420$) and real Hindi ($n=50$: $\Delta\text{upper}$ median $-0.00164$, $p = 1.78\times 10^{-15}$; $\Delta\text{high}$ median $-0.00032$, $p = 1.02\times 10^{-10}$; $\Delta\text{rolloff95}$ median $-79.83\,\text{Hz}$, $p = 7.55\times 10^{-4}$; $\Delta\text{centroid}$ $p = 0.553$).
+
+Second, computing a 10-feature clean-manifold margin $M(z) = \|z - c_{\text{fake}}\|_2 - \|z - c_{\text{real}}\|_2$ shows that real Urdu utterances physically cross the clean acoustic boundary under compression: the bonafide centroid margin falls monotonically from $+0.078$ (\texttt{clean}) to $+0.006$ (\texttt{opus-12k}), $-0.059$ (\texttt{opus-16k}), $-0.123$ (\texttt{multihop-2x}), and $-0.251$ (\texttt{telephony-opus16k}), intersecting the VITS spoof manifold ($+0.045 \to -0.350$). Meanwhile, on Hindi, \texttt{XTTS-v2} carries excessive sub-300\,Hz energy (0.5895 vs.\ 0.2915 real), explaining why the 300\,Hz telephony high-pass filter suppresses low-frequency generator cues and lifts \texttt{XLSR} \texttt{XTTS-v2} spoof logits by $+0.93$ relative to \texttt{clean} ($+0.64$ to $+1.58$; $+1.93$ relative to \texttt{multihop-2x}), increasing its \texttt{XTTS-v2} EER from 28.0\% (\texttt{clean}) and 24.0\% (\texttt{multihop-2x}) to 40.0\% (\texttt{telephony-opus16k}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig2_2_codec_forensics_calibration.pdf}
+  \caption{Acoustic physics of codec collapse and runtime calibration failure (\texttt{results\_\allowbreak codec\_\allowbreak forensics.json}). Lossy Opus/AAC coding and telephony filtering erode 3.4--8\,kHz energy, while both blind and ground-truth oracle threshold calibration degrade fixed-operating-point FRR.}
+  \label{fig:codec_forensics_calibration}
+\end{figure}
+
+\subsection{Blind Channel Estimation and Oracle Threshold Calibration Failure}
+\label{subsec:bg_calibration_failure}
+
+A natural remediation hypothesis is to infer the unknown channel at test time and adjust the detection threshold accordingly. Testing this hypothesis directly on the forensics dataset (\texttt{results\_\allowbreak codec\_\allowbreak forensics.json}; $n_{\text{train}}=1{,}680$, $n_{\text{eval}}=1{,}820$) proves it ineffective in both blind and oracle settings (Figure~\ref{fig:codec_forensics_calibration}). A lightweight 8-feature multinomial softmax regressor trained on within-clip normalized spectral statistics achieves only \textbf{56.87\%} 3-way held-out regime accuracy (\texttt{clean/hq}: 38.7\% recall, \texttt{low/mhop}: 66.8\%, \texttt{telephony}: 81.5\%) and 30.11\% 7-way condition accuracy (0.403\,ms median latency), while a Ridge severity regressor on the 0--5 ordinal scale reaches Spearman $\rho = 0.4086$ ($p = 3.68\times 10^{-74}$, MAE 1.328).
+
+Even more decisively, 5-fold file-disjoint cross-validation of post-hoc operating-point calibration at $\text{FAR}=5\%$ across the 24 compressed \texttt{AASIST} and \texttt{AASIST-L} cells (\texttt{static} baseline: 71.67\% FRR, 8.67\% FAR) demonstrates that channel-conditioned thresholding fails even with ground-truth channel labels: \texttt{blind\_\allowbreak regime} changes FRR by $+4.67\,\text{pp}$ ($\Delta\text{FAR} = -2.33\,\text{pp}$), \texttt{blind\_\allowbreak prob\_\allowbreak blend} by $+5.08\,\text{pp}$ ($-3.08\,\text{pp}$), \texttt{oracle\_\allowbreak regime} (ground-truth channel family) by \textbf{$+4.17\,\text{pp}$} ($-2.42\,\text{pp}$), and \texttt{oracle\_\allowbreak cond} by $+3.67\,\text{pp}$ ($-1.33\,\text{pp}$). Across all 72 compressed model-condition cells, continuous linear score shifting (\texttt{blind\_\allowbreak shift\_\allowbreak lin}) lowers FRR by $-8.77\,\text{pp}$ only by inflating FAR by \textbf{$+13.56\,\text{pp}$}, flooding false acceptances. Because codec loss compresses real and synthetic score distributions together, post-hoc threshold adjustment cannot restore lost separability.
+
+\subsection{Speaker \texorpdfstring{$F_0$}{F0} Pitch-Polarization Law and Per-Generator Vulnerability}
+\label{subsec:bg_speaker_f0}
+
+Disaggregating error rates across the 148 speaker-tagged bonafide CSALT utterances (\texttt{Speaker\_01--17}) and across the four synthetic generators (\texttt{results\_\allowbreak generator\_\allowbreak and\_\allowbreak ensemble.json}) reveals strong speaker-dependent and generator-dependent asymmetries (Figure~\ref{fig:speaker_f0_generators}):
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig2_3_speaker_f0_and_generators.pdf}
+  \caption{Speaker $F_0$ pitch-polarization law across 148 bonafide utterances (\texttt{Speaker\_01--17}) and per-generator vulnerability matrix (\texttt{results\_generator\_and\_ensemble.json}), showing acute telephony false rejections on low-$F_0$ male voices alongside high spoof evasion for high-$F_0$ female fakes and VITS/XTTS-v2 generators.}
+  \label{fig:speaker_f0_generators}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=0.3em]
+  \item \textbf{Speaker $F_0$ Pitch-Polarization Law:} Across the 17 speakers, \texttt{AASIST} telephony real-voice drift correlates positively with spectral centroid ($r = +0.5654$), above-3.4\,kHz energy ($r = +0.4629$), and mean fundamental frequency $F_0$ ($r = +0.4483$). Partitioning speakers into pitch tertiles exposes opposite vulnerabilities:
+    \begin{itemize}[leftmargin=1.2em,itemsep=0.15em]
+      \item \textit{Low-$F_0$ Male (6 speakers, mean 128.83\,Hz, 0.729\% energy $>3.4$\,kHz):} Because low-pitched voices possess sparse harmonic energy above 3.4\,kHz even before compression, telephony filtering drives \texttt{AASIST} $\text{FRR}_0$ from 30.56\% (\texttt{clean}) to 44.45\% (\texttt{multihop-2x}) and \textbf{77.78\%} (\texttt{telephony-opus16k}, mean drift $-4.823$ logits), while \texttt{Urdu-W2V-BERT} reaches 36.11\% multihop FRR (\texttt{Speaker\_14} hitting 100\% FRR).
+      \item \textit{Mid-$F_0$ (5 speakers, mean 163.69\,Hz, 2.190\% energy $>3.4$\,kHz):} \texttt{AASIST} $\text{FRR}_0$ progresses $40.00\% \to 60.00\% \to 66.67\%$ (drift $-3.700$), with \texttt{W2V-BERT} at 15.00\% multihop FRR.
+      \item \textit{High-$F_0$ Female (6 speakers, mean 246.41\,Hz, 3.133\% energy $>3.4$\,kHz):} Bonafide speech retains upper-band harmonics better (\texttt{AASIST} $\text{FRR}_0$: $11.11\% \to 22.22\% \to 33.33\%$, drift $-3.165$), \textit{but} synthetic female clones achieve the highest spoof evasion, with clean \texttt{AASIST} $\text{FAR}_0$ reaching 100\% on \texttt{Speaker\_01}, 80\% on \texttt{Speaker\_12}, and 67\% on \texttt{Speaker\_04}.
+    \end{itemize}
+  \item \textbf{Per-Generator Vulnerability Ordering:} On matched-domain Urdu, flow/VAE-based \textbf{VITS} (\texttt{Spoofed\_TTS}) is $2.2$--$2.9\times$ ($2.20$--$2.85\times$) harder to detect than autoregressive \textbf{Tacotron2} (\texttt{AASIST} 44.0\% / 47.0\% / 57.0\% EER on VITS vs.\ 20.0\% flat on Tacotron2 across clean/multihop/telephony; \texttt{W2V-BERT} 0.0\% / 8.0\% / 4.0\% on VITS vs.\ 0.0\% across all conditions on Tacotron2). On Hindi, once polarity is calibrated, discrete-codec \textbf{XTTS-v2} is substantially harder than \texttt{FreeVC-24} (\texttt{AASIST} calibrated EER 48.0\% / 49.0\% / 44.0\% vs.\ 16.0\% / 12.0\% / 16.0\%). Furthermore, error patterns between waveform and SSL detectors exhibit near-orthogonality ($r_{\text{err}} = 0.060$ on Urdu \texttt{multihop-2x}, $0.025$ on Hindi \texttt{clean}), reinforcing the benefit of cross-paradigm knowledge transfer from a multilingual SSL teacher into a compact waveform graph student.
+\end{itemize}

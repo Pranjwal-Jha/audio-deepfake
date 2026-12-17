@@ -1,0 +1,57 @@
+\contentsline {chapter}{Candidate's Declaration}{2}{section*.1}%
+\contentsline {chapter}{Certificate}{3}{section*.2}%
+\contentsline {chapter}{Abstract}{4}{section*.3}%
+\contentsline {chapter}{Acknowledgement}{5}{section*.4}%
+\contentsline {chapter}{List of Figures}{8}{section*.6}%
+\contentsline {chapter}{List of Tables}{10}{section*.7}%
+\contentsline {chapter}{List of Abbreviations}{12}{section*.8}%
+\contentsline {chapter}{\numberline {1}Introduction}{13}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Voice-Cloning Threats in Hindi and Urdu Messaging}{13}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Messaging and Telephony Channel Conditions}{13}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Limitations of Existing Audio Deepfake Detectors}{15}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Problem Statement and Research Objectives}{16}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Summary of Contributions and Report Organization}{17}{section.1.5}%
+\contentsline {chapter}{\numberline {2}Technical Background and Forensic Diagnosis}{18}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Audio Anti-Spoofing Architectures}{18}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Waveform Graph Attention Networks: AASIST and AASIST-L}{18}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Self-Supervised Speech Transformers}{19}{subsection.2.1.2}%
+\contentsline {section}{\numberline {2.2}Evaluation Metrics and Threshold Calibration Collapse}{20}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Datasets, Speech Generators, and Verified Licensing}{21}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Forensic Diagnosis of Zero-Shot Failure Modes}{22}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Multi-Model Benchmark Across Seven Channels}{23}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Acoustic Physics of Collapse: Sub-Band Erasure and Manifold Crossing}{23}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}Blind Channel Estimation and Oracle Threshold Calibration Failure}{25}{subsection.2.4.3}%
+\contentsline {subsection}{\numberline {2.4.4}Speaker $F_0$ Pitch-Polarization Law and Per-Generator Vulnerability}{26}{subsection.2.4.4}%
+\contentsline {chapter}{\numberline {3}Literature Review}{29}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Classical and Self-Supervised Anti-Spoofing Benchmarks}{29}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Indic and Low-Resource Multilingual Deepfake Detection}{30}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Codec Robustness, Consistency Learning, and Efficient Distillation}{31}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Synthesis Comparison and Research Gap}{31}{section.3.4}%
+\contentsline {chapter}{\numberline {4}Proposed Methodology (\texttt {Indic-CodecKD} and Edge Scanner)}{33}{chapter.4}%
+\contentsline {section}{\numberline {4.1}System Overview and Student--Teacher Architecture}{33}{section.4.1}%
+\contentsline {paragraph}{Frozen Multilingual SSL Teacher.}{33}{paragraph*.18}%
+\contentsline {paragraph}{Lightweight Graph Students and Fixed Sinc Front-End.}{34}{paragraph*.19}%
+\contentsline {paragraph}{Paired Bilingual Multi-Codec Bank.}{34}{paragraph*.20}%
+\contentsline {section}{\numberline {4.2}Paired Multi-Channel Distillation Objective}{35}{section.4.2}%
+\contentsline {paragraph}{Four-Component Training Loss.}{35}{paragraph*.22}%
+\contentsline {paragraph}{Controlled Ablation Variants (\texttt {M1}--\texttt {M6}).}{37}{paragraph*.23}%
+\contentsline {section}{\numberline {4.3}Post-Training Compression for Edge Deployment}{38}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Hybrid Platt Calibration and Real-Time Streaming CPU Scanner}{39}{section.4.4}%
+\contentsline {paragraph}{Out-of-Fold Platt Log-Odds Calibration (\texttt {E1}--\texttt {E5}).}{39}{paragraph*.24}%
+\contentsline {paragraph}{Blind Spectral Channel Diagnostics (\texttt {ChannelAnalyzer}).}{39}{paragraph*.25}%
+\contentsline {paragraph}{Sliding-Window Inference and Tri-State Verdict Aggregation.}{40}{paragraph*.26}%
+\contentsline {chapter}{\numberline {5}Implementation and Experimental Evaluation}{41}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Experimental Setup and Reproducibility}{41}{section.5.1}%
+\contentsline {section}{\numberline {5.2}\texttt {Indic-CodecKD} Ablation Study (\texttt {M0}--\texttt {M6})}{42}{section.5.2}%
+\contentsline {paragraph}{What \texttt {Indic-CodecKD} Adds Beyond Augmentation (\texttt {M5}/\texttt {M6} vs.\ \texttt {M3}).}{42}{paragraph*.30}%
+\contentsline {paragraph}{Transparent Diagnosis of Telephony Overshoot on Negative Frozen Thresholds.}{44}{paragraph*.31}%
+\contentsline {section}{\numberline {5.3}On-Device Compression and Hardware Benchmark (\texttt {OD1}--\texttt {OD7})}{44}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Hybrid Platt Fusion vs.\ Single-Model Distillation (\texttt {E1}--\texttt {E5} and Dual-FT \texttt {B+C})}{46}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Live Streaming CPU Voice-Note Scanner Evaluation}{47}{section.5.5}%
+\contentsline {paragraph}{Accuracy, Exact Outliers, and CPU Throughput.}{47}{paragraph*.37}%
+\contentsline {paragraph}{Spliced Partial-Spoof Composites and Failed Channel-Regime Verification Check.}{49}{paragraph*.38}%
+\contentsline {chapter}{\numberline {6}Conclusion, Limitations, and Future Work}{51}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Summary of Key Contributions and Findings}{51}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Technical Limitations, Dataset Scope, and Academic Integrity Reflections}{52}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Future Work}{54}{section.6.3}%
+\contentsline {chapter}{Bibliography}{55}{section*.39}%

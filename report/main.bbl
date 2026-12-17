@@ -1,0 +1,1527 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{munir2024urdu}{inproceedings}{}{}
+      \name{author}{7}{}{%
+        {{hash=5fd103697fbeba75b64a11bac096f20f}{%
+           family={Munir},
+           familyi={M\bibinitperiod},
+           given={Sheza},
+           giveni={S\bibinitperiod}}}%
+        {{hash=368d1f152acca7d223bf6f1a592ba1f7}{%
+           family={Sajjad},
+           familyi={S\bibinitperiod},
+           given={Wassay},
+           giveni={W\bibinitperiod}}}%
+        {{hash=9ea063c75aaaff43307dcf692ff0e71a}{%
+           family={Raza},
+           familyi={R\bibinitperiod},
+           given={Mukeet},
+           giveni={M\bibinitperiod}}}%
+        {{hash=37de87113ade1a8d87ac01e974e3930e}{%
+           family={Abbas},
+           familyi={A\bibinitperiod},
+           given={Emaan},
+           giveni={E\bibinitperiod}}}%
+        {{hash=fde77c33e44d1d2490928e5f46864c2d}{%
+           family={Azeemi},
+           familyi={A\bibinitperiod},
+           given={Abdul\bibnamedelima Hameed},
+           giveni={A\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=20cd1cbbbae9888d7dd24faff9e20d0c}{%
+           family={Qazi},
+           familyi={Q\bibinitperiod},
+           given={Ihsan\bibnamedelima Ayyub},
+           giveni={I\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=e77cce4284b647e1063dfdc0d921b517}{%
+           family={Raza},
+           familyi={R\bibinitperiod},
+           given={Agha\bibnamedelima Ali},
+           giveni={A\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+      }
+      \strng{namehash}{588f6d67437eb2af3d66b6badbcab246}
+      \strng{fullhash}{1f0ab3074035c3d261f2242a26cc6026}
+      \strng{fullhashraw}{1f0ab3074035c3d261f2242a26cc6026}
+      \strng{bibnamehash}{588f6d67437eb2af3d66b6badbcab246}
+      \strng{authorbibnamehash}{588f6d67437eb2af3d66b6badbcab246}
+      \strng{authornamehash}{588f6d67437eb2af3d66b6badbcab246}
+      \strng{authorfullhash}{1f0ab3074035c3d261f2242a26cc6026}
+      \strng{authorfullhashraw}{1f0ab3074035c3d261f2242a26cc6026}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Findings of the Association for Computational Linguistics: ACL 2024}
+      \field{title}{Deepfake Defense: Constructing and Evaluating a Specialized {Urdu} Deepfake Audio Dataset}
+      \field{year}{2024}
+      \field{pages}{14470\bibrangedash 14480}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.18653/v1/2024.findings-acl.861
+      \endverb
+    \endentry
+    \entry{sharma2025indicsynth}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{hash=c035023bdd8384b9585eca8a7f03aec6}{%
+           family={Sharma},
+           familyi={S\bibinitperiod},
+           given={Divya\bibnamedelima V.},
+           giveni={D\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
+        {{hash=30ee1dc5c1c8fae45ea09b0ae596087b}{%
+           family={Ekbote},
+           familyi={E\bibinitperiod},
+           given={Vijval},
+           giveni={V\bibinitperiod}}}%
+        {{hash=00524f89007df713720871d3d690b694}{%
+           family={Gupta},
+           familyi={G\bibinitperiod},
+           given={Anubha},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{1a0f107f89d5dcc6ba6837e5c64d2487}
+      \strng{fullhash}{1a0f107f89d5dcc6ba6837e5c64d2487}
+      \strng{fullhashraw}{1a0f107f89d5dcc6ba6837e5c64d2487}
+      \strng{bibnamehash}{1a0f107f89d5dcc6ba6837e5c64d2487}
+      \strng{authorbibnamehash}{1a0f107f89d5dcc6ba6837e5c64d2487}
+      \strng{authornamehash}{1a0f107f89d5dcc6ba6837e5c64d2487}
+      \strng{authorfullhash}{1a0f107f89d5dcc6ba6837e5c64d2487}
+      \strng{authorfullhashraw}{1a0f107f89d5dcc6ba6837e5c64d2487}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proc. 63rd Annual Meeting of the Association for Computational Linguistics (ACL)}
+      \field{title}{{IndicSynth}: A Large-Scale Multilingual Synthetic Speech Dataset for Low-Resource {Indian} Languages}
+      \field{year}{2025}
+      \field{pages}{22037\bibrangedash 22060}
+      \range{pages}{24}
+      \verb{doi}
+      \verb 10.18653/v1/2025.acl-long.1070
+      \endverb
+    \endentry
+    \entry{wang2020asvspoof2019}{article}{}{}
+      \name{author}{18}{}{%
+        {{hash=03d3e23852937fa39b0e34246c4ecd1d}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Xin},
+           giveni={X\bibinitperiod}}}%
+        {{hash=64bfb2b1761cc3077e7b25f2eaa562ee}{%
+           family={Yamagishi},
+           familyi={Y\bibinitperiod},
+           given={Junichi},
+           giveni={J\bibinitperiod}}}%
+        {{hash=d9746848fcce379f30da4fa8db258240}{%
+           family={Todisco},
+           familyi={T\bibinitperiod},
+           given={Massimiliano},
+           giveni={M\bibinitperiod}}}%
+        {{hash=d2e27df6f9b4a74274d968103b276375}{%
+           family={Delgado},
+           familyi={D\bibinitperiod},
+           given={Héctor},
+           giveni={H\bibinitperiod}}}%
+        {{hash=24d798af6af6148c6db71152253615f1}{%
+           family={Nautsch},
+           familyi={N\bibinitperiod},
+           given={Andreas},
+           giveni={A\bibinitperiod}}}%
+        {{hash=e4022cbee16cd294b79b020fa73f9b9c}{%
+           family={Evans},
+           familyi={E\bibinitperiod},
+           given={Nicholas},
+           giveni={N\bibinitperiod}}}%
+        {{hash=5312114af60e272aa8e7acde6e72a1a3}{%
+           family={Sahidullah},
+           familyi={S\bibinitperiod},
+           given={Md},
+           giveni={M\bibinitperiod}}}%
+        {{hash=8e7fc71d439931c367915b88209d915f}{%
+           family={Vestman},
+           familyi={V\bibinitperiod},
+           given={Ville},
+           giveni={V\bibinitperiod}}}%
+        {{hash=0adea8b988e4a3eac751bcf14a5edf11}{%
+           family={Kinnunen},
+           familyi={K\bibinitperiod},
+           given={Tomi},
+           giveni={T\bibinitperiod}}}%
+        {{hash=4b1c8475d6ba863aeabd315d2f10c9cf}{%
+           family={Lee},
+           familyi={L\bibinitperiod},
+           given={Kong\bibnamedelima Aik},
+           giveni={K\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=f8d23260ca0e7ae53de0c06aa353af80}{%
+           family={Juvela},
+           familyi={J\bibinitperiod},
+           given={Lauri},
+           giveni={L\bibinitperiod}}}%
+        {{hash=593ac9d9e9596471923b7e3953a8acff}{%
+           family={Alku},
+           familyi={A\bibinitperiod},
+           given={Paavo},
+           giveni={P\bibinitperiod}}}%
+        {{hash=66009706e73f16f43ef977431dd73c71}{%
+           family={Peng},
+           familyi={P\bibinitperiod},
+           given={Yu-Huai},
+           giveni={Y\bibinithyphendelim H\bibinitperiod}}}%
+        {{hash=86f883b13f572aae6ae7839a8b7c4f8c}{%
+           family={Hwang},
+           familyi={H\bibinitperiod},
+           given={Hsin-Te},
+           giveni={H\bibinithyphendelim T\bibinitperiod}}}%
+        {{hash=1f4dedf9b9690e5648804ba97f7dbbdd}{%
+           family={Tsao},
+           familyi={T\bibinitperiod},
+           given={Yu},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=47e384462ad03a0c03ae0b911f31f833}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Hsin-Min},
+           giveni={H\bibinithyphendelim M\bibinitperiod}}}%
+        {{hash=ebaa672fc5c5a6072d5413594124c864}{%
+           family={Le\bibnamedelima Maguer},
+           familyi={L\bibinitperiod\bibinitdelim M\bibinitperiod},
+           given={Sébastien},
+           giveni={S\bibinitperiod}}}%
+        {{hash=289f7783ec708dc87fc345ccf5c8fb25}{%
+           family={Becker},
+           familyi={B\bibinitperiod},
+           given={Markus},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{aeaae95a3851acdb0d7c761eee05b973}
+      \strng{fullhash}{b3152b3ad6a196d62a450874d7835f28}
+      \strng{fullhashraw}{b3152b3ad6a196d62a450874d7835f28}
+      \strng{bibnamehash}{aeaae95a3851acdb0d7c761eee05b973}
+      \strng{authorbibnamehash}{aeaae95a3851acdb0d7c761eee05b973}
+      \strng{authornamehash}{aeaae95a3851acdb0d7c761eee05b973}
+      \strng{authorfullhash}{b3152b3ad6a196d62a450874d7835f28}
+      \strng{authorfullhashraw}{b3152b3ad6a196d62a450874d7835f28}
+      \field{extraname}{1}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Computer Speech \& Language}
+      \field{title}{{ASVspoof 2019}: A Large-Scale Public Database of Synthesized, Converted and Replayed Speech}
+      \field{volume}{64}
+      \field{year}{2020}
+      \field{pages}{101114}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.csl.2020.101114
+      \endverb
+    \endentry
+    \entry{javed2024indicvoices}{inproceedings}{}{}
+      \name{author}{21}{}{%
+        {{hash=6a78a6f8448b1eca02b142a4d8619714}{%
+           family={Javed},
+           familyi={J\bibinitperiod},
+           given={Tahir},
+           giveni={T\bibinitperiod}}}%
+        {{hash=2e3871735123353143522c1ea8b6d73a}{%
+           family={Nawale},
+           familyi={N\bibinitperiod},
+           given={Janki\bibnamedelima Atul},
+           giveni={J\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=434c6a53579756243797c3b6bddf6461}{%
+           family={George},
+           familyi={G\bibinitperiod},
+           given={Eldho\bibnamedelima Ittan},
+           giveni={E\bibinitperiod\bibinitdelim I\bibinitperiod}}}%
+        {{hash=b968d36be5c5194346b988cb2fcc0381}{%
+           family={Joshi},
+           familyi={J\bibinitperiod},
+           given={Sakshi},
+           giveni={S\bibinitperiod}}}%
+        {{hash=65eb3c485ee92545dd766689fc4caefb}{%
+           family={Bhogale},
+           familyi={B\bibinitperiod},
+           given={Kaushal\bibnamedelima Santosh},
+           giveni={K\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=b7fff7c70fee104249d2077383d52545}{%
+           family={Mehendale},
+           familyi={M\bibinitperiod},
+           given={Deovrat},
+           giveni={D\bibinitperiod}}}%
+        {{hash=7c7d8c24f32a4eb92c996cf31a5860fe}{%
+           family={Sethi},
+           familyi={S\bibinitperiod},
+           given={Ishvinder\bibnamedelima Virender},
+           giveni={I\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
+        {{hash=8488b3e1b28c45dc0af9f25a77b0faf4}{%
+           family={Ananthanarayanan},
+           familyi={A\bibinitperiod},
+           given={Aparna},
+           giveni={A\bibinitperiod}}}%
+        {{hash=3697fd2204c85753db0d46a3d382e7d3}{%
+           family={Faquih},
+           familyi={F\bibinitperiod},
+           given={Hafsah},
+           giveni={H\bibinitperiod}}}%
+        {{hash=4d3e3e225dcbb4a0866436115701e2df}{%
+           family={Palit},
+           familyi={P\bibinitperiod},
+           given={Pratiti},
+           giveni={P\bibinitperiod}}}%
+        {{hash=644c8e50c55120d5d15abc9ea57d492a}{%
+           family={Ravishankar},
+           familyi={R\bibinitperiod},
+           given={Sneha},
+           giveni={S\bibinitperiod}}}%
+        {{hash=a59381683af3bf610b35eccde7edc82e}{%
+           family={Sukumaran},
+           familyi={S\bibinitperiod},
+           given={Saranya},
+           giveni={S\bibinitperiod}}}%
+        {{hash=5ee3d8b6b6d2cdc949ee211b5020b0f5}{%
+           family={Panchagnula},
+           familyi={P\bibinitperiod},
+           given={Tripura},
+           giveni={T\bibinitperiod}}}%
+        {{hash=a994c25fc950cfcb8e76fb7cd188c7d7}{%
+           family={Murali},
+           familyi={M\bibinitperiod},
+           given={Sunjay},
+           giveni={S\bibinitperiod}}}%
+        {{hash=0a99ca200114fafb4f7d7adabae3f8ba}{%
+           family={Gandhi},
+           familyi={G\bibinitperiod},
+           given={Kunal\bibnamedelima Sharad},
+           giveni={K\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=cdf42a2e76a00a528af227f9594836a6}{%
+           family={R},
+           familyi={R\bibinitperiod},
+           given={Ambujavalli},
+           giveni={A\bibinitperiod}}}%
+        {{hash=1a9d5ae96b014673169360043008c396}{%
+           family={K.\bibnamedelimi M.},
+           familyi={K\bibinitperiod\bibinitdelim M\bibinitperiod},
+           given={Manickam},
+           giveni={M\bibinitperiod}}}%
+        {{hash=57afdb824a46c1e0b24cf40d1f60e701}{%
+           family={Vaijayanthi},
+           familyi={V\bibinitperiod},
+           given={C.\bibnamedelimi Venkata},
+           giveni={C\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
+        {{hash=6f3846be07ff7196bec5257619d0a667}{%
+           family={Karunganni},
+           familyi={K\bibinitperiod},
+           given={Krishnan\bibnamedelimb Srinivasa\bibnamedelima Raghavan},
+           giveni={K\bibinitperiod\bibinitdelim S\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=7a520395dba3ba7589dc303f1bde21b8}{%
+           family={Kumar},
+           familyi={K\bibinitperiod},
+           given={Pratyush},
+           giveni={P\bibinitperiod}}}%
+        {{hash=620c69e905e599a451eba3f56f8e43f0}{%
+           family={Khapra},
+           familyi={K\bibinitperiod},
+           given={Mitesh\bibnamedelima M.},
+           giveni={M\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+      }
+      \strng{namehash}{d794e9518a61a0218ae61118f88ecdad}
+      \strng{fullhash}{8a663ba4b31ac1e3b98bae029ba10a9b}
+      \strng{fullhashraw}{8a663ba4b31ac1e3b98bae029ba10a9b}
+      \strng{bibnamehash}{d794e9518a61a0218ae61118f88ecdad}
+      \strng{authorbibnamehash}{d794e9518a61a0218ae61118f88ecdad}
+      \strng{authornamehash}{d794e9518a61a0218ae61118f88ecdad}
+      \strng{authorfullhash}{8a663ba4b31ac1e3b98bae029ba10a9b}
+      \strng{authorfullhashraw}{8a663ba4b31ac1e3b98bae029ba10a9b}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Findings of the Association for Computational Linguistics: ACL 2024}
+      \field{title}{{IndicVoices}: Towards Building an Inclusive, Multilingual Speech Dataset for {Indian} Languages}
+      \field{year}{2024}
+      \field{pages}{10740\bibrangedash 10782}
+      \range{pages}{43}
+      \verb{doi}
+      \verb 10.18653/v1/2024.findings-acl.639
+      \endverb
+    \endentry
+    \entry{valin2012opus}{report}{}{}
+      \name{author}{3}{}{%
+        {{hash=fba88511ddfa6a8f148f55369289f611}{%
+           family={Valin},
+           familyi={V\bibinitperiod},
+           given={Jean-Marc},
+           giveni={J\bibinithyphendelim M\bibinitperiod}}}%
+        {{hash=9ec90a956581b2b411dca5b6b7bd5277}{%
+           family={Vos},
+           familyi={V\bibinitperiod},
+           given={Koen},
+           giveni={K\bibinitperiod}}}%
+        {{hash=f7c307552a4070cda08f5d7980db1f28}{%
+           family={Terriberry},
+           familyi={T\bibinitperiod},
+           given={Timothy\bibnamedelima B.},
+           giveni={T\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Internet Engineering Task Force (IETF)}%
+      }
+      \strng{namehash}{b9e78b4d587b3236f7573f77e219ef51}
+      \strng{fullhash}{b9e78b4d587b3236f7573f77e219ef51}
+      \strng{fullhashraw}{b9e78b4d587b3236f7573f77e219ef51}
+      \strng{bibnamehash}{b9e78b4d587b3236f7573f77e219ef51}
+      \strng{authorbibnamehash}{b9e78b4d587b3236f7573f77e219ef51}
+      \strng{authornamehash}{b9e78b4d587b3236f7573f77e219ef51}
+      \strng{authorfullhash}{b9e78b4d587b3236f7573f77e219ef51}
+      \strng{authorfullhashraw}{b9e78b4d587b3236f7573f77e219ef51}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{9}
+      \field{number}{6716}
+      \field{title}{Definition of the {Opus} Audio Codec}
+      \field{type}{RFC}
+      \field{year}{2012}
+      \verb{urlraw}
+      \verb https://www.rfc-editor.org/rfc/rfc6716
+      \endverb
+      \verb{url}
+      \verb https://www.rfc-editor.org/rfc/rfc6716
+      \endverb
+    \endentry
+    \entry{barrault2023seamless}{article}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{5}{}{%
+        {{hash=68c74641e8fbbe9c3e7430fcdede1030}{%
+           family={{Seamless Communication}},
+           familyi={S\bibinitperiod}}}%
+        {{hash=3adbae05d6e67192177e498c1d59a6f9}{%
+           family={Barrault},
+           familyi={B\bibinitperiod},
+           given={Loïc},
+           giveni={L\bibinitperiod}}}%
+        {{hash=fdea592e6f06a6643e4763fc7ab2c550}{%
+           family={Chung},
+           familyi={C\bibinitperiod},
+           given={Yu-An},
+           giveni={Y\bibinithyphendelim A\bibinitperiod}}}%
+        {{hash=41c0ddc9468d29f73bb57c4dacf11da7}{%
+           family={Meglioli},
+           familyi={M\bibinitperiod},
+           given={Mariano\bibnamedelima Coria},
+           giveni={M\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=92d08a2f25363e0a7eb8f3155fcf8225}{%
+           family={Dale},
+           familyi={D\bibinitperiod},
+           given={David},
+           giveni={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{23fda5704f36864d064c69d10f336dd9}
+      \strng{fullhash}{c795d9cbfde876c6f4bf1dbb59499d1d}
+      \strng{fullhashraw}{c795d9cbfde876c6f4bf1dbb59499d1d}
+      \strng{bibnamehash}{23fda5704f36864d064c69d10f336dd9}
+      \strng{authorbibnamehash}{23fda5704f36864d064c69d10f336dd9}
+      \strng{authornamehash}{23fda5704f36864d064c69d10f336dd9}
+      \strng{authorfullhash}{c795d9cbfde876c6f4bf1dbb59499d1d}
+      \strng{authorfullhashraw}{c795d9cbfde876c6f4bf1dbb59499d1d}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arxiv}
+      \field{journaltitle}{arXiv preprint arXiv:2312.05187}
+      \field{title}{Seamless: Multilingual Expressive and Streaming Speech Translation}
+      \field{year}{2023}
+      \verb{eprint}
+      \verb 2312.05187
+      \endverb
+    \endentry
+    \entry{tak2021rawnet2}{inproceedings}{}{}
+      \name{author}{6}{}{%
+        {{hash=ce12bfbef686d9274c23c91f837feec5}{%
+           family={Tak},
+           familyi={T\bibinitperiod},
+           given={Hemlata},
+           giveni={H\bibinitperiod}}}%
+        {{hash=defbfe996a7c96e54a0fafcbc696e57a}{%
+           family={Patino},
+           familyi={P\bibinitperiod},
+           given={Jose},
+           giveni={J\bibinitperiod}}}%
+        {{hash=d9746848fcce379f30da4fa8db258240}{%
+           family={Todisco},
+           familyi={T\bibinitperiod},
+           given={Massimiliano},
+           giveni={M\bibinitperiod}}}%
+        {{hash=24d798af6af6148c6db71152253615f1}{%
+           family={Nautsch},
+           familyi={N\bibinitperiod},
+           given={Andreas},
+           giveni={A\bibinitperiod}}}%
+        {{hash=e4022cbee16cd294b79b020fa73f9b9c}{%
+           family={Evans},
+           familyi={E\bibinitperiod},
+           given={Nicholas},
+           giveni={N\bibinitperiod}}}%
+        {{hash=a65e5ab1065f870f59faf0c3a6ec0857}{%
+           family={Larcher},
+           familyi={L\bibinitperiod},
+           given={Anthony},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{da84d8b5976aeaedff3fb2e38cd1ed2d}
+      \strng{fullhash}{bcbca51da6cb07cd8919d239d7c15606}
+      \strng{fullhashraw}{bcbca51da6cb07cd8919d239d7c15606}
+      \strng{bibnamehash}{da84d8b5976aeaedff3fb2e38cd1ed2d}
+      \strng{authorbibnamehash}{da84d8b5976aeaedff3fb2e38cd1ed2d}
+      \strng{authornamehash}{da84d8b5976aeaedff3fb2e38cd1ed2d}
+      \strng{authorfullhash}{bcbca51da6cb07cd8919d239d7c15606}
+      \strng{authorfullhashraw}{bcbca51da6cb07cd8919d239d7c15606}
+      \field{extraname}{1}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proc. IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)}
+      \field{title}{End-to-End Anti-Spoofing with {RawNet2}}
+      \field{year}{2021}
+      \field{pages}{6369\bibrangedash 6373}
+      \range{pages}{5}
+      \verb{doi}
+      \verb 10.1109/ICASSP39728.2021.9414234
+      \endverb
+    \endentry
+    \entry{jung2022aasist}{inproceedings}{}{}
+      \name{author}{8}{}{%
+        {{hash=021fbeb571d02b027b1afddb86f192a7}{%
+           family={Jung},
+           familyi={J\bibinitperiod},
+           given={Jee-weon},
+           giveni={J\bibinithyphendelim w\bibinitperiod}}}%
+        {{hash=726931653bc409ed993c87651b4faf78}{%
+           family={Heo},
+           familyi={H\bibinitperiod},
+           given={Hee-Soo},
+           giveni={H\bibinithyphendelim S\bibinitperiod}}}%
+        {{hash=ce12bfbef686d9274c23c91f837feec5}{%
+           family={Tak},
+           familyi={T\bibinitperiod},
+           given={Hemlata},
+           giveni={H\bibinitperiod}}}%
+        {{hash=205691e325d3e45735ac205c827ed1b6}{%
+           family={Shim},
+           familyi={S\bibinitperiod},
+           given={Hye-jin},
+           giveni={H\bibinithyphendelim j\bibinitperiod}}}%
+        {{hash=39af00a49ba38a7ce56ba30f1d7594e2}{%
+           family={Chung},
+           familyi={C\bibinitperiod},
+           given={Joon\bibnamedelima Son},
+           giveni={J\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=25529333f419398c7f0e535a6812c611}{%
+           family={Lee},
+           familyi={L\bibinitperiod},
+           given={Bong-Jin},
+           giveni={B\bibinithyphendelim J\bibinitperiod}}}%
+        {{hash=32918713e161f027b5556f963db6b19b}{%
+           family={Yu},
+           familyi={Y\bibinitperiod},
+           given={Ha-Jin},
+           giveni={H\bibinithyphendelim J\bibinitperiod}}}%
+        {{hash=e4022cbee16cd294b79b020fa73f9b9c}{%
+           family={Evans},
+           familyi={E\bibinitperiod},
+           given={Nicholas},
+           giveni={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{c983e10ce74effe1adac0bf094e5cac1}
+      \strng{fullhash}{aaa96370146defb5f2a713e4a39b76a3}
+      \strng{fullhashraw}{aaa96370146defb5f2a713e4a39b76a3}
+      \strng{bibnamehash}{c983e10ce74effe1adac0bf094e5cac1}
+      \strng{authorbibnamehash}{c983e10ce74effe1adac0bf094e5cac1}
+      \strng{authornamehash}{c983e10ce74effe1adac0bf094e5cac1}
+      \strng{authorfullhash}{aaa96370146defb5f2a713e4a39b76a3}
+      \strng{authorfullhashraw}{aaa96370146defb5f2a713e4a39b76a3}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proc. IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)}
+      \field{eprinttype}{arxiv}
+      \field{title}{{AASIST}: Audio Anti-Spoofing Using Integrated Spectro-Temporal Graph Attention Networks}
+      \field{year}{2022}
+      \field{pages}{6367\bibrangedash 6371}
+      \range{pages}{5}
+      \verb{doi}
+      \verb 10.1109/ICASSP43922.2022.9747766
+      \endverb
+      \verb{eprint}
+      \verb 2110.01200
+      \endverb
+    \endentry
+    \entry{tak2022wav2vec}{inproceedings}{}{}
+      \name{author}{6}{}{%
+        {{hash=ce12bfbef686d9274c23c91f837feec5}{%
+           family={Tak},
+           familyi={T\bibinitperiod},
+           given={Hemlata},
+           giveni={H\bibinitperiod}}}%
+        {{hash=d9746848fcce379f30da4fa8db258240}{%
+           family={Todisco},
+           familyi={T\bibinitperiod},
+           given={Massimiliano},
+           giveni={M\bibinitperiod}}}%
+        {{hash=03d3e23852937fa39b0e34246c4ecd1d}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Xin},
+           giveni={X\bibinitperiod}}}%
+        {{hash=021fbeb571d02b027b1afddb86f192a7}{%
+           family={Jung},
+           familyi={J\bibinitperiod},
+           given={Jee-weon},
+           giveni={J\bibinithyphendelim w\bibinitperiod}}}%
+        {{hash=64bfb2b1761cc3077e7b25f2eaa562ee}{%
+           family={Yamagishi},
+           familyi={Y\bibinitperiod},
+           given={Junichi},
+           giveni={J\bibinitperiod}}}%
+        {{hash=e4022cbee16cd294b79b020fa73f9b9c}{%
+           family={Evans},
+           familyi={E\bibinitperiod},
+           given={Nicholas},
+           giveni={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{da84d8b5976aeaedff3fb2e38cd1ed2d}
+      \strng{fullhash}{36c39d1882989dbce20f9c57f68bb070}
+      \strng{fullhashraw}{36c39d1882989dbce20f9c57f68bb070}
+      \strng{bibnamehash}{da84d8b5976aeaedff3fb2e38cd1ed2d}
+      \strng{authorbibnamehash}{da84d8b5976aeaedff3fb2e38cd1ed2d}
+      \strng{authornamehash}{da84d8b5976aeaedff3fb2e38cd1ed2d}
+      \strng{authorfullhash}{36c39d1882989dbce20f9c57f68bb070}
+      \strng{authorfullhashraw}{36c39d1882989dbce20f9c57f68bb070}
+      \field{extraname}{2}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proc. Odyssey: The Speaker and Language Recognition Workshop}
+      \field{eprinttype}{arxiv}
+      \field{title}{Automatic Speaker Verification Spoofing and Deepfake Detection Using {Wav2vec 2.0} and Data Augmentation}
+      \field{year}{2022}
+      \field{pages}{112\bibrangedash 119}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.21437/Odyssey.2022-16
+      \endverb
+      \verb{eprint}
+      \verb 2202.12233
+      \endverb
+    \endentry
+    \entry{wang2026asvspoof5}{article}{}{}
+      \name{author}{11}{}{%
+        {{hash=03d3e23852937fa39b0e34246c4ecd1d}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Xin},
+           giveni={X\bibinitperiod}}}%
+        {{hash=d2e27df6f9b4a74274d968103b276375}{%
+           family={Delgado},
+           familyi={D\bibinitperiod},
+           given={Héctor},
+           giveni={H\bibinitperiod}}}%
+        {{hash=e4022cbee16cd294b79b020fa73f9b9c}{%
+           family={Evans},
+           familyi={E\bibinitperiod},
+           given={Nicholas},
+           giveni={N\bibinitperiod}}}%
+        {{hash=cb7010b03479c3e03fed67ae8f637348}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Xuechen},
+           giveni={X\bibinitperiod}}}%
+        {{hash=0adea8b988e4a3eac751bcf14a5edf11}{%
+           family={Kinnunen},
+           familyi={K\bibinitperiod},
+           given={Tomi},
+           giveni={T\bibinitperiod}}}%
+        {{hash=ce12bfbef686d9274c23c91f837feec5}{%
+           family={Tak},
+           familyi={T\bibinitperiod},
+           given={Hemlata},
+           giveni={H\bibinitperiod}}}%
+        {{hash=4b1c8475d6ba863aeabd315d2f10c9cf}{%
+           family={Lee},
+           familyi={L\bibinitperiod},
+           given={Kong\bibnamedelima Aik},
+           giveni={K\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=410cd19d2bb86789f2b2693768c5f93c}{%
+           family={Kukanov},
+           familyi={K\bibinitperiod},
+           given={Ivan},
+           giveni={I\bibinitperiod}}}%
+        {{hash=5312114af60e272aa8e7acde6e72a1a3}{%
+           family={Sahidullah},
+           familyi={S\bibinitperiod},
+           given={Md},
+           giveni={M\bibinitperiod}}}%
+        {{hash=d9746848fcce379f30da4fa8db258240}{%
+           family={Todisco},
+           familyi={T\bibinitperiod},
+           given={Massimiliano},
+           giveni={M\bibinitperiod}}}%
+        {{hash=64bfb2b1761cc3077e7b25f2eaa562ee}{%
+           family={Yamagishi},
+           familyi={Y\bibinitperiod},
+           given={Junichi},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{aeaae95a3851acdb0d7c761eee05b973}
+      \strng{fullhash}{2063b87634bd579676bf345041da06cf}
+      \strng{fullhashraw}{2063b87634bd579676bf345041da06cf}
+      \strng{bibnamehash}{aeaae95a3851acdb0d7c761eee05b973}
+      \strng{authorbibnamehash}{aeaae95a3851acdb0d7c761eee05b973}
+      \strng{authornamehash}{aeaae95a3851acdb0d7c761eee05b973}
+      \strng{authorfullhash}{2063b87634bd579676bf345041da06cf}
+      \strng{authorfullhashraw}{2063b87634bd579676bf345041da06cf}
+      \field{extraname}{2}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arxiv}
+      \field{journaltitle}{arXiv preprint arXiv:2601.03944}
+      \field{title}{{ASVspoof 5}: Evaluation of Spoofing, Deepfake, and Adversarial Attack Detection Using Crowdsourced Speech}
+      \field{year}{2026}
+      \verb{eprint}
+      \verb 2601.03944
+      \endverb
+    \endentry
+    \entry{liu2023asvspoof2021}{article}{}{}
+      \name{author}{11}{}{%
+        {{hash=cb7010b03479c3e03fed67ae8f637348}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Xuechen},
+           giveni={X\bibinitperiod}}}%
+        {{hash=03d3e23852937fa39b0e34246c4ecd1d}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Xin},
+           giveni={X\bibinitperiod}}}%
+        {{hash=5312114af60e272aa8e7acde6e72a1a3}{%
+           family={Sahidullah},
+           familyi={S\bibinitperiod},
+           given={Md},
+           giveni={M\bibinitperiod}}}%
+        {{hash=defbfe996a7c96e54a0fafcbc696e57a}{%
+           family={Patino},
+           familyi={P\bibinitperiod},
+           given={Jose},
+           giveni={J\bibinitperiod}}}%
+        {{hash=d2e27df6f9b4a74274d968103b276375}{%
+           family={Delgado},
+           familyi={D\bibinitperiod},
+           given={Héctor},
+           giveni={H\bibinitperiod}}}%
+        {{hash=0adea8b988e4a3eac751bcf14a5edf11}{%
+           family={Kinnunen},
+           familyi={K\bibinitperiod},
+           given={Tomi},
+           giveni={T\bibinitperiod}}}%
+        {{hash=d9746848fcce379f30da4fa8db258240}{%
+           family={Todisco},
+           familyi={T\bibinitperiod},
+           given={Massimiliano},
+           giveni={M\bibinitperiod}}}%
+        {{hash=64bfb2b1761cc3077e7b25f2eaa562ee}{%
+           family={Yamagishi},
+           familyi={Y\bibinitperiod},
+           given={Junichi},
+           giveni={J\bibinitperiod}}}%
+        {{hash=e4022cbee16cd294b79b020fa73f9b9c}{%
+           family={Evans},
+           familyi={E\bibinitperiod},
+           given={Nicholas},
+           giveni={N\bibinitperiod}}}%
+        {{hash=24d798af6af6148c6db71152253615f1}{%
+           family={Nautsch},
+           familyi={N\bibinitperiod},
+           given={Andreas},
+           giveni={A\bibinitperiod}}}%
+        {{hash=4b1c8475d6ba863aeabd315d2f10c9cf}{%
+           family={Lee},
+           familyi={L\bibinitperiod},
+           given={Kong\bibnamedelima Aik},
+           giveni={K\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+      }
+      \strng{namehash}{20e81ef39cc534cca4c0063b63e4f7a5}
+      \strng{fullhash}{266f8bcc3f758fecd180050e760bbaea}
+      \strng{fullhashraw}{266f8bcc3f758fecd180050e760bbaea}
+      \strng{bibnamehash}{20e81ef39cc534cca4c0063b63e4f7a5}
+      \strng{authorbibnamehash}{20e81ef39cc534cca4c0063b63e4f7a5}
+      \strng{authornamehash}{20e81ef39cc534cca4c0063b63e4f7a5}
+      \strng{authorfullhash}{266f8bcc3f758fecd180050e760bbaea}
+      \strng{authorfullhashraw}{266f8bcc3f758fecd180050e760bbaea}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE/ACM Transactions on Audio, Speech, and Language Processing}
+      \field{title}{{ASVspoof 2021}: Towards Spoofed and Deepfake Speech Detection in the Wild}
+      \field{volume}{31}
+      \field{year}{2023}
+      \field{pages}{2507\bibrangedash 2522}
+      \range{pages}{16}
+      \verb{doi}
+      \verb 10.1109/TASLP.2023.3285283
+      \endverb
+    \endentry
+    \entry{muller2022generalize}{inproceedings}{}{}
+      \name{author}{5}{}{%
+        {{hash=ce747f3997da09ee5aba78667560b86e}{%
+           family={Müller},
+           familyi={M\bibinitperiod},
+           given={Nicolas\bibnamedelima M.},
+           giveni={N\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=01ed7f2ae125ce1a0bb6783f2ec3e2f8}{%
+           family={Czempin},
+           familyi={C\bibinitperiod},
+           given={Pavel},
+           giveni={P\bibinitperiod}}}%
+        {{hash=3d405cd67f1b2c08b488485dc603fbdd}{%
+           family={Dieckmann},
+           familyi={D\bibinitperiod},
+           given={Franziska},
+           giveni={F\bibinitperiod}}}%
+        {{hash=778f3d90354686c8b9a243cb7be30e4d}{%
+           family={Froghyar},
+           familyi={F\bibinitperiod},
+           given={Adam},
+           giveni={A\bibinitperiod}}}%
+        {{hash=e11d4fbec06848f5a66d796bae6da2bf}{%
+           family={Böttinger},
+           familyi={B\bibinitperiod},
+           given={Konstantin},
+           giveni={K\bibinitperiod}}}%
+      }
+      \strng{namehash}{dae489c334e9ad367b2a2470ffb1409a}
+      \strng{fullhash}{e88dcae5c7b802e2986576d9f96c0df4}
+      \strng{fullhashraw}{e88dcae5c7b802e2986576d9f96c0df4}
+      \strng{bibnamehash}{dae489c334e9ad367b2a2470ffb1409a}
+      \strng{authorbibnamehash}{dae489c334e9ad367b2a2470ffb1409a}
+      \strng{authornamehash}{dae489c334e9ad367b2a2470ffb1409a}
+      \strng{authorfullhash}{e88dcae5c7b802e2986576d9f96c0df4}
+      \strng{authorfullhashraw}{e88dcae5c7b802e2986576d9f96c0df4}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proc. Interspeech}
+      \field{eprinttype}{arxiv}
+      \field{title}{Does Audio Deepfake Detection Generalize?}
+      \field{year}{2022}
+      \field{pages}{2783\bibrangedash 2787}
+      \range{pages}{5}
+      \verb{doi}
+      \verb 10.21437/Interspeech.2022-108
+      \endverb
+      \verb{eprint}
+      \verb 2203.16263
+      \endverb
+    \endentry
+    \entry{ranjan2025indicfake}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=0fe83fc6df993de5340a6394df1da40b}{%
+           family={Ranjan},
+           familyi={R\bibinitperiod},
+           given={Rishabh},
+           giveni={R\bibinitperiod}}}%
+        {{hash=a788daae7f431574d2a245c28060df6d}{%
+           family={Vatsa},
+           familyi={V\bibinitperiod},
+           given={Mayank},
+           giveni={M\bibinitperiod}}}%
+        {{hash=5a8cad670a8eaf353bfba23cfed34359}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={Richa},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{9ba6716a19b5859b47ff95c2a67e06e7}
+      \strng{fullhash}{9ba6716a19b5859b47ff95c2a67e06e7}
+      \strng{fullhashraw}{9ba6716a19b5859b47ff95c2a67e06e7}
+      \strng{bibnamehash}{9ba6716a19b5859b47ff95c2a67e06e7}
+      \strng{authorbibnamehash}{9ba6716a19b5859b47ff95c2a67e06e7}
+      \strng{authornamehash}{9ba6716a19b5859b47ff95c2a67e06e7}
+      \strng{authorfullhash}{9ba6716a19b5859b47ff95c2a67e06e7}
+      \strng{authorfullhashraw}{9ba6716a19b5859b47ff95c2a67e06e7}
+      \field{extraname}{1}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Transactions on Machine Learning Research (TMLR)}
+      \field{title}{{IndicFake} Meets {SAFARI-LLM}: Unifying Semantic and Acoustic Intelligence for Multilingual Deepfake Detection}
+      \field{year}{2025}
+      \verb{urlraw}
+      \verb https://mlanthology.org/tmlr/2025/ranjan2025tmlr-indicfake/
+      \endverb
+      \verb{url}
+      \verb https://mlanthology.org/tmlr/2025/ranjan2025tmlr-indicfake/
+      \endverb
+    \endentry
+    \entry{girish2026indiccodecfake}{inproceedings}{}{}
+      \name{author}{4}{}{%
+        {{hash=15de6495f60ddd7d7df96e5c31a31027}{%
+           family={Girish},
+           familyi={G\bibinitperiod}}}%
+        {{hash=56a0dedf90507df83feaadd0ed65673c}{%
+           family={Akhtar},
+           familyi={A\bibinitperiod},
+           given={Mohd\bibnamedelima Mujtaba},
+           giveni={M\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=cd0db9aaa1ad961d6c81720b46375be8}{%
+           family={Phukan},
+           familyi={P\bibinitperiod},
+           given={Orchid\bibnamedelima Chetia},
+           giveni={O\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=a987969bd695dfbfbe43743105d5dce9}{%
+           family={Buduru},
+           familyi={B\bibinitperiod},
+           given={Arun\bibnamedelima Balaji},
+           giveni={A\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+      }
+      \strng{namehash}{f6641b1b7dc858766af811939a2df444}
+      \strng{fullhash}{01d166c24fbdf7dcd4e6ff15e7dea54d}
+      \strng{fullhashraw}{01d166c24fbdf7dcd4e6ff15e7dea54d}
+      \strng{bibnamehash}{f6641b1b7dc858766af811939a2df444}
+      \strng{authorbibnamehash}{f6641b1b7dc858766af811939a2df444}
+      \strng{authornamehash}{f6641b1b7dc858766af811939a2df444}
+      \strng{authorfullhash}{01d166c24fbdf7dcd4e6ff15e7dea54d}
+      \strng{authorfullhashraw}{01d166c24fbdf7dcd4e6ff15e7dea54d}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Findings of the Association for Computational Linguistics: ACL 2026}
+      \field{eprinttype}{arxiv}
+      \field{title}{{Indic-CodecFake} Meets {SATYAM}: Towards Detecting Neural Audio Codec Synthesized Speech Deepfakes in {Indic} Languages}
+      \field{year}{2026}
+      \field{pages}{43476\bibrangedash 43489}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.18653/v1/2026.findings-acl.2159
+      \endverb
+      \verb{eprint}
+      \verb 2604.19949
+      \endverb
+    \endentry
+    \entry{ranjan2026bhashabluff}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=0fe83fc6df993de5340a6394df1da40b}{%
+           family={Ranjan},
+           familyi={R\bibinitperiod},
+           given={Rishabh},
+           giveni={R\bibinitperiod}}}%
+        {{hash=a788daae7f431574d2a245c28060df6d}{%
+           family={Vatsa},
+           familyi={V\bibinitperiod},
+           given={Mayank},
+           giveni={M\bibinitperiod}}}%
+        {{hash=5a8cad670a8eaf353bfba23cfed34359}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={Richa},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{9ba6716a19b5859b47ff95c2a67e06e7}
+      \strng{fullhash}{9ba6716a19b5859b47ff95c2a67e06e7}
+      \strng{fullhashraw}{9ba6716a19b5859b47ff95c2a67e06e7}
+      \strng{bibnamehash}{9ba6716a19b5859b47ff95c2a67e06e7}
+      \strng{authorbibnamehash}{9ba6716a19b5859b47ff95c2a67e06e7}
+      \strng{authornamehash}{9ba6716a19b5859b47ff95c2a67e06e7}
+      \strng{authorfullhash}{9ba6716a19b5859b47ff95c2a67e06e7}
+      \strng{authorfullhashraw}{9ba6716a19b5859b47ff95c2a67e06e7}
+      \field{extraname}{2}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Biometrics, Behavior, and Identity Science}
+      \field{title}{{BhashaBluff}: A Dataset and Benchmark for Detecting Bilingual, Noisy, Compressed Deepfakes and Synthetic Audio}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://audioprotector.github.io/BhashaBluff.github.io/
+      \endverb
+      \verb{url}
+      \verb https://audioprotector.github.io/BhashaBluff.github.io/
+      \endverb
+    \endentry
+    \entry{phukan2026seacf}{inproceedings}{}{}
+      \name{author}{4}{}{%
+        {{hash=cd0db9aaa1ad961d6c81720b46375be8}{%
+           family={Phukan},
+           familyi={P\bibinitperiod},
+           given={Orchid\bibnamedelima Chetia},
+           giveni={O\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=15de6495f60ddd7d7df96e5c31a31027}{%
+           family={Girish},
+           familyi={G\bibinitperiod}}}%
+        {{hash=56a0dedf90507df83feaadd0ed65673c}{%
+           family={Akhtar},
+           familyi={A\bibinitperiod},
+           given={Mohd\bibnamedelima Mujtaba},
+           giveni={M\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=a987969bd695dfbfbe43743105d5dce9}{%
+           family={Buduru},
+           familyi={B\bibinitperiod},
+           given={Arun\bibnamedelima Balaji},
+           giveni={A\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+      }
+      \strng{namehash}{10219b79724b1a4cb4e15be0ecb41595}
+      \strng{fullhash}{415e6bd1c4eae0f78095ed66ac1f59ed}
+      \strng{fullhashraw}{415e6bd1c4eae0f78095ed66ac1f59ed}
+      \strng{bibnamehash}{10219b79724b1a4cb4e15be0ecb41595}
+      \strng{authorbibnamehash}{10219b79724b1a4cb4e15be0ecb41595}
+      \strng{authornamehash}{10219b79724b1a4cb4e15be0ecb41595}
+      \strng{authorfullhash}{415e6bd1c4eae0f78095ed66ac1f59ed}
+      \strng{authorfullhashraw}{415e6bd1c4eae0f78095ed66ac1f59ed}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proc. International Joint Conference on Artificial Intelligence (IJCAI)}
+      \field{eprinttype}{arxiv}
+      \field{title}{Bridging the {SEA} Gap: An Initial Benchmark for Neural Audio Codec-Synthesized Speech Deepfakes in {South-East Asian} Languages}
+      \field{year}{2026}
+      \field{pages}{7111\bibrangedash 7119}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.24963/ijcai.2026/791
+      \endverb
+      \verb{eprint}
+      \verb 2606.15968
+      \endverb
+    \endentry
+    \entry{wu2026seaspoof}{inproceedings}{}{}
+      \name{author}{6}{}{%
+        {{hash=2cc5498c2dcccb0f8f7e37f8b007cd99}{%
+           family={Wu},
+           familyi={W\bibinitperiod},
+           given={Jinyang},
+           giveni={J\bibinitperiod}}}%
+        {{hash=550b10c94444219677b0ad49d943e832}{%
+           family={Hou},
+           familyi={H\bibinitperiod},
+           given={Nana},
+           giveni={N\bibinitperiod}}}%
+        {{hash=3e268f8b3015c8c1e15220388b8e6695}{%
+           family={Pan},
+           familyi={P\bibinitperiod},
+           given={Zihan},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=380b5092af4d0a7b4b07f5771e7a2301}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Qiquan},
+           giveni={Q\bibinitperiod}}}%
+        {{hash=23c61ea005e7718050197954518d3a80}{%
+           family={Bhupendra},
+           familyi={B\bibinitperiod},
+           given={Sailor\bibnamedelima Hardik},
+           giveni={S\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=5987cfbfc314d2518c1249d51c211f5c}{%
+           family={Mondal},
+           familyi={M\bibinitperiod},
+           given={Soumik},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{e1972f0cbb19051ef1c6c1bfaa506809}
+      \strng{fullhash}{0d2439caa1a7f212b0bba1fe1b43ae9b}
+      \strng{fullhashraw}{0d2439caa1a7f212b0bba1fe1b43ae9b}
+      \strng{bibnamehash}{e1972f0cbb19051ef1c6c1bfaa506809}
+      \strng{authorbibnamehash}{e1972f0cbb19051ef1c6c1bfaa506809}
+      \strng{authornamehash}{e1972f0cbb19051ef1c6c1bfaa506809}
+      \strng{authorfullhash}{0d2439caa1a7f212b0bba1fe1b43ae9b}
+      \strng{authorfullhashraw}{0d2439caa1a7f212b0bba1fe1b43ae9b}
+      \field{extraname}{1}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proc. Interspeech}
+      \field{eprinttype}{arxiv}
+      \field{title}{{SEA-Spoof}: Bridging the Gap in Multilingual Audio Deepfake Detection for {South-East Asia}}
+      \field{year}{2026}
+      \verb{eprint}
+      \verb 2509.19865
+      \endverb
+    \endentry
+    \entry{shi2025addc}{inproceedings}{}{}
+      \name{author}{6}{}{%
+        {{hash=2b1be4f52946dc87477c320b28afd2d6}{%
+           family={Shi},
+           familyi={S\bibinitperiod},
+           given={Haohan},
+           giveni={H\bibinitperiod}}}%
+        {{hash=4843f11a67943065e85b5418285ef692}{%
+           family={Shi},
+           familyi={S\bibinitperiod},
+           given={Xiyu},
+           giveni={X\bibinitperiod}}}%
+        {{hash=fa91e51a001081655dbf06b9a0978361}{%
+           family={Dogan},
+           familyi={D\bibinitperiod},
+           given={Safak},
+           giveni={S\bibinitperiod}}}%
+        {{hash=18f037b126735c263fc422c38423413d}{%
+           family={Alzubi},
+           familyi={A\bibinitperiod},
+           given={Saif},
+           giveni={S\bibinitperiod}}}%
+        {{hash=54d455faa1d3529772ff8ae6a580c120}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Tianjin},
+           giveni={T\bibinitperiod}}}%
+        {{hash=f805454c85b5fd53085a47c1a6aa0886}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Yunxiao},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{c4123db3f2e804c997f898022ba8097c}
+      \strng{fullhash}{bb5824699c26ba2bf0adfa75dd4a2e86}
+      \strng{fullhashraw}{bb5824699c26ba2bf0adfa75dd4a2e86}
+      \strng{bibnamehash}{c4123db3f2e804c997f898022ba8097c}
+      \strng{authorbibnamehash}{c4123db3f2e804c997f898022ba8097c}
+      \strng{authornamehash}{c4123db3f2e804c997f898022ba8097c}
+      \strng{authorfullhash}{bb5824699c26ba2bf0adfa75dd4a2e86}
+      \strng{authorfullhashraw}{bb5824699c26ba2bf0adfa75dd4a2e86}
+      \field{extraname}{1}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proc. European Signal Processing Conference (EUSIPCO)}
+      \field{eprinttype}{arxiv}
+      \field{title}{Benchmarking Audio Deepfake Detection Robustness in Real-world Communication Scenarios}
+      \field{year}{2025}
+      \field{pages}{566\bibrangedash 570}
+      \range{pages}{5}
+      \verb{doi}
+      \verb 10.23919/EUSIPCO63237.2025.11226601
+      \endverb
+      \verb{eprint}
+      \verb 2504.12423
+      \endverb
+    \endentry
+    \entry{shi2025mgatf}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=2b1be4f52946dc87477c320b28afd2d6}{%
+           family={Shi},
+           familyi={S\bibinitperiod},
+           given={Haohan},
+           giveni={H\bibinitperiod}}}%
+        {{hash=4843f11a67943065e85b5418285ef692}{%
+           family={Shi},
+           familyi={S\bibinitperiod},
+           given={Xiyu},
+           giveni={X\bibinitperiod}}}%
+        {{hash=fa91e51a001081655dbf06b9a0978361}{%
+           family={Dogan},
+           familyi={D\bibinitperiod},
+           given={Safak},
+           giveni={S\bibinitperiod}}}%
+        {{hash=54d455faa1d3529772ff8ae6a580c120}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Tianjin},
+           giveni={T\bibinitperiod}}}%
+        {{hash=f805454c85b5fd53085a47c1a6aa0886}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Yunxiao},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{c4123db3f2e804c997f898022ba8097c}
+      \strng{fullhash}{99f76dca3ecd8e6e835836e23d3a0c21}
+      \strng{fullhashraw}{99f76dca3ecd8e6e835836e23d3a0c21}
+      \strng{bibnamehash}{c4123db3f2e804c997f898022ba8097c}
+      \strng{authorbibnamehash}{c4123db3f2e804c997f898022ba8097c}
+      \strng{authornamehash}{c4123db3f2e804c997f898022ba8097c}
+      \strng{authorfullhash}{99f76dca3ecd8e6e835836e23d3a0c21}
+      \strng{authorfullhashraw}{99f76dca3ecd8e6e835836e23d3a0c21}
+      \field{extraname}{2}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arxiv}
+      \field{journaltitle}{arXiv preprint arXiv:2508.01467}
+      \field{title}{{MGATF}: Multi-Granularity Adaptive Time-Frequency Attention Framework for Audio Deepfake Detection under Real-World Communication Degradations}
+      \field{year}{2025}
+      \verb{eprint}
+      \verb 2508.01467
+      \endverb
+    \endentry
+    \entry{abdullah2026pclnet}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=1cbc455c31531a6b16435a0ef32faaf4}{%
+           family={Abdullah},
+           familyi={A\bibinitperiod}}}%
+        {{hash=2de5173332d4f1a1028b5b47b3e2c913}{%
+           family={Khan},
+           familyi={K\bibinitperiod},
+           given={Awais},
+           giveni={A\bibinitperiod}}}%
+        {{hash=b0bf6fc8e06b20e4f78ba4eb5876eebd}{%
+           family={Malik},
+           familyi={M\bibinitperiod},
+           given={Khalid\bibnamedelima Mahmood},
+           giveni={K\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+      }
+      \strng{namehash}{9f76ae3b8456c3fe0639cf216a358e05}
+      \strng{fullhash}{9f76ae3b8456c3fe0639cf216a358e05}
+      \strng{fullhashraw}{9f76ae3b8456c3fe0639cf216a358e05}
+      \strng{bibnamehash}{9f76ae3b8456c3fe0639cf216a358e05}
+      \strng{authorbibnamehash}{9f76ae3b8456c3fe0639cf216a358e05}
+      \strng{authornamehash}{9f76ae3b8456c3fe0639cf216a358e05}
+      \strng{authorfullhash}{9f76ae3b8456c3fe0639cf216a358e05}
+      \strng{authorfullhashraw}{9f76ae3b8456c3fe0639cf216a358e05}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arxiv}
+      \field{journaltitle}{arXiv preprint arXiv:2610.07216}
+      \field{title}{Exposing and Mitigating Neural Codec Vulnerabilities in Audio Deepfake Detection}
+      \field{year}{2026}
+      \verb{eprint}
+      \verb 2610.07216
+      \endverb
+    \endentry
+    \entry{singh2026ccaf}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=23bcc42619215d295e63bab6e816e763}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={Kaushal},
+           giveni={K\bibinitperiod}}}%
+      }
+      \strng{namehash}{23bcc42619215d295e63bab6e816e763}
+      \strng{fullhash}{23bcc42619215d295e63bab6e816e763}
+      \strng{fullhashraw}{23bcc42619215d295e63bab6e816e763}
+      \strng{bibnamehash}{23bcc42619215d295e63bab6e816e763}
+      \strng{authorbibnamehash}{23bcc42619215d295e63bab6e816e763}
+      \strng{authornamehash}{23bcc42619215d295e63bab6e816e763}
+      \strng{authorfullhash}{23bcc42619215d295e63bab6e816e763}
+      \strng{authorfullhashraw}{23bcc42619215d295e63bab6e816e763}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{SSRN Electronic Journal}
+      \field{title}{Resilient Forensics: A Cross-Channel Augmentation Framework for Detecting Compressed Deepfake Audio}
+      \field{year}{2026}
+      \verb{doi}
+      \verb 10.2139/ssrn.6989336
+      \endverb
+    \endentry
+    \entry{wu2026clad}{article}{}{}
+      \name{author}{8}{}{%
+        {{hash=5ced3d890bdf2e7a7ce410afbaf429c3}{%
+           family={Wu},
+           familyi={W\bibinitperiod},
+           given={Haolin},
+           giveni={H\bibinitperiod}}}%
+        {{hash=11c05b885f1bc92570da26e49722e81d}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Jing},
+           giveni={J\bibinitperiod}}}%
+        {{hash=696f5aade130369de37882e5590f1e41}{%
+           family={Du},
+           familyi={D\bibinitperiod},
+           given={Ruiying},
+           giveni={R\bibinitperiod}}}%
+        {{hash=960a45c06f8329b44e686be0357055c8}{%
+           family={Wu},
+           familyi={W\bibinitperiod},
+           given={Cong},
+           giveni={C\bibinitperiod}}}%
+        {{hash=a328f63ba0e78525a27b105bb17fe87e}{%
+           family={He},
+           familyi={H\bibinitperiod},
+           given={Kun},
+           giveni={K\bibinitperiod}}}%
+        {{hash=e0ed974569d11860ed1a29853e879c4d}{%
+           family={Shang},
+           familyi={S\bibinitperiod},
+           given={Xingcan},
+           giveni={X\bibinitperiod}}}%
+        {{hash=6c7a80ad608cb76d18182d2243d7acfc}{%
+           family={Ren},
+           familyi={R\bibinitperiod},
+           given={Hao},
+           giveni={H\bibinitperiod}}}%
+        {{hash=33e47b213b51d4ff1b5fb3b63d887a12}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Guowen},
+           giveni={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{433f2ba092ab6f76390a970bc465f691}
+      \strng{fullhash}{3022f25b8fe284eb97ca6c75fc64911f}
+      \strng{fullhashraw}{3022f25b8fe284eb97ca6c75fc64911f}
+      \strng{bibnamehash}{433f2ba092ab6f76390a970bc465f691}
+      \strng{authorbibnamehash}{433f2ba092ab6f76390a970bc465f691}
+      \strng{authornamehash}{433f2ba092ab6f76390a970bc465f691}
+      \strng{authorfullhash}{3022f25b8fe284eb97ca6c75fc64911f}
+      \strng{authorfullhashraw}{3022f25b8fe284eb97ca6c75fc64911f}
+      \field{extraname}{2}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arxiv}
+      \field{journaltitle}{Knowledge-Based Systems}
+      \field{title}{{CLAD}: Robust Audio Deepfake Detection Against Manipulation Attacks with Contrastive Learning}
+      \field{volume}{335}
+      \field{year}{2026}
+      \field{pages}{115179}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.knosys.2025.115179
+      \endverb
+      \verb{eprint}
+      \verb 2404.15854
+      \endverb
+    \endentry
+    \entry{seo2026hardpositive}{inproceedings}{}{}
+      \name{author}{5}{}{%
+        {{hash=c53235b66eecbccab7fc3b8ea08268ce}{%
+           family={Seo},
+           familyi={S\bibinitperiod},
+           given={Jiwon},
+           giveni={J\bibinitperiod}}}%
+        {{hash=fdc0c7ebba81cd7ec72801b17f7710ad}{%
+           family={Kim},
+           familyi={K\bibinitperiod},
+           given={Inho},
+           giveni={I\bibinitperiod}}}%
+        {{hash=11aaa6b1d387f33c462f734e7ae428cb}{%
+           family={Han},
+           familyi={H\bibinitperiod},
+           given={Seongkyu},
+           giveni={S\bibinitperiod}}}%
+        {{hash=d52b298246f3567526b16432311f07dd}{%
+           family={Doan},
+           familyi={D\bibinitperiod},
+           given={Thien-Phuc},
+           giveni={T\bibinithyphendelim P\bibinitperiod}}}%
+        {{hash=76aa5209fbfab2be4929f366aa741ee0}{%
+           family={Jung},
+           familyi={J\bibinitperiod},
+           given={Souhwan},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{0293cdc16e94ce6f11932273f16ea367}
+      \strng{fullhash}{ec1e285c715248a8c862f54dde053f9b}
+      \strng{fullhashraw}{ec1e285c715248a8c862f54dde053f9b}
+      \strng{bibnamehash}{0293cdc16e94ce6f11932273f16ea367}
+      \strng{authorbibnamehash}{0293cdc16e94ce6f11932273f16ea367}
+      \strng{authornamehash}{0293cdc16e94ce6f11932273f16ea367}
+      \strng{authorfullhash}{ec1e285c715248a8c862f54dde053f9b}
+      \strng{authorfullhashraw}{ec1e285c715248a8c862f54dde053f9b}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proc. Interspeech}
+      \field{title}{Hard Positive-Targeted Training for Robust Audio Deepfake Detection under Neural Codec Processing}
+      \field{year}{2026}
+      \field{pages}{1037\bibrangedash 1041}
+      \range{pages}{5}
+      \verb{doi}
+      \verb 10.21437/Interspeech.2026-2167
+      \endverb
+    \endentry
+    \entry{hinton2015distilling}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=9a8750ccdb2a4cf14d2655face1ce016}{%
+           family={Hinton},
+           familyi={H\bibinitperiod},
+           given={Geoffrey},
+           giveni={G\bibinitperiod}}}%
+        {{hash=494b568c5dc85ba8f3f409635f9c5f25}{%
+           family={Vinyals},
+           familyi={V\bibinitperiod},
+           given={Oriol},
+           giveni={O\bibinitperiod}}}%
+        {{hash=62f954323339abeba6c6a240e9d2855b}{%
+           family={Dean},
+           familyi={D\bibinitperiod},
+           given={Jeff},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{ffe4fa3a93a3b1a8ca1d3c8b76f864d7}
+      \strng{fullhash}{ffe4fa3a93a3b1a8ca1d3c8b76f864d7}
+      \strng{fullhashraw}{ffe4fa3a93a3b1a8ca1d3c8b76f864d7}
+      \strng{bibnamehash}{ffe4fa3a93a3b1a8ca1d3c8b76f864d7}
+      \strng{authorbibnamehash}{ffe4fa3a93a3b1a8ca1d3c8b76f864d7}
+      \strng{authornamehash}{ffe4fa3a93a3b1a8ca1d3c8b76f864d7}
+      \strng{authorfullhash}{ffe4fa3a93a3b1a8ca1d3c8b76f864d7}
+      \strng{authorfullhashraw}{ffe4fa3a93a3b1a8ca1d3c8b76f864d7}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arxiv}
+      \field{journaltitle}{arXiv preprint arXiv:1503.02531}
+      \field{title}{Distilling the Knowledge in a Neural Network}
+      \field{year}{2015}
+      \verb{eprint}
+      \verb 1503.02531
+      \endverb
+    \endentry
+    \entry{lu2024ockd}{inproceedings}{}{}
+      \name{author}{5}{}{%
+        {{hash=4deb02e267be6001c0caa20bc3331084}{%
+           family={Lu},
+           familyi={L\bibinitperiod},
+           given={Jingze},
+           giveni={J\bibinitperiod}}}%
+        {{hash=8118f19e0abebd8fece8b7a736903e7f}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Yuxiang},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=f43c827f27c20fde081f81d1b0d82b17}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Wenchao},
+           giveni={W\bibinitperiod}}}%
+        {{hash=fb4e1c5b73e46561edc0aaef11489084}{%
+           family={Shang},
+           familyi={S\bibinitperiod},
+           given={Zengqiang},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=71bd481d3305e044e06d51604d5a23dc}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Pengyuan},
+           giveni={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{65b7f655ba9f59e9f310eed8622c6d2b}
+      \strng{fullhash}{033ce9588545ec75b24e9bf4fde63151}
+      \strng{fullhashraw}{033ce9588545ec75b24e9bf4fde63151}
+      \strng{bibnamehash}{65b7f655ba9f59e9f310eed8622c6d2b}
+      \strng{authorbibnamehash}{65b7f655ba9f59e9f310eed8622c6d2b}
+      \strng{authornamehash}{65b7f655ba9f59e9f310eed8622c6d2b}
+      \strng{authorfullhash}{033ce9588545ec75b24e9bf4fde63151}
+      \strng{authorfullhashraw}{033ce9588545ec75b24e9bf4fde63151}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proc. IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)}
+      \field{eprinttype}{arxiv}
+      \field{title}{One-Class Knowledge Distillation for Spoofing Speech Detection}
+      \field{year}{2024}
+      \field{pages}{11251\bibrangedash 11255}
+      \range{pages}{5}
+      \verb{doi}
+      \verb 10.1109/ICASSP48485.2024.10446270
+      \endverb
+      \verb{eprint}
+      \verb 2309.08285
+      \endverb
+    \endentry
+    \entry{he2026pruningkd}{inproceedings}{}{}
+      \name{author}{7}{}{%
+        {{hash=ed41f614da4458cdaff2873dfb80353f}{%
+           family={He},
+           familyi={H\bibinitperiod},
+           given={Miao},
+           giveni={M\bibinitperiod}}}%
+        {{hash=c3845395037befcdb569dc974daf082c}{%
+           family={Cheng},
+           familyi={C\bibinitperiod},
+           given={Peng},
+           giveni={P\bibinitperiod}}}%
+        {{hash=97022f46fedeb56c3bcd7e72c5c897f4}{%
+           family={Ba},
+           familyi={B\bibinitperiod},
+           given={Zhongjie},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=76b3489584ade817721b0484ce9af0ff}{%
+           family={Wen},
+           familyi={W\bibinitperiod},
+           given={Qing},
+           giveni={Q\bibinitperiod}}}%
+        {{hash=b71701628b3d95453e7127cfc6ca16d3}{%
+           family={Lu},
+           familyi={L\bibinitperiod},
+           given={Li},
+           giveni={L\bibinitperiod}}}%
+        {{hash=62d4a83086583fabbbf84995d583c96e}{%
+           family={Yang},
+           familyi={Y\bibinitperiod},
+           given={Xin},
+           giveni={X\bibinitperiod}}}%
+        {{hash=b0133e86c3ff1295d2c2dab706529680}{%
+           family={Ren},
+           familyi={R\bibinitperiod},
+           given={Kui},
+           giveni={K\bibinitperiod}}}%
+      }
+      \strng{namehash}{00a34c03a9830e0cebd6e7853dc42b05}
+      \strng{fullhash}{a68778c9a96337a5dba37d39de6f1932}
+      \strng{fullhashraw}{a68778c9a96337a5dba37d39de6f1932}
+      \strng{bibnamehash}{00a34c03a9830e0cebd6e7853dc42b05}
+      \strng{authorbibnamehash}{00a34c03a9830e0cebd6e7853dc42b05}
+      \strng{authornamehash}{00a34c03a9830e0cebd6e7853dc42b05}
+      \strng{authorfullhash}{a68778c9a96337a5dba37d39de6f1932}
+      \strng{authorfullhashraw}{a68778c9a96337a5dba37d39de6f1932}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proc. Interspeech}
+      \field{eprinttype}{arxiv}
+      \field{title}{Task-Aware Joint Pruning and Distillation for Efficient Audio Deepfake Detection}
+      \field{year}{2026}
+      \field{pages}{2397\bibrangedash 2402}
+      \range{pages}{6}
+      \verb{doi}
+      \verb 10.21437/Interspeech.2026-1766
+      \endverb
+      \verb{eprint}
+      \verb 2610.05264
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

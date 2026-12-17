@@ -1,0 +1,229 @@
+\chapter{Proposed Methodology (\texttt{Indic-CodecKD} and Edge Scanner)}
+\label{ch:methodology}
+
+The forensic diagnosis established in the preceding chapter reveals that zero-shot anti-spoofing failure on Indic voice notes stems from two coupled defects: cross-lingual domain shift (causing uncalibrated detectors to invert score polarity on noisy field speech) and asymmetric compression collapse (driving genuine human scores downward across $3.4\text{--}8\text{ kHz}$ band erasure while synthetic scores stay relatively stationary). To resolve both bottlenecks without incurring cloud-scale inference cost, this chapter presents \texttt{Indic-\allowbreak CodecKD}, a paired bilingual teacher--student distillation and codec-consistency training framework, followed by post-training edge compression, out-of-fold log-odds calibration, and a streaming CPU scanner.
+
+\section{System Overview and Student--Teacher Architecture}
+\label{sec:sys_overview}
+
+The proposed architecture bridges the capacity gap between multilingual self-supervised speech encoders and edge-deployable graph neural networks through offline knowledge transfer. Figure~\ref{fig:codeckd_arch} illustrates the overall \texttt{Indic-CodecKD} training pipeline.
+
+\paragraph{Frozen Multilingual SSL Teacher.}
+The teacher is \texttt{Urdu-W2V-BERT-Finetuned}, a fine-tuned variant of \texttt{facebook/w2v-bert-2.0}~\cite{barrault2023seamless} comprising $581{,}281{,}858$ parameters ($2{,}325.2\text{ MB}$ on disk). Its backbone stacks $24$ Conformer encoder layers (hidden dimension $1{,}024$, feed-forward dimension $4{,}096$, $16$ attention heads) topped by a $768$-dimensional classifier projection, with layers $0\text{--}9$ frozen during upstream fine-tuning. Because the public checkpoint ships with \texttt{id2label=None}, probing five matched-domain CSALT bonafide and five spoofed utterances established a margin of $+2.16$ confirming that raw output index $0$ represents \emph{bonafide} and index $1$ represents \emph{spoof}. Accordingly, teacher logits are explicitly permuted from $[\text{col}_0, \text{col}_1]$ to $[\text{col}_1, \text{col}_0]$ (\texttt{[spoof, bonafide]}) prior to distillation so that class indices align with the student outputs. Teacher logits are pre-computed once on the clean training utterances and kept frozen, eliminating teacher memory overhead during student optimization.
+
+\paragraph{Lightweight Graph Students and Fixed Sinc Front-End.}
+We distill into two compact waveform-level graph attention backbones from the AASIST family~\cite{jung2022aasist}, both operating on $16{,}000\text{ Hz}$ mono waveforms of length $64{,}600$ samples ($4.0375\text{ s}$):
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{\texttt{AASIST-L} ($85{,}306$ parameters; $416.4\text{ KB}$ base, $415.6\text{ KB}$ distilled):} Uses a Mel-spaced Sinc bandpass front-end (\texttt{first\_conv=128}, $70$ filters), six residual blocks with channel schedule $[70, [1,32], [32,32], [32,24], [24,24]]$, spectral and temporal graph attention (\texttt{Graph\allowbreak Attention\allowbreak Layer}), and two-branch heterogeneous attention (\texttt{Htrg\allowbreak Graph\allowbreak Attention\allowbreak Layer}) with \texttt{gat\_dims=[24,32]}, pooling ratios $[0.4,0.5,0.7,0.5]$, and attention temperatures $[2.0,2.0,100.0,100.0]$.
+  \item \textbf{\texttt{AASIST} ($297{,}866$ parameters; $1{,}251.5\text{ KB}$ base, $1{,}250.2\text{ KB}$ distilled):} Employs wider residual blocks $[70, [1,32], [32,32], [32,64], [64,64]]$, \texttt{gat\_dims}$=[64,32]$, and pooling ratios $[0.5,0.7,0.5,0.5]$.
+\end{itemize}
+Two structural properties of the AASIST implementation~\cite{jung2022aasist} directly govern our distillation and quantization design. First, the front-end \texttt{CONV} module initializes $70$ Hamming-windowed Sinc bandpass filters spaced linearly on the Mel scale up to Nyquist ($8{,}000\text{ Hz}$) in a plain tensor attribute \texttt{self.band\_pass} rather than an \texttt{nn.Parameter} or registered buffer. Consequently, \texttt{self.band\_pass} remains frozen during backpropagation and is bypassed by PyTorch's \texttt{module.half()}; edge \texttt{FP16} deployment must therefore cast \texttt{conv\_time.band\_pass} explicitly to half precision so \texttt{F.conv1d} does not fail with a dtype mismatch. Second, the graph encoder aggregates five $32$-D pooled representations---temporal max, temporal average, spectral max, spectral average, and a shared master node ($[T_{\max}, T_{\mathrm{avg}}, S_{\max}, S_{\mathrm{avg}}, \mathrm{master}]$, $5 \times 32$)---yielding a compact $160$-D spectro-temporal graph readout followed by \texttt{Dropout(0.5)} prior to the linear head $\mathbb{R}^{160} \to \mathbb{R}^2$ (so the returned embedding $e(x) \in \mathbb{R}^{160}$ acts as identity at evaluation and reflects post-dropout features while \texttt{Dropout(0.5)} is active during training).
+
+\paragraph{Paired Bilingual Multi-Codec Bank.}
+To prevent language specialization and ensure every utterance is anchored across realistic delivery channels, we construct a paired bilingual training bank of $240$ clean clips: $120$ Urdu clips from CSALT \texttt{Speaker\_01}--\texttt{Speaker\_10} ($60$ bonafide, $30$ VITS \texttt{Spoofed\_TTS}, $30$ Tacotron2 \texttt{Spoofed\_Tacotron})~\cite{munir2024urdu} and $120$ disjoint Hindi clips ($60$ spontaneous field recordings from \texttt{IndicVoices}~\cite{javed2024indicvoices}, $30$ \texttt{FreeVC-24}, and $30$ \texttt{XTTS-v2} from \texttt{IndicSynth}~\cite{sharma2025indicsynth}, all filtered $\ge 4.6\text{ s}$ and trimmed without tile-padding). Transcoding every clean clip across the $7$ target conditions (\texttt{clean}, \texttt{opus-12k}, \texttt{opus-16k}, \texttt{opus-32k}~\cite{valin2012opus}, \texttt{aac-32k}, \texttt{multihop-2x}, and \texttt{telephony-opus16k}) produces $240 \times 7 = 1{,}680$ paired waveforms pre-loaded in host memory for rapid stochastic paired batching.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=stealth,
+    every node/.style={font=\scriptsize},
+    box/.style={rectangle, rounded corners=3pt, draw=black!75, line width=0.7pt, align=center, inner sep=4pt},
+    data/.style={box, fill=gray!8, text width=2.55cm, minimum height=1.05cm},
+    teacher/.style={box, fill=purple!8, draw=purple!65!black, text width=3.80cm, minimum height=1.10cm},
+    student/.style={box, fill=blue!7, draw=blue!65!black, text width=3.90cm, minimum height=1.15cm},
+    loss/.style={box, fill=teal!8, draw=teal!65!black, text width=3.85cm, minimum height=0.85cm},
+    anchorloss/.style={box, fill=orange!10, draw=orange!70!black, text width=3.85cm, minimum height=0.95cm}
+]
+% Dashed background frames with clean headroom above all boxes and left of arrow bus
+\draw[dashed, rounded corners=4pt, draw=purple!55, fill=purple!2] (3.25,5.85) rectangle (10.75,8.40);
+\node[anchor=north west, font=\scriptsize\bfseries, inner sep=1pt, text=purple!75!black] at (3.40,8.28) {Offline Frozen Teacher (Clean Only)};
+
+\draw[dashed, rounded corners=4pt, draw=blue!50, fill=blue!2] (3.25,0.35) rectangle (10.75,5.65);
+\node[anchor=north west, font=\scriptsize\bfseries, inner sep=1pt, text=blue!75!black] at (3.40,5.53) {Dual Clean + Codec Student Forward Pass};
+
+% Inputs (left column)
+\node[data] (xclean) at (1.35,3.95) {\textbf{Clean Waveform}\\$x_i^{\text{clean}} \in \mathbb{R}^{64600}$\\($120$ Urdu $+$ $120$ Hindi)};
+\node[data] (xcodec) at (1.35,1.40) {\textbf{Codec-Distorted View}\\$x_i^{\text{codec}} = \mathcal{T}_c(x_i^{\text{clean}})$\\$c \sim \mathrm{Uniform}(\mathcal{C}_6)$};
+
+% Teacher branch
+\node[teacher] (w2v) at (5.55,6.82) {\textbf{\texttt{Urdu-W2V-BERT} Teacher}\\$581{,}281{,}858$ params ($2{,}325.2\text{ MB}$)\\$24$ Conformer layers (frozen)};
+\node[box, fill=purple!12, draw=purple!65!black, text width=2.45cm, minimum height=1.10cm] (tlogits) at (9.02,6.82) {\textbf{Teacher Logits}\\Remap \texttt{[1, 0]}\\$p_T=\sigma(z^{\text{tea}}/T)$};
+
+% Student Clean & Codec Passes
+\node[student] (sclean) at (5.55,3.95) {\textbf{Student Clean Pass} ($\theta$)\\Fixed $70$-ch Sinc \texttt{CONV} $+$ ResNet\\Spectro-Temporal \texttt{HtrgGAT}};
+\node[student] (scodec) at (5.55,1.40) {\textbf{Student Codec Pass} ($\theta$)\\Same shared backbone ($\theta$)\\$160$-D ($5\times 32$) graph readout};
+
+% Student outputs
+\node[box, fill=blue!12, draw=blue!65!black, text width=2.45cm, minimum height=1.15cm] (oclean) at (9.02,3.95) {$e_i^{\text{clean}}\in\mathbb{R}^{160}$\\$z_i^{\text{clean}}\in\mathbb{R}^{2}$\\$\bar{s}_i^{\text{clean}}=\mathrm{sg}(s_i^{\text{clean}})$};
+\node[box, fill=blue!12, draw=blue!65!black, text width=2.45cm, minimum height=1.15cm] (ocodec) at (9.02,1.40) {$e_i^{\text{codec}}\in\mathbb{R}^{160}$\\$z_i^{\text{codec}}\in\mathbb{R}^{2}$\\$s_i^{\text{codec}}=z_{1}-z_{0}$};
+
+% Shared weights indicator
+\draw[<->, dashed, thick, blue!70!black] (sclean.south) -- node[right, font=\tiny\bfseries, fill=blue!2, inner sep=1pt] {Shared $\theta$ ($85\text{K}/298\text{K}$)} (scodec.north);
+
+% Loss Nodes (right column)
+\node[loss] (lkd) at (14.40,6.82) {$\mathcal{L}_{\text{KD}}$ ($w=0.50$, $T=2.0$)\\$T^2$-scaled dual-view KL divergence};
+\node[loss] (lce) at (14.40,4.82) {$\mathcal{L}_{\text{CE}}$ ($w=1.00$)\\Dual-view supervised CE on $y_i$};
+\node[loss] (lemb) at (14.40,3.02) {$\mathcal{L}_{\text{embed}}$ ($w=0.35$)\\$160$-D cosine invariance $1-\cos(\cdot)$};
+\node[anchorloss] (lanc) at (14.40,1.25) {$\mathcal{L}_{\text{anchor}}$ ($w=0.25$, $\lambda_{\text{real}}=0.50$)\\SmoothL1 + real hinge ($y_i=1$, $m=2.5$)};
+
+% Input -> Teacher & Students
+\draw[->, thick] (xclean.north) |- (w2v.west);
+\draw[->, thick] (w2v.east) -- (tlogits.west);
+\draw[->, thick] (xclean.east) -- (sclean.west);
+\draw[->, thick, dashed] (xclean.south) -- node[left, font=\tiny] {FFmpeg} (xcodec.north);
+\draw[->, thick] (xcodec.east) -- (scodec.west);
+
+% Student internal arrows
+\draw[->, thick] (sclean.east) -- (oclean.west);
+\draw[->, thick] (scodec.east) -- (ocodec.west);
+
+% Cleanly routed output -> loss buses in corridor x=10.75..12.33 (outside dashed boxes)
+\draw[->, thick, purple!70!black] ([yshift=6pt]tlogits.east) -- ([yshift=6pt]lkd.west);
+\draw[->, thick, blue!70!black] (oclean.east) -- ++(0.65,0) |- ([yshift=-2pt]lkd.west);
+\draw[->, thick, blue!70!black] (ocodec.east) -- ++(0.85,0) |- ([yshift=-9pt]lkd.west);
+
+\draw[->, thick] (oclean.east) -- ++(0.65,0) |- ([yshift=5pt]lce.west);
+\draw[->, thick] (ocodec.east) -- ++(0.85,0) |- ([yshift=-5pt]lce.west);
+
+\draw[->, thick, teal!70!black] (oclean.east) -- ++(1.05,0) |- ([yshift=5pt]lemb.west);
+\draw[->, thick, teal!70!black] (ocodec.east) -- ++(1.42,0) |- ([yshift=-5pt]lemb.west);
+
+\draw[->, thick, orange!75!black] (oclean.south) -- ++(0,-0.45) -| ([xshift=-0.35cm,yshift=5pt]lanc.west) -- ([yshift=5pt]lanc.west);
+\draw[->, thick, orange!75!black] (ocodec.east) -- ++(1.25,0) |- ([yshift=-5pt]lanc.west);
+
+\end{tikzpicture}%
+}
+\caption{Architecture of \texttt{Indic-CodecKD} (\texttt{M5}/\texttt{M6}). Each clean utterance is paired with a uniformly sampled codec-distorted counterpart across six channels and passed through shared \texttt{AASIST-L}/\texttt{AASIST} student weights alongside frozen, index-remapped logits from the $581.3\text{M}$-parameter \texttt{Urdu-W2V-BERT} teacher.}
+\label{fig:codeckd_arch}
+\end{figure}
+
+\section{Paired Multi-Channel Distillation Objective}
+\label{sec:codeckd_objective}
+
+Let $\mathcal{B} = \{(x_i^{\text{clean}}, x_i^{\text{codec}}, y_i, z_i^{\text{teacher}})\}_{i=1}^{B}$ denote a paired mini-batch of size $B$, where $x_i^{\text{codec}}$ is sampled uniformly at each iteration from the six degraded channels $\mathcal{C}_6 = \{$\texttt{opus-12k}, \texttt{opus-16k}, \texttt{opus-32k}, \texttt{aac-32k}, \texttt{multihop-2x}, \texttt{telephony-opus16k}$\}$, $y_i \in \{0, 1\}$ denotes the class label ($0$: spoof, $1$: bonafide), $e(x) \in \mathbb{R}^{160}$ is the penultimate graph embedding, $z(x) = [z_0(x), z_1(x)]^\top \in \mathbb{R}^2$ are the student logits, $s(x) = z_1(x) - z_0(x)$ is the continuous bonafide log-odds margin, and $z_i^{\text{teacher}} \in \mathbb{R}^2$ are the pre-computed clean teacher logits remapped to \texttt{[spoof, bonafide]}.
+
+\paragraph{Four-Component Training Loss.}
+Each optimization step combines four complementary terms:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Dual-View Supervised Cross-Entropy ($\mathcal{L}_{\text{CE}}$):} Enforces label discrimination simultaneously on uncompressed and compressed speech:
+  \begin{equation}
+    \mathcal{L}_{\text{CE}} = \frac{1}{2B}\sum_{i=1}^{B}\Big(\mathrm{CE}\big(z(x_i^{\text{clean}}), y_i\big) + \mathrm{CE}\big(z(x_i^{\text{codec}}), y_i\big)\Big).
+    \label{eq:loss_ce}
+  \end{equation}
+
+  \item \textbf{Temperature-Scaled KL Distillation ($\mathcal{L}_{\text{KD}}$):} Adapts dark-knowledge logit distillation~\cite{hinton2015distilling} with temperature $T = 2.0$ and $T^2$ gradient-magnitude compensation. Defining the softened teacher target $p_{T,i} = \mathrm{softmax}(z_i^{\text{teacher}} / T)$, both clean and codec student views match the clean teacher's soft probability distribution:
+  \begin{equation}
+  \begin{aligned}
+    \mathcal{L}_{\text{KD}} = \frac{T^2}{2B}\sum_{i=1}^{B}\Big(&\mathrm{KL}\big(p_{T,i} \,\|\, \mathrm{softmax}(z(x_i^{\text{clean}})/T)\big) \\
+    &+ \mathrm{KL}\big(p_{T,i} \,\|\, \mathrm{softmax}(z(x_i^{\text{codec}})/T)\big)\Big).
+  \end{aligned}
+  \label{eq:loss_kd}
+  \end{equation}
+  Distilling clean teacher logits onto degraded student inputs teaches the graph student to reconstruct the teacher's full-bandwidth decision boundaries even when $3.4\text{--}8\text{ kHz}$ spectral evidence is attenuated.
+
+  \item \textbf{160-D Graph Embedding Cosine Invariance ($\mathcal{L}_{\text{embed}}$):} Inspired by codec- and manipulation-invariant representation alignment~\cite{wu2026clad,abdullah2026pclnet}, this term binds the clean and compressed $160$-D spectro-temporal readouts in angular direction without restricting logit norms:
+  \begin{equation}
+    \mathcal{L}_{\text{embed}} = \frac{1}{B}\sum_{i=1}^{B} \left(1 - \frac{\langle e(x_i^{\text{clean}}),\, e(x_i^{\text{codec}})\rangle}{\|e(x_i^{\text{clean}})\|_2\,\|e(x_i^{\text{codec}})\|_2}\right).
+    \label{eq:loss_embed}
+  \end{equation}
+
+  \item \textbf{Asymmetric Bonafide Score-Anchor and Floor Loss ($\mathcal{L}_{\text{anchor}}$):} Standard representation matching treats false alarms and false rejections symmetrically, failing to halt the unilateral downward drift of compressed genuine voices. Drawing on one-class compactness~\cite{lu2024ockd} and hard-positive codec margin training~\cite{seo2026hardpositive}, we introduce an asymmetric logit-margin anchor using a stop-gradient clean reference $\bar{s}_i^{\text{clean}} = \mathrm{stopgrad}\big(s(x_i^{\text{clean}})\big)$, asymmetry weight $\lambda_{\text{real}} = 0.50$, and positive safety floor $m = 2.5$:
+  \begin{equation}
+  \begin{aligned}
+    &\mathcal{L}_{\text{anchor}} = \mathrm{SmoothL1}\big(s(x^{\text{codec}}),\, \bar{s}^{\text{clean}}\big) \\
+    &\quad + \lambda_{\text{real}}\,\frac{\sum_{i: y_i = 1} \big[\max(0, \bar{s}_i^{\text{clean}} - s(x_i^{\text{codec}}))^2 + 0.5\max(0, m - s(x_i^{\text{codec}}))^2\big]}{\sum_{i=1}^{B} \mathbb{I}[y_i = 1] + 10^{-6}}.
+  \end{aligned}
+  \label{eq:loss_anchor}
+  \end{equation}
+  The stop-gradient prevents the student from lowering clean bonafide confidence to satisfy invariance, while the hinge and floor terms selectively penalize downward score drift and insufficient margin on genuine compressed speech ($y_i = 1$).
+\end{enumerate}
+
+\paragraph{Controlled Ablation Variants (\texttt{M1}--\texttt{M6}).}
+To isolate each design choice against cross-channel augmentation~\cite{singh2026ccaf} and standard knowledge distillation, we define six trained configurations alongside the ASVspoof 2019 LA zero-shot baseline (\texttt{M0}):
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{\texttt{M1} / \texttt{M2} (\texttt{clean\_ce}, $14$ epochs):} Standard single-view $\mathcal{L} = \mathcal{L}_{\text{CE}}(z(x^{\text{clean}}), y)$ trained on clean Urdu only (\texttt{M1}, $120$ clips) or clean bilingual Urdu+Hindi (\texttt{M2}, $240$ clips).
+  \item \textbf{\texttt{M3} (\texttt{aug\_ce}, $14$ epochs):} Single-view $\mathcal{L} = \mathcal{L}_{\text{CE}}(z(x), y)$ over a stochastic mix ($25\%$ clean, $75\%$ uniform over $\mathcal{C}_6$).
+  \item \textbf{\texttt{M4} (\texttt{teacher\_kd}, $14$ epochs):} Same single-view $25\%/75\%$ channel mix with a convex combination of cross-entropy and single-view $T^2$-scaled teacher KL divergence ($\alpha = 0.50$):
+  \begin{equation}
+    \mathcal{L}_{\text{M4}} = (1 - \alpha)\,\mathcal{L}_{\text{CE}} + \alpha\,\mathcal{L}_{\text{KD}}^{\text{single}} = 0.50\,\mathcal{L}_{\text{CE}} + 0.50\,\mathcal{L}_{\text{KD}}^{\text{single}}.
+    \label{eq:loss_m4}
+  \end{equation}
+  \item \textbf{\texttt{M5} / \texttt{M6} (\texttt{indic\_codeckd}, $16$ epochs):} Full paired clean+codec training on \texttt{AASIST-L} (\texttt{M5}) and \texttt{AASIST} (\texttt{M6}) with additive loss weights:
+  \begin{equation}
+    \mathcal{L}_{\text{Indic-CodecKD}} = \mathcal{L}_{\text{CE}} + 0.50\,\mathcal{L}_{\text{KD}} + 0.35\,\mathcal{L}_{\text{embed}} + 0.25\,\mathcal{L}_{\text{anchor}}.
+    \label{eq:loss_codeckd}
+  \end{equation}
+\end{itemize}
+Algorithm~\ref{alg:codeckd_step} summarizes one paired training epoch of \texttt{Indic-CodecKD}.
+
+\begin{algorithm}[htbp]
+\caption{One Training Epoch of \texttt{Indic-CodecKD}}
+\label{alg:codeckd_step}
+\begin{algorithmic}[1]
+\REQUIRE Pre-loaded waveform bank $\{(x_i^{\text{clean}}, \{x_i^{(c)}\}_{c\in\mathcal{C}_6}, y_i, z_i^{\text{teacher}})\}_{i=1}^{N}$ with $z_i^{\text{teacher}}$ remapped to \texttt{[spoof, bonafide]}; student model $f_\theta$; temperature $T=2.0$; weights $(0.50, 0.35, 0.25)$; $\lambda_{\text{real}}=0.50$, floor $m=2.5$.
+\FOR{each mini-batch $\mathcal{I}$ of size $B=8$ from random permutation of $\{1,\dots,N\}$}
+  \STATE Stack clean batch $X^{\text{clean}} = [x_i^{\text{clean}}]_{i\in\mathcal{I}}$ and sample $c_i \sim \mathrm{Uniform}(\mathcal{C}_6)$ to form $X^{\text{codec}} = [x_i^{(c_i)}]_{i\in\mathcal{I}}$.
+  \STATE $(E^{\text{clean}}, Z^{\text{clean}}) \leftarrow f_\theta(X^{\text{clean}})$, \quad $(E^{\text{codec}}, Z^{\text{codec}}) \leftarrow f_\theta(X^{\text{codec}})$.
+  \STATE Compute $\mathcal{L}_{\text{CE}}$ via~\eqref{eq:loss_ce} and $\mathcal{L}_{\text{KD}}$ via~\eqref{eq:loss_kd} using $p_T = \mathrm{softmax}(Z^{\text{teacher}}/T)$.
+  \STATE Compute $160$-D cosine invariance $\mathcal{L}_{\text{embed}}$ between $E^{\text{clean}}$ and $E^{\text{codec}}$ via~\eqref{eq:loss_embed}.
+  \STATE Compute margins $s^{\text{clean}} = Z^{\text{clean}}_{:,1} - Z^{\text{clean}}_{:,0}$, $s^{\text{codec}} = Z^{\text{codec}}_{:,1} - Z^{\text{codec}}_{:,0}$, detach $\bar{s}^{\text{clean}} = \mathrm{stopgrad}(s^{\text{clean}})$, and evaluate $\mathcal{L}_{\text{anchor}}$ via~\eqref{eq:loss_anchor}.
+  \STATE $\mathcal{L} \leftarrow \mathcal{L}_{\text{CE}} + 0.50\,\mathcal{L}_{\text{KD}} + 0.35\,\mathcal{L}_{\text{embed}} + 0.25\,\mathcal{L}_{\text{anchor}}$.
+  \STATE Backpropagate $\nabla_\theta \mathcal{L}$, clip gradient norm at $5.0$, and step \texttt{AdamW}.
+\ENDFOR
+\end{algorithmic}
+\end{algorithm}
+
+\section{Post-Training Compression for Edge Deployment}
+\label{sec:edge_compression}
+
+To deploy the distilled $85{,}306$-parameter \texttt{AASIST-L} (\texttt{OD1}) and $297{,}866$-parameter \texttt{AASIST} (\texttt{M6}) students onto CPU-bound consumer devices, we evaluate four compression and serialization transforms (\texttt{OD2}--\texttt{OD7}) in \texttt{scripts/\allowbreak benchmark\_\allowbreak ondevice\_\allowbreak models.py}:
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{\texttt{FP16} Weight Rounding (\texttt{OD2}, \texttt{OD7}):} All floating-point tensors in \texttt{state\_dict} are cast to IEEE 754 half precision via \texttt{v.half()} for serialized storage and restored into \texttt{float32} execution buffers at load time. When running native half-precision inference in \texttt{ondevice\_\allowbreak scanner.py}, the non-parameter Sinc tensor \texttt{conv\_time.\allowbreak band\_pass} is explicitly converted via \texttt{.half()} to match half-precision activations.
+  \item \textbf{Per-Tensor Symmetric \texttt{INT8} Quantization (\texttt{OD3}):} For every floating-point tensor with \texttt{numel} $> 16$, we compute a symmetric scale $\Delta_k = \max(|v_k|, 10^{-8}) / 127.0$ and store signed integer weights $q_k = \mathrm{clamp}(\mathrm{round}(v_k / \Delta_k), -127, 127) \in \{-127,\dots,127\}$ alongside half-precision scales \texttt{np.float16(scale)} in the serialized archive (while tensors with \texttt{numel} $\le 16$ are archived as \texttt{FP16} or native dtype). Crucially, runtime dequantization in PyTorch restores weights back to \texttt{float32} via $v_k \leftarrow q_k.\mathrm{float}() \cdot \Delta_k$ by multiplying with the pre-\texttt{FP16} Python \texttt{float(scale)} and keeps \texttt{numel} $\le 16$ tensors in \texttt{FP32}; thus, \texttt{OD3} measures true \texttt{INT8} storage compressibility and quantization noise fidelity under \emph{simulated \texttt{FP32} runtime dequantization} rather than native \texttt{INT8} CPU SIMD kernels.
+  \item \textbf{Unstructured Global Magnitude Pruning + Mask-Locked Recovery (\texttt{OD4}, \texttt{OD5}):} Following task-aware pruning-and-distillation practice~\cite{he2026pruningkd}, we compute a global magnitude threshold across all prunable weight matrices satisfying \texttt{param.ndim} $\ge 2$, \texttt{"first\_conv"} $\notin$ \texttt{name}, and \texttt{param.numel} $\ge 32$. Targeting $30\%$ (\texttt{Pruned30}) and $50\%$ (\texttt{Pruned50}) prunable sparsity yields $29.08\%$ ($60{,}497$ non-zero) and $48.47\%$ ($43{,}958$ non-zero) overall sparsity across all $85{,}306$ parameters. Each pruned model undergoes $5$ epochs of mask-locked \texttt{Indic-CodecKD} recovery fine-tuning (\texttt{AdamW}, \texttt{lr} $=8\times 10^{-5}$, \texttt{batch\_size} $=8$, weight decay $10^{-4}$), re-applying binary zero masks after every step and saving in \texttt{FP16}. Note that in \texttt{benchmark\_\allowbreak ondevice\_\allowbreak models.py}, the recovery $\mathcal{L}_{\text{anchor}}$ retains the $\mathrm{SmoothL1}$ and real-drop hinge terms with weight $0.50$ while omitting the explicit $m=2.5$ floor term.
+  \item \textbf{\texttt{TorchScript} Mobile \texttt{JIT} Tracing (\texttt{OD6}):} Wrapping the distilled \texttt{AASIST-L} model in \texttt{LogitsOnlyWrapper} (exposing only classification logits) and invoking \texttt{torch.jit.trace} on a $(1, 64{,}600)$ \texttt{float32} tensor exports a standalone serialized graph archive (\texttt{aasist\_l\_}\allowbreak\texttt{codeckd\_mobile.pt}) independently of Python module definitions.
+\end{enumerate}
+
+\section{Hybrid Platt Calibration and Real-Time Streaming CPU Scanner}
+\label{sec:scanner_calibration}
+
+\paragraph{Out-of-Fold Platt Log-Odds Calibration (\texttt{E1}--\texttt{E5}).}
+For server-side or hybrid multi-model baselines where raw score scales and sign conventions diverge across architectures (such as inverted zero-shot \texttt{AASIST} vs.\ \texttt{Wav2Vec2-XLSR} and \texttt{Urdu-W2V-BERT}), we adopt $2$-fold stratified out-of-fold Platt log-odds calibration, aligning with the logistic calibration guidelines of ASVspoof~5~\cite{wang2026asvspoof5}. On each clean training fold ($50\%$ stratified split per language track), an $L_2$-regularized logistic regression ($\lambda = 10^{-2}$, Newton--Raphson up to $40$ iterations) fits an affine log-odds map $\ell_m(s) = a_m s + b_m$. Whenever a model exhibits inverted polarity on real vs.\ synthetic clean speech, the learned slope $a_m < 0$ automatically flips the score orientation before evaluating out-of-fold across all seven channel conditions. We compare five hybrid formulations (\texttt{E1}--\texttt{E5}):
+\begin{align}
+  S_{\text{E1}} &= 0.35\,z_{\text{cond}}(\text{AASIST}) + 0.65\,z_{\text{cond}}(\text{XLSR}), \label{eq:e1}\\
+  S_{\text{E2}} &= 0.35\,z_{\text{clean}}(\text{AASIST}) + 0.65\,z_{\text{clean}}(\text{XLSR}), \label{eq:e2}\\
+  S_{\text{E3}} &= 0.50\,\ell_{\text{Platt}}(\text{AASIST}) + 0.50\,\ell_{\text{Platt}}(\text{XLSR}), \label{eq:e3}\\
+  S_{\text{E4}} &= 0.20\,z_{\text{cond}}(\text{AASIST}) + 0.80\,z_{\text{cond}}(\text{W2V-BERT}), \label{eq:e4}\\
+  S_{\text{E5}} &= 0.20\,\ell_{\text{Platt}}(\text{AASIST}) + 0.20\,\ell_{\text{Platt}}(\text{XLSR}) + 0.60\,\ell_{\text{Platt}}(\text{W2V-BERT}), \label{eq:e5}
+\end{align}
+where $z_{\text{cond}}$ standardizes per target channel condition and $z_{\text{clean}}$ uses frozen clean statistics $(\mu_{\text{clean}}, \sigma_{\text{clean}})$.
+
+\paragraph{Blind Spectral Channel Diagnostics (\texttt{ChannelAnalyzer}).}
+For standalone on-device deployment using distilled \texttt{AASIST-L}, \texttt{aasist/ondevice\_scanner.py} extracts lightweight blind channel diagnostics in $<0.6\text{ ms}$ on CPU. Up to three non-overlapping, energy-peak $0.512\text{ s}$ ($8{,}192$-sample) segments spaced at least $8{,}192$ samples apart are Hann-windowed and transformed via rFFT to sum their power spectra $P(f)$ and compute four dimensionless ratios:
+\begin{align*}
+  \mathrm{hb\_ratio} &= \frac{E(3.4\text{--}8.0\text{ kHz})}{E(0.3\text{--}3.4\text{ kHz})}, &
+  \mathrm{lb\_ratio} &= \frac{E(<0.3\text{ kHz})}{E_{\text{total}}}, \\
+  \mathrm{nyq\_ratio} &= \frac{E(\ge 7.6\text{ kHz})}{E(6.0\text{--}7.5\text{ kHz})}, &
+  \mathrm{flatness} &= \frac{\exp(\overline{\log P_{0.3\text{--}8\text{k}}})}{\overline{P_{0.3\text{--}8\text{k}}}},
+\end{align*}
+where $\mathrm{flatness}$ is averaged across the selected segments. The executable decision rules calibrated on the benchmark cache classify each audio note into one of three regimes:
+{\small
+\begin{equation}
+  \text{Regime} = \begin{cases}
+    \texttt{NARROWBAND\_TELEPHONY}, & \text{if } (\mathrm{lb\_ratio} < 0.095 \land \mathrm{hb\_ratio} < 0.0012) \\
+                                    & \quad \lor\; (\mathrm{hb\_ratio} < 0.0006 \land \mathrm{flatness} < 0.0005), \\
+    \texttt{WIDEBAND\_CLEAN}, & \text{else if } \mathrm{nyq\_ratio} \ge 0.0135 \land \mathrm{hb\_ratio} \ge 0.0012, \\
+    \begin{tabular}{@{}l@{}}\texttt{MESSAGING\_COMPRESSED\_}\\\texttt{OPUS\_AAC},\end{tabular} & \text{otherwise.}
+  \end{cases}
+  \label{eq:channel_rules}
+\end{equation}
+}
+\paragraph{Sliding-Window Inference and Tri-State Verdict Aggregation.}
+Incoming audio of arbitrary length is decoded to $16\text{ kHz}$ mono PCM and segmented into overlapping $4.04\text{ s}$ windows ($64{,}640$ samples, tile-padded only if shorter than $64{,}640$ samples) at hop $1.5\text{ s}$ ($24{,}000$ samples), always appending a tail-aligned final window so short spliced segments at the end of a voice note are covered. The streaming scanner passes these $64{,}640$-sample windows directly to the AASIST graph network without trimming to the static training and benchmark length of $64{,}600$ samples ($4.0375\text{ s}$), exploiting its convolutional front-end and adaptive graph pooling. The effective bonafide decision cutoff combines a base threshold $\tau_{\text{base}} = +1.5$ with a regime-dependent offset: $0.0$ for \texttt{WIDEBAND\_CLEAN} and \texttt{MESSAGING\_COMPRESSED\_OPUS\_AAC}, and $+0.8$ for \texttt{NARROWBAND\_TELEPHONY} ($\tau_{\text{eff}} = +2.3$) to counter telephony upward drift. Each window score $s_k$ is labeled \texttt{spoof} if $s_k < \tau_{\text{eff}} - 1.0$, \texttt{genuine} if $s_k > \tau_{\text{eff}} + 1.0$, and \texttt{boundary} within the $\pm 1.0$ margin. Defining $f_{\text{spoof}}$ and $f_{\text{boundary}}$ as the fractions of \texttt{spoof} and \texttt{boundary} windows and $\tilde{s}$ as the median window score, the clip-level verdict is:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{\texttt{RED} (\texttt{DEEPFAKE\_SPOOF\_ALERT}):} Triggered whenever $f_{\text{spoof}} \ge 0.25$ ($f_{\text{spoof}} \ge 0.75$ flags full synthetic speech; $0.25 \le f_{\text{spoof}} < 0.75$ flags a partial-spoof splice).
+  \item \textbf{\texttt{YELLOW} (\texttt{SUSPICIOUS\_COMPRESSED\_VOICE}):} Triggered if $f_{\text{spoof}} > 0$ (below $0.25$), $f_{\text{boundary}} \ge 0.25$, or $|\tilde{s} - \tau_{\text{eff}}| \le 1.0$.
+  \item \textbf{\texttt{GREEN} (\texttt{GENUINE\_HUMAN}):} Assigned when $f_{\text{spoof}} = 0$, $f_{\text{boundary}} < 0.25$, and $\tilde{s} > \tau_{\text{eff}} + 1.0$.
+\end{itemize}

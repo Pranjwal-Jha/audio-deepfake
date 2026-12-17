@@ -1,0 +1,79 @@
+% ============================================================================
+% Chapter 3: Literature Review
+% ============================================================================
+\chapter{Literature Review}
+\label{ch:literature_review}
+
+Research on speech anti-spoofing has progressed from clean laboratory benchmarks to multilingual neural encoders, communication-degraded stress tests, and compact model distillation. This chapter reviews the principal research threads and synthesizes the specific gap addressed by our work.
+
+\section{Classical and Self-Supervised Anti-Spoofing Benchmarks}
+\label{sec:lit_classical_ssl}
+
+Systematic countermeasure evaluation was anchored by the ASVspoof challenge series. \textbf{ASVspoof~2019}~\cite{wang2020asvspoof2019} established standardized Logical Access (LA) synthetic/voice-converted speech and Physical Access (PA) replay partitions over clean studio English (VCTK), catalyzing end-to-end waveform architectures that replace hand-crafted spectral features with learned filterbanks. \textbf{RawNet2}~\cite{tak2021rawnet2} pioneered Sinc-convolution bandpass layers followed by gated residual blocks directly over raw audio, and \textbf{AASIST}~\cite{jung2022aasist} extended this front-end with integrated spectral and temporal graph attention networks alongside a lightweight 85K-parameter \texttt{AASIST-L} variant. Although both models reached near-1\% EER on clean ASVspoof~2019 LA, \textbf{ASVspoof~2021}~\cite{liu2023asvspoof2021} demonstrated severe degradation when introducing telephony encodings (LA track) and lossy compression across heterogeneous media platforms (Deepfake DF track).
+
+Subsequent out-of-distribution testing on the \textbf{In-the-Wild} benchmark~\cite{muller2022generalize} confirmed that detectors excelling in controlled English corpora generalize poorly to spontaneous celebrity and internet audio recorded under variable acoustic environments. To counteract channel mismatch, \textbf{Tak et al.}~\cite{tak2022wav2vec} paired a pre-trained 300M-parameter \texttt{Wav2Vec~2.0} XLS-R encoder with \textbf{RawBoost} waveform augmentation (linear/non-linear convolutive and impulsive noise), substantially outperforming standalone waveform baselines on ASVspoof~2021 LA and DF. More recently, \textbf{ASVspoof~5}~\cite{wang2026asvspoof5} expanded evaluation to crowdsourced English speech, adversarial attacks, and diverse codecs, emphasizing that raw score ranking (EER) hides severe miscalibration unless countermeasures produce well-calibrated log-likelihood ratios across operating points. Nevertheless, these benchmarks remain centered on English speech and high-parameter server encoders.
+
+\section{Indic and Low-Resource Multilingual Deepfake Detection}
+\label{sec:lit_indic}
+
+Recognizing the scarcity of non-English spoofing data, recent studies have targeted South and South-East Asian languages across both data curation and cross-lingual modeling:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=0.22em,topsep=2pt]
+  \item \textbf{CSALT Urdu Benchmark:} \textbf{Munir et al.}~\cite{munir2024urdu} introduced a matched-domain Urdu deepfake dataset comprising bonafide speakers alongside VITS and Tacotron2 clones (20,451 bonafide and 16,830 spoofed utterances across 28 speakers in the full corpus). Critically, their benchmark showed that English-trained zero-shot \texttt{AASIST-L} fails near random chance on Urdu speech, recording \textbf{49.5\% EER} (0.495) on VITS and \textbf{52.4\% EER} (0.524) on Tacotron, while human listeners achieved only 0.63 AUC.
+  \item \textbf{Indic Speech and Synthetic Benchmarks:} \textbf{IndicVoices}~\cite{javed2024indicvoices} compiled spontaneous, mobile-recorded speech across 22 Indian languages (\texttt{CC BY 4.0}), capturing natural background noise, regional accents, and microphone variability absent in studio datasets. Complementary studio synthetic speech was released in \textbf{IndicSynth}~\cite{sharma2025indicsynth} (\texttt{CC BY-NC 4.0}), spanning multiple TTS and VC generators including \texttt{FreeVC-24} and \texttt{XTTS-v2}; their cross-corpus evaluation reported zero-shot \texttt{AASIST} Hindi EERs of 81.8\% on FreeVC versus 42.0\% on XTTS-v2, closely matching our own clean Hindi diagnosis in Chapter~2.
+  \item \textbf{Multilingual Foundation Frameworks:} To bridge cross-lingual gaps, \textbf{IndicFake / SAFARI-LLM}~\cite{ranjan2025indicfake} integrated semantic speech LLM representations with acoustic cues across Indian languages. \textbf{Indic-CodecFake / SATYAM}~\cite{girish2026indiccodecfake} addressed neural audio codec-synthesized speech deepfakes across Indic languages through multi-representation fusion, while \textbf{BhashaBluff}~\cite{ranjan2026bhashabluff} benchmarked bilingual, noisy, and compressed Indic deepfakes. Parallel low-resource studies in South-East Asia---\textbf{SEA-CF}~\cite{phukan2026seacf} on neural-codec deepfakes and \textbf{SEA-Spoof}~\cite{wu2026seaspoof} on multilingual detection---similarly verified that English-centric detectors fail sharply on tonal and regional phonemes without targeted adaptation.
+\end{itemize}
+
+While multilingual pre-trained encoders such as \texttt{W2V-BERT~2.0}~\cite{barrault2023seamless} deliver strong cross-lingual representations when fine-tuned on South Asian audio, nearly all Indic detection systems above rely on large foundation encoders or LLM-coupled pipelines rather than sub-550\,KB edge detectors, and none dissect speaker-$F_0$ pitch polarization or multi-hop messaging threshold drift.
+
+\section{Codec Robustness, Consistency Learning, and Efficient Distillation}
+\label{sec:lit_codec_kd}
+
+A third body of work investigates lossy communication channels, representation consistency, and model compression:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=0.22em,topsep=2pt]
+  \item \textbf{Communication Degradation Benchmarks and Attention:} \textbf{ADD-C} (\textbf{Shi et al.}~\cite{shi2025addc}) systematically benchmarked countermeasures under real-world communication distortions including Opus~\cite{valin2012opus}, MP3, narrowband filtering, and packet loss, documenting steep degradation when high-frequency spectral cues vanish. Building on this finding, \textbf{MGATF}~\cite{shi2025mgatf} proposed multi-granularity adaptive time-frequency attention to re-weight surviving mid-band cues, while \textbf{PCL-NET} (Pairwise Consistency Learned Network)~\cite{abdullah2026pclnet} and \textbf{CCAF}~\cite{singh2026ccaf} introduced pairwise consistency learning and cross-channel augmentation to harden detectors against neural and conventional codecs.
+  \item \textbf{Contrastive and Hard-Positive Invariance:} \textbf{CLAD} (\textbf{Wu et al.}~\cite{wu2026clad}) applied contrastive learning across manipulated and re-encoded audio pairs to anchor representations against distortion attacks, and \textbf{Seo et al.}~\cite{seo2026hardpositive} introduced hard positive-targeted training so bonafide utterances under neural codec degradation do not cross the spoof boundary. Neither method, however, transfers multilingual SSL representations into an ultra-compact student or anchors asymmetric real-voice logits across multi-hop Opus and telephony pipelines.
+  \item \textbf{Knowledge Distillation and Structured Compression:} Following temperature-scaled logit distillation (\textbf{Hinton et al.}~\cite{hinton2015distilling}), \textbf{OCKD} (\textbf{Lu et al.}~\cite{lu2024ockd}) proposed one-class knowledge distillation to preserve compact bonafide feature clusters inside a student detector, while \textbf{He et al.}~\cite{he2026pruningkd} combined task-aware pruning with distillation for resource-constrained hardware. Yet existing distillation and pruning pipelines focus on clean or English corpora, leaving unresolved cross-corpus Indic polarity inversion and asymmetric codec collapse within $<115$\,KB of storage.
+\end{itemize}
+
+\section{Synthesis Comparison and Research Gap}
+\label{sec:lit_gap}
+
+Table~\ref{tab:lit_synthesis} contrasts representative prior studies across six operational criteria: language coverage, messaging/telephony multi-hop evaluation, fixed-threshold calibration and polarity audit, codec-invariant distillation, sub-550\,KB edge compression, and streaming partial-spoof CPU verification.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Structured synthesis of prior audio deepfake detection literature versus the proposed \texttt{Indic-CodecKD} framework.}
+  \label{tab:lit_synthesis}
+  \scriptsize
+  \setlength{\tabcolsep}{2.8pt}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{@{}L{2.85cm}L{1.80cm}*{5}{Y}@{}}
+    \toprule
+    \textbf{Study / System} & \textbf{Language Scope} & \textbf{Opus / Multi-hop / Tele.} & \textbf{Threshold \& Polarity Audit} & \textbf{SSL $\to$ Edge KD} & \textbf{Sub-550\,KB Edge Size} & \textbf{Streaming\newline CPU Scan} \\
+    \midrule
+    \texttt{AASIST} / \texttt{RawNet2}~\mbox{\cite{jung2022aasist,tak2021rawnet2}} & English (ASV19) & Partial (ASV21) & Rank EER only & No & \texttt{AASIST-L} (416\,KB) & No \\
+    \texttt{Wav2Vec2} + \texttt{RawBoost}~\cite{tak2022wav2vec} & English / Multi & Codec aug & Rank EER / minDCF & No (300M SSL) & No ($>1.2$\,GB) & No \\
+    \texttt{ASVspoof 5}~\cite{wang2026asvspoof5} & English (Crowd.) & Codecs / Adv. & Yes (LLR cal.) & Benchmark & No & No \\
+    \texttt{CSALT}~\cite{munir2024urdu} & Urdu & No & EER / AUC & No & No (dataset) & No \\
+    \texttt{IndicSynth}~\cite{sharma2025indicsynth} & Indic (Hindi+) & No & Rank EER & No & No & No \\
+    \texttt{IndicFake} / \texttt{SATYAM}~\cite{ranjan2025indicfake,girish2026indiccodecfake} & Indic & Neural codecs & EER / Acc. & No (LLM / SSL) & No & No \\
+    \texttt{BhashaBluff}~\cite{ranjan2026bhashabluff} & Bilingual Indic & Noise / Comp. & EER / Acc. & Benchmark & No & No \\
+    \texttt{ADD-C} / \texttt{MGATF}~\mbox{\cite{shi2025addc,shi2025mgatf}} & English & Opus / Comm. & EER & No & No (DNN) & No \\
+    \texttt{CLAD} / \texttt{Seo et al.}~\cite{wu2026clad,seo2026hardpositive} & English & Codec / Manip. & EER & Contrastive & No (DNN) & No \\
+    \texttt{OCKD} / \texttt{He et al.}~\cite{lu2024ockd,he2026pruningkd} & English & Clean / Std. & EER & Yes (KD / Prune) & No (31.9M / SSL) & No \\
+    \midrule
+    \textbf{Ours\newline(\texttt{Indic-CodecKD})} & \textbf{Hindi + Urdu} & \textbf{All 7 channels} & \textbf{EER, $\tau=0$, $\tau_{\text{frozen}}$, $F_0$} & \textbf{W2V-BERT $\to$ AASIST-L} & \textbf{\mbox{95.5--114.8} KB} & \textbf{302\,ms / RTF 0.075} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{Identified Research Gap.} As Table~\ref{tab:lit_synthesis} illustrates, prior work leaves three coupled gaps unaddressed:
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.16em,topsep=2pt]
+  \item \textit{Indic Cross-Corpus Polarity and Multi-Hop Drift:} Indic benchmarks~\cite{munir2024urdu,sharma2025indicsynth,ranjan2025indicfake,girish2026indiccodecfake} do not evaluate multi-hop Opus or telephony-plus-Opus chains under fixed operating thresholds, missing cross-corpus polarity inversion and low-$F_0$ male FRR escalation.
+  \item \textit{Failure of Post-Hoc Calibration:} While ASVspoof~5~\cite{wang2026asvspoof5} notes calibration mismatch, post-hoc threshold shifting cannot recover erased $3.4$--$8$\,kHz cues (Section~\ref{subsec:bg_calibration_failure}), requiring paired representation-level invariance during training.
+  \item \textit{Distillation, Anchoring, and Edge Quantization:} Existing distillation and pruning works~\cite{lu2024ockd,he2026pruningkd} do not combine multilingual SSL supervision (\texttt{W2V-BERT~2.0}), graph-embedding cosine invariance, and an asymmetric bonafide margin floor to deploy sub-115\,KB real-time CPU scanners for Hindi and Urdu.
+\end{enumerate}
+
+Chapter~4 formalizes our \texttt{Indic-CodecKD} architecture, loss formulation, edge compression pipeline, and live streaming scanner designed to close this gap.

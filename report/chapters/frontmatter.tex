@@ -1,0 +1,196 @@
+% ============================================================================
+% Front Matter: Cover Page, Candidate's Declaration, Certificate, Abstract,
+% Acknowledgement, Table of Contents, List of Figures, List of Tables,
+% and List of Abbreviations.
+% ============================================================================
+
+% ----------------------------------------------------------------------------
+% Page 1: Cover Page (Unnumbered)
+% ----------------------------------------------------------------------------
+\newgeometry{top=1.0in,bottom=1.0in,left=1.0in,right=1.0in}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{singlespace}
+  \begin{center}
+    {\fontsize{16.5}{21}\bfseries Codec-Invariant and On-Device Audio Deepfake Detection for Indic Languages Under Messaging Compression\par}
+
+    \vspace{0.6cm}
+    {\fontsize{12.5}{15}\selectfont B.TECH PROJECT REPORT\par}
+
+    \vspace{0.35cm}
+    {\itshape Submitted for the partial fulfillment of the requirement needed for the degree\par}
+    {\itshape of\par}
+
+    \vspace{0.2cm}
+    {\bfseries\large BACHELOR OF TECHNOLOGY\par}
+    {in\par}
+    {\bfseries\large MATHEMATICS AND COMPUTING ENGINEERING\par}
+
+    \vspace{0.5cm}
+    \includegraphics[width=4.4cm]{figures/dtu_logo.png}
+
+    \vspace{0.45cm}
+    {Submitted by:\par}
+    \vspace{0.1cm}
+    {\bfseries
+      Pranjwal Jha (23/MC/107)\\
+      Karan Tomar (23/MC/074)\\
+      Krrishnav (23/MC/078)\par
+    }
+
+    \vspace{0.35cm}
+    {Under the supervision of\par}
+    \vspace{0.08cm}
+    {\bfseries Dr.\ Anshul Arora\par}
+
+    \vfill
+    {\bfseries\large DEPARTMENT OF APPLIED MATHEMATICS\par}
+    {\bfseries\large DELHI TECHNOLOGICAL UNIVERSITY\par}
+    {\small (Formerly Delhi College of Engineering)\\
+    Shahbad Daulatpur, Bawana Road, Delhi-110042\par}
+
+    \vspace{0.3cm}
+    {\bfseries DECEMBER 2026\par}
+  \end{center}
+  \end{singlespace}
+\end{titlepage}
+\restoregeometry
+
+% Cover Page is Page 1; Candidate's Declaration begins strictly on Page 2
+\setcounter{page}{2}
+
+% ----------------------------------------------------------------------------
+% Page 2: Candidate's Declaration
+% ----------------------------------------------------------------------------
+\frontmatterheading{CANDIDATE'S DECLARATION}{Candidate's Declaration}
+
+{\emergencystretch=3em\sloppy
+We, Pranjwal Jha (23/MC/107), Karan Tomar (23/MC/074), and Krrishnav (23/MC/078), students pursuing Bachelor of Technology in Mathematics and Computing Engineering, hereby declare that our project, \textit{``Codec-Invariant and On-Device Audio Deepfake Detection for Indic Languages Under Messaging Compression''}, submitted to the Department of Applied Mathematics, Delhi Technological University, Delhi for the fulfillment of the needed requirement for being awarded the degree of Bachelor of Technology in Mathematics and Computing Engineering, is original and is not plagiarised from any source, and that we have cited all our references with proper credit. This work has not erstwhile formed the foundation for awarding any Associateship, Fellowship, Diploma, Degree, or other similar title or any other recognition.\par}
+
+\vspace{1.8cm}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}*{3}{>{\centering\arraybackslash}X}@{}}
+  \textbf{Pranjwal Jha} & \textbf{Karan Tomar} & \textbf{Krrishnav} \\
+  (23/MC/107) & (23/MC/074) & (23/MC/078)
+\end{tabularx}
+
+\vspace{1.4cm}
+
+\noindent
+Place: Delhi\\
+Date: December, 2026
+
+% ----------------------------------------------------------------------------
+% Page 3: Certificate
+% ----------------------------------------------------------------------------
+\frontmatterheading{CERTIFICATE}{Certificate}
+
+I hereby certify that the project report titled \textit{``Codec-Invariant and On-Device Audio Deepfake Detection for Indic Languages Under Messaging Compression''}, submitted by Pranjwal Jha (23/MC/107), Karan Tomar (23/MC/074), and Krrishnav (23/MC/078), pursuing Bachelor of Technology in Mathematics and Computing Engineering, Delhi Technological University, Delhi in partial fulfilment of needed requirements for the awarding of Bachelor of Technology in Mathematics and Computing Engineering, is a record of project work carried out by the students under my supervision. To the best of my knowledge, the work has not been submitted in part or full for any other Degree or Diploma to this University or elsewhere.
+
+\vspace{2.0cm}
+
+\begin{flushright}
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \textbf{Dr.\ Anshul Arora}\\
+    (SUPERVISOR)\\
+    Assistant Professor\\
+    Department of Applied Mathematics\\
+    Delhi Technological University
+  \end{minipage}
+\end{flushright}
+
+\vspace{1.4cm}
+
+\noindent
+Place: Delhi\\
+Date: December, 2026
+
+% ----------------------------------------------------------------------------
+% Page 4: Abstract
+% ----------------------------------------------------------------------------
+\frontmatterheading{ABSTRACT}{Abstract}
+
+Voice cloning poses acute spoofing risks over Hindi and Urdu messaging channels, where audio undergoes lossy compression, multi-hop forwarding, and telephony bandlimiting. Across 84 evaluations of six detectors spanning seven FFmpeg channels (\texttt{clean}, \texttt{opus-12k}, \texttt{opus-16k}, \texttt{opus-32k}, \texttt{aac-32k}, \texttt{multihop-2x}, \texttt{telephony-opus16k}), we diagnose three failure modes. First, English studio-trained models invert score polarity on cross-corpus Hindi speech (\texttt{AASIST} 66.0\% and \texttt{Wav2Vec2-Base-V2} 64.0\% raw EER). Second, compression shrinks the 3.4--8\,kHz real-versus-synthetic spectral separation gap by 56.9\%--78.2\% (reducing genuine 3.4--8\,kHz energy by 77.23\% in Urdu and 67.97\% in Hindi), pushing real voice logits toward the spoof zone and inducing a speaker $F_0$ pitch-polarization effect across 148 utterances (low-$F_0$ male telephony FRR reaching 77.78\%). Third, runtime threshold calibration fails: even ground-truth \texttt{oracle\_regime} calibration worsens FRR by $+4.17$\,pp, while linear score shifting adds $+13.56$\,pp FAR.
+
+We propose \textbf{Indic-CodecKD}, a paired clean-and-codec distillation framework transferring knowledge from a 581.3M-parameter (2.33\,GB) multilingual \texttt{W2V-BERT 2.0} teacher (1.71\% Urdu / 4.86\% Hindi mean EER) into compact \texttt{AASIST-L} (85,306 params) and \texttt{AASIST} (297,866 params) students via dual-view cross-entropy, temperature-scaled KL divergence, 160-D graph-embedding cosine invariance, and an asymmetric bonafide score anchor. On 1,120 held-out bilingual waveforms, \texttt{Indic-CodecKD} reduces 7-condition mean EER from 52.86\% to \textbf{0.00\%} on speaker-disjoint Urdu and from 56.29\% to \textbf{8.57\%} (\texttt{AASIST-L}) and \textbf{6.57\%} (\texttt{AASIST}) on disjoint Hindi, reversing multihop real-voice drift ($-1.16 \to +0.63$ logits) and reaching 93.0\%--96.0\% Hindi telephony accuracy at $\tau=0$, while disclosing elevated FAR (46.0\%--72.0\%) against negative clean-frozen thresholds.
+
+For edge deployment, post-training compression reduces \texttt{AASIST-L} to \textbf{95.5\,KB} gzipped via INT8 quantization (8.00\% Hindi EER; simulated runtime dequantization) and \textbf{43,958} active weights (\textbf{114.8\,KB} gzipped, 7.14\% Hindi EER) via 50\% pruning with recovery, running 4.04\,s windows in 261.9--303.7\,ms on 4 CPU threads ($13.3\times$--$15.4\times$ real-time). A live CPU scanner over 128 unique scans (256 adaptive/static runs) and two 8.075\,s spliced composites achieves \textbf{96.9\%} warning accuracy (302.3\,ms median latency, RTF 0.0749) and 2/2 partial-spoof detection, while noting 54.7\% overall regime accuracy (52.1\% on non-telephony clips).
+
+% ----------------------------------------------------------------------------
+% Page 5: Acknowledgement
+% ----------------------------------------------------------------------------
+\frontmatterheading{ACKNOWLEDGEMENT}{Acknowledgement}
+
+\begin{center}
+  \textit{``Rigorous engineering begins where idealized assumptions meet real-world constraints.''}
+\end{center}
+\vspace{0.3cm}
+
+We express our sincere gratitude to our supervisor, \textbf{Dr.\ Anshul Arora}, Assistant Professor, Department of Applied Mathematics, Delhi Technological University, Delhi, for his steady guidance, technical feedback, and encouragement throughout every stage of this research project. His insights on experimental rigor, error calibration, and clear scientific presentation shaped both our empirical methodology and this report.
+
+We also extend our appreciation to the faculty and staff of the Department of Applied Mathematics, Delhi Technological University, for providing an environment conducive to sustained research and system development, as well as to our peers and batchmates for constructive discussions and feedback during implementation and evaluation.
+
+In accordance with academic-integrity standards, we disclose that AI-assisted programming, literature-triage, and drafting utilities were used as productivity aids during development. All experimental pipelines, ablation training runs, statistical forensic computations, hardware benchmarks, code audits, and bibliographic verifications were independently executed, inspected, and validated by the authors.
+
+\vspace{1.2cm}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}*{3}{>{\centering\arraybackslash}X}@{}}
+  \textbf{Pranjwal Jha} & \textbf{Karan Tomar} & \textbf{Krrishnav} \\
+  (23/MC/107) & (23/MC/074) & (23/MC/078)
+\end{tabularx}
+
+\vspace{1.0cm}
+
+\noindent
+Place: Delhi\\
+Date: December, 2026
+
+% ----------------------------------------------------------------------------
+% Pages 6+: Table of Contents, List of Figures, List of Tables, Abbreviations
+% ----------------------------------------------------------------------------
+\clearpage
+\tableofcontents
+
+\listoffigures
+
+\listoftables
+
+\plainfrontheading{LIST OF ABBREVIATIONS}{List of Abbreviations}
+
+{\small
+\begin{itemize}[leftmargin=1.4em,itemsep=0.06em,parsep=0pt]
+  \item \textbf{AAC} -- Advanced Audio Coding
+  \item \textbf{ADD} -- Audio Deepfake Detection
+  \item \textbf{ASV} -- Automatic Speaker Verification
+  \item \textbf{AUC} -- Area Under the Receiver Operating Characteristic Curve
+  \item \textbf{CE} -- Cross-Entropy
+  \item \textbf{CM} -- Countermeasure
+  \item \textbf{DET} -- Detection Error Tradeoff
+  \item \textbf{DF} -- Deepfake
+  \item \textbf{DL} -- Deep Learning
+  \item \textbf{DNN} -- Deep Neural Network
+  \item \textbf{EER} -- Equal Error Rate
+  \item \textbf{FAR} -- False Acceptance Rate
+  \item \textbf{FP16} -- 16-Bit Floating Point (Half Precision)
+  \item \textbf{FP32} -- 32-Bit Floating Point (Single Precision)
+  \item \textbf{FRR} -- False Rejection Rate
+  \item \textbf{GAT} -- Graph Attention Network
+  \item \textbf{HF} -- Hugging Face (or High Frequency, where noted in spectral context)
+  \item \textbf{INT8} -- 8-Bit Integer Quantization
+  \item \textbf{KD} -- Knowledge Distillation
+  \item \textbf{KL} -- Kullback--Leibler Divergence
+  \item \textbf{LA} -- Logical Access
+  \item \textbf{LSD} -- Log-Spectral Distance
+  \item \textbf{OOD} -- Out-of-Distribution
+  \item \textbf{PCM} -- Pulse-Code Modulation
+  \item \textbf{RTF} -- Real-Time Factor
+  \item \textbf{SNR} -- Signal-to-Noise Ratio
+  \item \textbf{SSL} -- Self-Supervised Learning
+  \item \textbf{STFT} -- Short-Time Fourier Transform
+  \item \textbf{TTS} -- Text-to-Speech
+  \item \textbf{VC} -- Voice Conversion
+\end{itemize}
+}

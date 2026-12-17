@@ -1,0 +1,299 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+% Font ordering: lmodern MUST precede fontenc[T1] on this TeX Live installation
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% Page geometry matching DTU B.Tech report specification (A4)
+\usepackage[a4paper,top=1.0in,bottom=1.0in,left=1.05in,right=0.95in]{geometry}
+
+% Mathematics and theorem environments (ntheorem replaces missing amsthm)
+\usepackage{amsmath,amssymb,bm,mathtools}
+\usepackage[amsmath,hyperref,thmmarks]{ntheorem}
+
+% Graphics, colors, and TikZ diagrams
+\usepackage{graphicx,xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+
+% Tables, units, and float control
+\usepackage{booktabs,tabularx,longtable,array,colortbl}
+\usepackage{siunitx}
+\usepackage{float,placeins,ragged2e,etoolbox}
+
+% Algorithms and code listings
+\usepackage{listings,algorithm,algorithmic}
+
+% Headings, headers/footers, spacing, captions, and lists
+\usepackage{titlesec,fancyhdr,setspace,caption,subcaption,enumitem}
+
+% Bibliography via Biber (bibtex binary not installed; ieee.bbx not installed)
+\usepackage[style=numeric,sorting=none,backend=biber,urldate=long]{biblatex}
+\addbibresource{references.bib}
+
+% URL line breaking and PDF hyperlinks (xurl before hyperref)
+\usepackage{xurl}
+\usepackage[hidelinks,breaklinks=true]{hyperref}
+\hypersetup{
+  pdftitle={Codec-Invariant and On-Device Audio Deepfake Detection for Indic Languages Under Messaging Compression},
+  pdfauthor={Pranjwal Jha, Karan Tomar, Krrishnav}
+}
+
+% ----------------------------------------------------------------------------
+% Global Typography, Colors, and Spacing
+% ----------------------------------------------------------------------------
+\definecolor{dtured}{RGB}{138,27,36}
+\definecolor{accentblue}{RGB}{24,78,119}
+\definecolor{accentteal}{RGB}{16,120,115}
+\definecolor{accentamber}{RGB}{186,104,18}
+\definecolor{softgray}{RGB}{243,245,248}
+\definecolor{bordergray}{RGB}{170,178,189}
+
+\setstretch{1.35}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlength{\headheight}{14.5pt}
+\emergencystretch=1.5em
+
+% Prevent awkward floats and orphans/widows
+\widowpenalty=10000
+\clubpenalty=10000
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}
+
+% Caption formatting
+\captionsetup{font=small,labelfont=bf,labelsep=colon,skip=6pt}
+
+% Column helpers for ragged-right fixed-width and flexible tables
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+% Theorem-like environments
+\theoremstyle{plain}
+\theoremheaderfont{\bfseries}
+\theorembodyfont{\normalfont}
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{proposition}{Proposition}[chapter]
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{remark}{Remark}[chapter]
+
+% ----------------------------------------------------------------------------
+% Chapter & Section Headings (DTU Style via titlesec)
+% ----------------------------------------------------------------------------
+\titleformat{\chapter}[hang]
+  {\normalfont\fontsize{16}{20}\bfseries}
+  {Chapter \thechapter:\ }
+  {0pt}
+  {}
+\titlespacing*{\chapter}{0pt}{-14pt}{14pt}
+
+\titleformat{name=\chapter,numberless}[block]
+  {\normalfont\fontsize{15}{19}\bfseries\centering}
+  {}
+  {0pt}
+  {}
+\titlespacing*{name=\chapter,numberless}{0pt}{-14pt}{14pt}
+
+\titleformat{\section}
+  {\normalfont\fontsize{13.5}{17}\bfseries}
+  {\thesection\quad}
+  {0pt}
+  {}
+\titlespacing*{\section}{0pt}{12pt plus 3pt minus 2pt}{4pt plus 1pt}
+
+\titleformat{\subsection}
+  {\normalfont\fontsize{12}{15}\bfseries}
+  {\thesubsection\quad}
+  {0pt}
+  {}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\fontsize{12}{15}\bfseries\itshape}
+  {\thesubsubsection\quad}
+  {0pt}
+  {}
+\titlespacing*{\subsubsection}{0pt}{7pt plus 2pt minus 1pt}{2pt plus 1pt}
+
+% ----------------------------------------------------------------------------
+% Header / Footer Setup (Bottom-Right Page Number, No Header Rule)
+% ----------------------------------------------------------------------------
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[R]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+\pagestyle{plain}
+
+% ----------------------------------------------------------------------------
+% Front-Matter Heading Helpers & DTU Bordered List of Figures / List of Tables
+% ----------------------------------------------------------------------------
+\newcommand{\frontmatterheading}[2]{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{chapter}{#2}%
+  \begin{center}
+    {\fontsize{15}{19}\bfseries\underline{#1}\par}
+  \end{center}
+  \vspace{10pt}%
+}
+
+\newcommand{\plainfrontheading}[2]{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{chapter}{#2}%
+  \begin{center}
+    {\fontsize{15}{19}\bfseries #1\par}
+  \end{center}
+  \vspace{10pt}%
+}
+
+\renewcommand{\contentsname}{TABLE OF CONTENTS}
+\renewcommand{\listfigurename}{LIST OF FIGURES}
+\renewcommand{\listtablename}{LIST OF TABLES}
+\renewcommand{\bibname}{BIBLIOGRAPHY}
+
+\defbibheading{bibintoc}[\bibname]{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{chapter}{Bibliography}%
+  \begin{center}
+    {\fontsize{15}{19}\bfseries\underline{#1}\par}
+  \end{center}
+  \vspace{10pt}%
+}
+
+\makeatletter
+% Custom \NeedSpace macro (needspace.sty is not installed) so section/subsection
+% headings and hyperref bookmark anchors always land on the exact same page.
+\newcommand{\NeedSpace}[1]{%
+  \par
+  \if@noskipsec\else
+    \ifdim\pagegoal<\maxdimen
+      \dimen@=\pagegoal
+      \advance\dimen@ by -\pagetotal
+      \ifdim\dimen@<#1\relax
+        \vfil\break
+      \fi
+    \fi
+  \fi
+}
+
+\renewcommand{\tableofcontents}{%
+  \clearpage
+  \phantomsection
+  \begin{center}
+    {\fontsize{15}{19}\bfseries\contentsname\par}
+  \end{center}
+  \vspace{6pt}%
+  \@starttoc{toc}%
+}
+
+\newcommand{\dtu@list@rows}{}
+\def\dtu@build@row#1#2#3#4{%
+  \dtu@split@caption{#1}{#3}{#4}#2\dtu@end
+}
+\def\dtu@split@caption#1#2#3\numberline#4#5\dtu@end{%
+  \g@addto@macro\dtu@list@rows{\hyperlink{#3}{#1~#4} & #5 & \hyperlink{#3}{#2} \\ \hline}%
+}
+
+\renewcommand{\listoffigures}{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{chapter}{List of Figures}%
+  \begin{center}
+    {\fontsize{15}{19}\bfseries\listfigurename\par}
+  \end{center}
+  \vspace{6pt}%
+  \gdef\dtu@list@rows{}%
+  \begingroup
+    \renewcommand{\addvspace}[1]{}%
+    \renewcommand{\contentsline}[4]{%
+      \dtu@build@row{Figure}{##2}{##3}{##4}%
+    }%
+    \@starttoc{lof}%
+  \endgroup
+  \ifx\dtu@list@rows\@empty
+    \textit{(List of figures will populate on the subsequent compilation pass.)}%
+  \else
+    \begingroup
+      \small
+      \renewcommand{\arraystretch}{1.25}%
+      \begin{longtable}{|L{2.35cm}|L{10.15cm}|C{1.85cm}|}
+        \hline
+        \textbf{Figure No.} & \textbf{Description} & \textbf{Page No.} \\
+        \hline
+        \endfirsthead
+        \hline
+        \textbf{Figure No.} & \textbf{Description} & \textbf{Page No.} \\
+        \hline
+        \endhead
+        \dtu@list@rows
+      \end{longtable}%
+    \endgroup
+  \fi
+}
+
+\renewcommand{\listoftables}{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{chapter}{List of Tables}%
+  \begin{center}
+    {\fontsize{15}{19}\bfseries\listtablename\par}
+  \end{center}
+  \vspace{6pt}%
+  \gdef\dtu@list@rows{}%
+  \begingroup
+    \renewcommand{\addvspace}[1]{}%
+    \renewcommand{\contentsline}[4]{%
+      \dtu@build@row{Table}{##2}{##3}{##4}%
+    }%
+    \@starttoc{lot}%
+  \endgroup
+  \ifx\dtu@list@rows\@empty
+    \textit{(List of tables will populate on the subsequent compilation pass.)}%
+  \else
+    \begingroup
+      \small
+      \renewcommand{\arraystretch}{1.25}%
+      \begin{longtable}{|L{2.35cm}|L{10.15cm}|C{1.85cm}|}
+        \hline
+        \textbf{Table No.} & \textbf{Description} & \textbf{Page No.} \\
+        \hline
+        \endfirsthead
+        \hline
+        \textbf{Table No.} & \textbf{Description} & \textbf{Page No.} \\
+        \hline
+        \endhead
+        \dtu@list@rows
+      \end{longtable}%
+    \endgroup
+  \fi
+}
+\makeatother
+
+\pretocmd{\section}{\NeedSpace{6\baselineskip}}{}{\PackageWarning{main}{Could not patch \string\section}}
+\pretocmd{\subsection}{\NeedSpace{5\baselineskip}}{}{\PackageWarning{main}{Could not patch \string\subsection}}
+\pretocmd{\subsubsection}{\NeedSpace{4\baselineskip}}{}{\PackageWarning{main}{Could not patch \string\subsubsection}}
+
+% ============================================================================
+\begin{document}
+
+% Front matter: Cover, Declaration, Certificate, Abstract, Acknowledgement,
+% Table of Contents, List of Figures, List of Tables, List of Abbreviations
+\input{chapters/frontmatter}
+
+% Main report chapters
+\input{chapters/ch1_introduction}
+\input{chapters/ch2_background}
+\input{chapters/ch3_literature_review}
+\input{chapters/ch4_methodology}
+\input{chapters/ch5_experiments}
+\input{chapters/ch6_conclusion}
+
+% Verified bibliography
+\printbibliography[heading=bibintoc,title={BIBLIOGRAPHY}]
+
+\end{document}

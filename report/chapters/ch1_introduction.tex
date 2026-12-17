@@ -1,0 +1,166 @@
+% ============================================================================
+% Chapter 1: Introduction
+% ============================================================================
+\chapter{Introduction}
+\label{ch:introduction}
+
+\section{Voice-Cloning Threats in Hindi and Urdu Messaging}
+\label{sec:intro_rise}
+
+Advances in neural text-to-speech (TTS) synthesis and zero-shot voice conversion (VC) have lowered the barrier to fabricating persuasive spoofed speech from seconds of reference audio. Systems spanning flow/variational VITS and sequence-to-sequence Tacotron2~\cite{munir2024urdu} to self-supervised FreeVC-24 converters and autoregressive neural-codec XTTS-v2 models~\cite{sharma2025indicsynth} routinely reproduce regional accents and speaker timbre across South Asian languages. While early speech anti-spoofing targeted controlled English studio corpora~\cite{wang2020asvspoof2019}, real-world voice-cloning abuse in South Asia predominantly spreads via asynchronous voice notes on WhatsApp, Telegram, iOS Voice Memos, Instagram, and Messenger, as well as PSTN/2G cellular calls re-recorded into messaging threads.
+
+This operational environment creates an acute forensic gap for Hindi and Urdu, which serve hundreds of millions of daily messaging speakers. First, authentic consumer voice notes originate on heterogeneous smartphone microphones in noisy outdoor, indoor, and commuter acoustics---exemplified by spontaneous field speech in IndicVoices~\cite{javed2024indicvoices}---whereas synthetic utterances are typically rendered in clean studio pipelines~\cite{sharma2025indicsynth}. Second, messaging ecosystems rarely preserve uncompressed PCM; platforms aggressively transcode audio via Opus~\cite{valin2012opus} or Advanced Audio Coding (AAC), re-encode clips across multi-hop forwarding, and compound cellular bandlimiting with lossy voice-note compression. Third, privacy-preserving verification on consumer smartphones demands lightweight local execution rather than multi-gigabyte cloud inference.
+
+\section{Messaging and Telephony Channel Conditions}
+\label{sec:intro_channels}
+
+To model South Asian voice-note degradation systematically, our benchmark normalizes every waveform to 16,000\,Hz mono PCM over a 64,600-sample analysis window ($4.0375\,\text{s}$, $\approx 4.04\,\text{s}$) and applies seven deterministic FFmpeg pipelines in \texttt{aasist/transcoder.py} before decoding back to 16\,kHz mono WAV (\texttt{ffmpeg -y -i <compressed> -ar 16000 -ac 1 <out.wav>}). Table~\ref{tab:channel_conditions} summarizes the seven benchmark conditions; the transcoder registry also exposes \texttt{opus-24k} as an eighth CLI/API option, while controlled comparative experiments evaluate the seven core channels below.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Seven benchmark messaging and telephony channel conditions implemented in \texttt{aasist/transcoder.py}.}
+  \label{tab:channel_conditions}
+  \small
+  \renewcommand{\arraystretch}{1.14}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.55cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Condition ID} & \textbf{Simulated Real-World Channel} & \textbf{Exact FFmpeg Transcoding Pipeline} \\
+    \midrule
+    \texttt{clean} & Uncompressed studio or local cache PCM & Direct 16\,kHz mono PCM \texttt{.wav} without lossy encoding (returns source unchanged). \\
+    \texttt{opus-12k} & WhatsApp weak-network or low-bitrate voice note & Encode via \texttt{libopus -b:a 12k -ar 16000 -ac 1} to \texttt{.ogg}, then decode back to 16\,kHz mono PCM WAV. \\
+    \texttt{opus-16k} & Standard WhatsApp messaging voice note & Encode via \texttt{libopus -b:a 16k -ar 16000 -ac 1} to \texttt{.ogg}, then decode to 16\,kHz mono PCM WAV. \\
+    \texttt{opus-32k} & Telegram high-quality voice note & Encode via \texttt{libopus -b:a 32k -ar 16000 -ac 1} to \texttt{.ogg}, then decode to 16\,kHz mono PCM WAV. \\
+    \texttt{aac-32k} & iOS Voice Memo, Instagram, or Messenger audio & Encode via \texttt{aac -b:a 32k -ar 16000 -ac 1} to \texttt{.m4a}, then decode to 16\,kHz mono PCM WAV. \\
+    \texttt{multihop-2x} & Forwarded WhatsApp voice note (compounded loss) & Hop~1: \texttt{libopus 16k} (\texttt{.ogg}) $\to$ decode 16\,kHz PCM WAV $\to$ Hop~2: \texttt{libopus 12k} (\texttt{.ogg}) $\to$ decode 16\,kHz mono WAV. \\
+    \texttt{telephony-opus16k} & PSTN/2G phone call re-shared via WhatsApp & Apply \texttt{-af highpass=f=300,\allowbreak lowpass=f=3400} alongside \texttt{libopus -b:a 16k -ar 16000 -ac 1} (\texttt{.ogg}), then decode to 16\,kHz mono WAV. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Figure~\ref{fig:threat_pipeline} depicts the end-to-end threat pipeline from bilingual speech sources through lossy messaging channels to the resulting forensic failure modes and our distilled on-device countermeasure.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+    node distance=0.4cm and 0.7cm,
+    font=\small,
+    box/.style={
+      draw=bordergray,
+      rounded corners=3pt,
+      line width=0.7pt,
+      align=center,
+      inner sep=4.5pt,
+      fill=softgray
+    },
+    srcbox/.style={
+      box,
+      fill=accentblue!8,
+      draw=accentblue!65,
+      text width=3.55cm,
+      minimum height=1.15cm
+    },
+    chanbox/.style={
+      box,
+      fill=accentamber!9,
+      draw=accentamber!70,
+      text width=4.3cm,
+      minimum height=0.54cm,
+      font=\footnotesize
+    },
+    diagbox/.style={
+      box,
+      fill=dtured!8,
+      draw=dtured!70,
+      text width=4.35cm,
+      minimum height=1.22cm
+    },
+    solbox/.style={
+      box,
+      fill=accentteal!10,
+      draw=accentteal!75,
+      text width=4.35cm,
+      minimum height=1.35cm
+    },
+    arr/.style={-{Stealth[length=2.2mm,width=1.6mm]}, line width=0.8pt, draw=black!75},
+    grouplabel/.style={font=\footnotesize\bfseries, text=black!80}
+  ]
+
+  % Left column: Sources
+  \node[srcbox] (real) {\textbf{Bonafide Human Speech}\\{\footnotesize CSALT Urdu (Matched)\\IndicVoices Hindi (Mobile)}};
+  \node[srcbox, below=0.95cm of real] (fake) {\textbf{Synthetic / VC Generators}\\{\footnotesize VITS, Tacotron2 (Urdu)\\FreeVC-24, XTTS-v2 (Hindi)}};
+
+  % Normalization bridge (anchored cleanly right of east boundaries)
+  \coordinate (midsrc) at ($(real.east)!0.5!(fake.east)$);
+  \node[box, right=0.70cm of midsrc, text width=2.25cm, fill=white, draw=black!45, font=\footnotesize] (norm) {\textbf{16\,kHz PCM}\\Trim / Pad\\$64{,}600$ samp.\\($4.04$\,s)};
+
+  % Center column: 7 Channels (centered vertically on norm)
+  \node[chanbox, right=0.70cm of norm, yshift=1.32cm] (c1) {\texttt{clean}: Uncompressed 16\,kHz WAV};
+  \node[chanbox, below=0.12cm of c1] (c2) {\texttt{opus-12k / 16k / 32k}: \texttt{libopus} (\texttt{.ogg})};
+  \node[chanbox, below=0.12cm of c2] (c3) {\texttt{aac-32k}: \texttt{aac} (\texttt{.m4a}, iOS/Meta)};
+  \node[chanbox, below=0.12cm of c3] (c4) {\texttt{multihop-2x}: Opus $16\text{k}\!\to\!\text{WAV}\!\to\!12\text{k}$};
+  \node[chanbox, below=0.12cm of c4] (c5) {\texttt{telephony-opus16k}: $300$--$3400$\,Hz + Opus $16\text{k}$};
+
+  % Fit box around 7 channels
+  \begin{scope}[on background layer]
+    \node[fit=(c1)(c5), draw=accentamber!60, dashed, rounded corners=4pt, inner sep=4.5pt, fill=accentamber!3] (chgroup) {};
+  \end{scope}
+  \node[grouplabel, above=2pt of chgroup] {7 Messaging / Telephony Channels};
+
+  % Right column: Diagnosis & Proposed Edge Pipeline
+  \node[diagbox, right=0.75cm of chgroup, yshift=0.98cm] (diag) {\textbf{Codec-Induced Failure Modes}\\{\footnotesize 3.4--8\,kHz sep.\ gap loss (56.9\%--78.2\%)\\Real-voice drift \& $F_0$ polarization\\Cross-corpus polarity inversion}};
+  \node[solbox, below=0.50cm of diag] (sol) {\textbf{Indic-CodecKD + Edge Scanner}\\{\footnotesize W2V-BERT 2.0 $\to$ AASIST-L (85K)\\INT8 (95.5\,KB) / Pruned50 (114.8\,KB)\\4T CPU: 262--304\,ms (\texttt{GREEN/RED})}};
+
+  % Arrows (strictly left-to-right without crossing box interiors)
+  \draw[arr] (real.east) -- ++(0.35,0) |- ([yshift=4pt]norm.west);
+  \draw[arr] (fake.east) -- ++(0.35,0) |- ([yshift=-4pt]norm.west);
+  \draw[arr] (norm.east) -- (chgroup.west);
+  \draw[arr] (chgroup.east) |- (diag.west);
+  \draw[arr] (chgroup.east) |- (sol.west);
+  \draw[arr, dashed, draw=dtured!75] (diag.south) -- node[right, font=\scriptsize, text=dtured!85] {motivates invariance} (sol.north);
+
+  \end{tikzpicture}%
+  }
+  \caption{End-to-end Indic messaging voice-note threat model, seven-channel FFmpeg transcoding matrix, forensic failure modes, and the proposed \texttt{Indic-CodecKD} on-device detection pipeline.}
+  \label{fig:threat_pipeline}
+\end{figure}
+
+\section{Limitations of Existing Audio Deepfake Detectors}
+\label{sec:intro_limitations}
+
+Benchmarking six representative anti-spoofing detectors across 84 track-condition evaluations reveals three structural obstacles that prevent off-the-shelf deployment on Hindi and Urdu voice notes:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.22em,topsep=2pt]
+  \item \textbf{Language and Recording-Environment Mismatch:} Detectors trained predominantly on English studio utterances from ASVspoof~2019 Logical Access (LA)~\cite{wang2020asvspoof2019} exhibit severe domain mismatch on Indic speech. On matched-domain Urdu speech from CSALT~\cite{munir2024urdu}, Munir et al.\ showed zero-shot \texttt{AASIST-L} failing near chance at 49.5\% Equal Error Rate (EER) on VITS and 52.4\% EER on Tacotron2, matching our 40.0\%--50.0\% zero-shot baselines. More critically, when mobile Hindi speech (IndicVoices) is paired against studio synthetic speech (IndicSynth), zero-shot \texttt{AASIST}, \texttt{AASIST-L}, and \texttt{Wav2Vec2-Base-V2} invert logit polarity completely, scoring synthetic audio higher than real speakers (66.0\%, 54.0\%, and 64.0\% clean raw EER).
+
+  \item \textbf{Asymmetric Messaging-Codec Collapse:} Lossy Opus and AAC coding combined with telephony filtering shrinks the discriminative $3.4$--$8$\,kHz real-versus-synthetic spectral separation gap by 56.9\%--78.2\%, driven by 77.23\% genuine $3.4$--$8$\,kHz energy loss on Urdu (72.0\% across $3.4$--$6$\,kHz under telephony) and 67.97\% on Hindi. Rather than harming both classes symmetrically, this loss pushes bonafide human scores toward the spoof distribution while synthetic scores remain relatively stationary. Thus, rank-based EER can appear steady even as fixed-threshold False Rejection Rate (FRR) escalates---reaching 77.78\% telephony FRR among low-$F_0$ male speakers on \texttt{AASIST}---and post-hoc threshold calibration cannot restore lost separability.
+
+  \item \textbf{Edge Compute and Latency Constraints:} Fine-tuned multilingual self-\allowbreak supervised encoders such as \texttt{Urdu-W2V-BERT-Finetuned}~\cite{barrault2023seamless} generalize across codecs (1.71\% Urdu and 4.86\% Hindi 7-condition mean EER), yet require 581.3M parameters and 2.33\,GB FP32 storage, far exceeding $<100$--$550$\,KB memory and real-time CPU limits on smartphones. Conversely, \texttt{AASIST-L} (85,306 parameters, 416.4\,KB) runs rapidly on mobile CPUs but lacks cross-lingual and codec invariance without distillation.
+\end{enumerate}
+
+\section{Problem Statement and Research Objectives}
+\label{sec:intro_problem}
+
+\textbf{Problem Statement.} Given a 16\,kHz Hindi or Urdu utterance $x$ over an unknown channel $c \in \mathcal{C}$ spanning \texttt{clean}, \texttt{opus-12k}, \texttt{opus-16k}, \texttt{opus-32k}, \texttt{aac-32k}, \texttt{multihop-2x}, and \texttt{telephony-opus16k}, we seek a compact detector $f_\theta(x)$ that (i) preserves calibrated score polarity across matched-domain and mobile-versus-studio cross-corpus regimes, (ii) prevents downward codec-induced bonafide drift without inflating spoof acceptance, and (iii) meets $<550$\,KB storage and $<10\%$ real-time CPU latency constraints in a streaming scanner.
+
+We pursue five measurable research objectives:
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.14em,topsep=1pt]
+  \item \textbf{Bilingual Multi-Channel Evaluation:} Construct disjoint Urdu and Hindi benchmarks across all seven channels under rank-based and fixed-threshold metrics.
+  \item \textbf{Acoustic Forensic Root-Cause Diagnosis:} Quantify sub-band loss, clean-manifold crossing, speaker $F_0$ polarization, generator vulnerability, and blind/oracle calibration failure.
+  \item \textbf{Codec-Invariant Distillation (\texttt{Indic-CodecKD}):} Distill a 581.3M-parameter \texttt{W2V-BERT 2.0} teacher into 85K \texttt{AASIST-L} and 298K \texttt{AASIST} students via paired clean/codec supervision, graph-embedding cosine invariance, and asymmetric bonafide anchoring.
+  \item \textbf{On-Device Compression:} Benchmark FP16 storage, INT8 weight quantization, 50\% pruning with mask-locked recovery, and TorchScript export for size, EER, and CPU/GPU latency.
+  \item \textbf{Live Streaming CPU Scanner Verification:} Build and audit an offline streaming voice-note scanner with spectral diagnostics, window aggregation, and partial-spoof localization.
+\end{enumerate}
+
+\section{Summary of Contributions and Report Organization}
+\label{sec:intro_contributions}
+
+This work makes four technical contributions, verified against logged artifacts and code audits:
+\begin{itemize}[leftmargin=1.5em,itemsep=0.16em,topsep=1pt]
+  \item \textbf{Diagnosis of Indic Codec Collapse and Calibration Failure:} Across 84 SOTA evaluations, 3,500 fast and 1,820 detailed forensic waveforms, and 148 speaker-tagged bonafide clips, we isolate cross-corpus polarity inversion, 56.9\%--78.2\% shrinkage of the 3.4--8\,kHz separation gap (67.97\%--77.23\% genuine high-band loss), speaker $F_0$ polarization, and $+4.17$\,pp FRR worsening under \texttt{oracle\_regime} calibration.
+  \item \textbf{Indic-CodecKD Distillation Framework:} Paired-view distillation reduces 7-condition mean EER from 52.86\% to \textbf{0.00\%} on speaker-disjoint Urdu (\texttt{AASIST-L} and \texttt{AASIST}) and from 56.29\% to \textbf{8.57\%} (\texttt{AASIST-L}) and \textbf{6.57\%} (\texttt{AASIST}) on disjoint Hindi, reversing multihop bonafide drift ($-1.16 \to +0.63$ logits) while documenting telephony overshoot under negative clean-frozen thresholds.
+  \item \textbf{Sub-115\,KB On-Device Models:} Post-training INT8 weight quantization (\textbf{95.5\,KB} gzipped, $23{,}786\times$ smaller than the teacher, 8.00\% Hindi EER; simulated runtime dequantization) and 50\% pruning with recovery (\textbf{43,958} active parameters, \textbf{114.8\,KB} gzipped, 7.14\% Hindi EER) run in 261.9--303.7\,ms per 4.04\,s window on 4 CPU threads ($13.3\times$--$15.4\times$ real-time).
+  \item \textbf{Audited Streaming CPU Scanner:} Evaluated over 128 unique scans across adaptive and static passes (256 runs) plus two 8.075\,s spliced composites, the scanner achieves \textbf{96.9\%} warning accuracy at 302.3\,ms median window latency (RTF 0.0749) and 2/2 partial-spoof detection, while noting 54.7\% overall regime accuracy (52.1\% on non-telephony clips).
+\end{itemize}
+
+Chapters~2--3 detail technical background, forensic failure diagnosis, and literature gaps; Chapter~4 formulates \texttt{Indic-CodecKD} and the streaming scanner; Chapter~5 presents empirical results; and Chapter~6 concludes with caveats and future work.

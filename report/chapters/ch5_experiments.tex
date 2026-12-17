@@ -1,0 +1,273 @@
+\chapter{Implementation and Experimental Evaluation}
+\label{ch:experiments}
+
+This chapter reports the empirical validation of \texttt{Indic-CodecKD}, its compressed edge derivatives, hybrid log-odds ensembles, and the real-time streaming CPU voice-note scanner across all seven channel conditions and both Indic language tracks. Every table and figure is generated directly from the recorded experimental outputs without cherry-picking or post-hoc omission.
+
+\section{Experimental Setup and Reproducibility}
+\label{sec:exp_setup}
+
+All training, ablation, and latency profiling runs were executed on a workstation equipped with an NVIDIA GeForce RTX~4060 Laptop GPU ($8\text{ GB}$ VRAM), CUDA~$13.0$, PyTorch~$\ge 2.14.1$, and Python~$\ge 3.12$. All models (\texttt{M1}--\texttt{M6}) initialize from official ASVspoof~2019~LA pretrained checkpoints~\cite{jung2022aasist,wang2020asvspoof2019} (\texttt{AASIST-L.pth} with $85{,}306$ parameters or \texttt{AASIST.pth} with $297{,}866$ parameters) and optimize under deterministic seeding (\texttt{seed=42}) using \texttt{AdamW} (\texttt{lr} $=1.5\times 10^{-4}$, \texttt{weight\_decay} $=10^{-4}$), a cosine-annealing scheduler (\texttt{Cosine}\allowbreak\texttt{AnnealingLR}, $\eta_{\min}=10^{-5}$), mini-batch size $8$, and gradient-norm clipping at $5.0$. Single-view baselines (\texttt{M1}--\texttt{M4}) train for $14$ epochs, whereas paired \texttt{Indic-}\allowbreak\texttt{CodecKD} models (\texttt{M5}--\texttt{M6}) train for $16$ epochs ($966.15\text{ s}$ total elapsed time across the entire \texttt{M0}--\texttt{M6} suite). By contrast, the earlier exploratory Urdu proof-of-concept (\texttt{finetune\_}\allowbreak\texttt{aasist\_indic.py}, Variants~\texttt{A}--\texttt{C}) used \texttt{Adam} (\texttt{lr} $=10^{-4}$), batch size $16$, \texttt{seed=1234}, and $8$ epochs with $50\%$ 3-codec augmentation.
+
+The bilingual training bank comprises $240$ clean utterances transcoded across all $7$ channels ($1{,}680$ paired waveforms): $120$ CSALT Urdu utterances from \texttt{Speaker\_01}--\texttt{10} ($60$ bonafide, $30$ VITS, $30$ Tacotron2)~\cite{munir2024urdu} and $120$ disjoint Hindi utterances ($60$ \texttt{IndicVoices}~\cite{javed2024indicvoices}, $30$ \texttt{FreeVC-24}, $30$ \texttt{XTTS-v2}~\cite{sharma2025indicsynth}). Evaluation covers $160$ strictly held-out utterances across all $7$ FFmpeg-simulated channels ($1{,}120$ test waveforms):
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Track~1 (Urdu Held-Out, \texttt{Speaker\_11}--\texttt{Speaker\_15}):} Strictly speaker-disjoint ($60$ clips/condition: $30$ bonafide, $15$ VITS, $15$ Tacotron2; $1$ clip $=3.33\%$ class error).
+  \item \textbf{Track~2 (Hindi Disjoint):} Strictly utterance-disjoint ($100$ clips/condition: $50$ \texttt{IndicVoices} field recordings, $25$ \texttt{FreeVC-24}, $25$ \texttt{XTTS-v2}; all filtered $\ge 4.6\text{ s}$ and trimmed to $4.0375\text{ s}$ with zero tile-padding; $1$ clip $=2.0\%$ class error).
+\end{itemize}
+Alongside rank-based raw EER (\%), we evaluate deployment stability via the \emph{clean-frozen threshold} $\tau_{\text{frozen}} = \mathrm{Quantile}_{0.05}(s_{\text{real}}^{\text{clean}})$ ($5\%$ clean FRR applied unchanged across compressed channels), fixed $\tau = 0.0$ accuracy/FRR/FAR, and real/fake score drift $\Delta = \mu(s^{\text{cond}}) - \mu(s^{\text{clean}})$.
+
+\section{\texttt{Indic-CodecKD} Ablation Study (\texttt{M0}--\texttt{M6})}
+\label{sec:exp_ablation}
+
+Tables~\ref{tab:ablation_urdu} and~\ref{tab:ablation_hindi} present the complete $7$-condition ablation across Track~1 (Urdu) and Track~2 (Hindi), while Figure~\ref{fig:codeckd_ablation} visualizes EER, frozen-threshold FRR, and score drift reversal.
+
+\begin{table}[htbp]
+\centering
+\caption{Track~1 (Urdu Held-Out \texttt{Speaker\_11}--\texttt{15}, $60$ clips/condition) \texttt{Indic-CodecKD} ablation across all seven channels. Each cell lists Raw EER (\%) / Frozen-Threshold FRR/FAR (\%) / Real Score Drift ($\Delta$) relative to clean speech.}
+\label{tab:ablation_urdu}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\begin{tabular}{@{}llccccccccc@{}}
+\toprule
+\textbf{ID} & \textbf{Variant (Params)} & \textbf{$\tau_{\text{frozen}}$} & \textbf{\texttt{clean}} & \textbf{\texttt{opus-12k}} & \textbf{\texttt{opus-16k}} & \textbf{\texttt{opus-32k}} & \textbf{\texttt{aac-32k}} & \textbf{\texttt{multihop-2x}} & \textbf{\texttt{tele-opus16k}} & \textbf{Mean EER} \\
+\midrule
+\textbf{M0} & \texttt{AASIST-L-ZeroShot} ($85\text{K}$) & $-4.018$ &
+\begin{tabular}{@{}c@{}}46.67\%\\6.7/73.3\\0.00\end{tabular} &
+\begin{tabular}{@{}c@{}}56.67\%\\13.3/70.0\\$-0.84$\end{tabular} &
+\begin{tabular}{@{}c@{}}53.33\%\\16.7/70.0\\$-0.63$\end{tabular} &
+\begin{tabular}{@{}c@{}}50.00\%\\10.0/73.3\\$-0.46$\end{tabular} &
+\begin{tabular}{@{}c@{}}50.00\%\\13.3/73.3\\$-0.06$\end{tabular} &
+\begin{tabular}{@{}c@{}}53.33\%\\20.0/70.0\\$-1.16$\end{tabular} &
+\begin{tabular}{@{}c@{}}60.00\%\\66.7/60.0\\$-2.56$\end{tabular} & \textbf{52.86\%} \\[10pt]
+\textbf{M1} & \texttt{Urdu-CleanFT} ($85\text{K}$) & $+0.401$ &
+\begin{tabular}{@{}c@{}}3.33\%\\6.7/0.0\\0.00\end{tabular} &
+\begin{tabular}{@{}c@{}}0.00\%\\6.7/0.0\\$-1.09$\end{tabular} &
+\begin{tabular}{@{}c@{}}3.33\%\\6.7/0.0\\$-1.10$\end{tabular} &
+\begin{tabular}{@{}c@{}}3.33\%\\6.7/0.0\\$-0.42$\end{tabular} &
+\begin{tabular}{@{}c@{}}3.33\%\\6.7/0.0\\$-0.37$\end{tabular} &
+\begin{tabular}{@{}c@{}}0.00\%\\6.7/0.0\\$-1.56$\end{tabular} &
+\begin{tabular}{@{}c@{}}3.33\%\\10.0/0.0\\$-1.37$\end{tabular} & \textbf{2.38\%} \\[10pt]
+\textbf{M2} & \texttt{Bilingual-CleanFT} ($85\text{K}$) & $+5.028$ &
+\begin{tabular}{@{}c@{}}3.33\%\\6.7/0.0\\0.00\end{tabular} &
+\begin{tabular}{@{}c@{}}3.33\%\\10.0/3.3\\$-0.76$\end{tabular} &
+\begin{tabular}{@{}c@{}}3.33\%\\10.0/0.0\\$-0.45$\end{tabular} &
+\begin{tabular}{@{}c@{}}3.33\%\\6.7/0.0\\$-0.19$\end{tabular} &
+\begin{tabular}{@{}c@{}}3.33\%\\3.3/3.3\\$-0.05$\end{tabular} &
+\begin{tabular}{@{}c@{}}3.33\%\\10.0/0.0\\$-0.79$\end{tabular} &
+\begin{tabular}{@{}c@{}}0.00\%\\0.0/13.3\\$+1.12$\end{tabular} & \textbf{2.85\%} \\[10pt]
+\textbf{M3} & \texttt{Bilingual-AugFT} ($85\text{K}$) & $+4.622$ &
+\begin{tabular}{@{}c@{}}\textbf{0.00\%}\\6.7/0.0\\0.00\end{tabular} &
+\begin{tabular}{@{}c@{}}\textbf{0.00\%}\\6.7/0.0\\$-0.35$\end{tabular} &
+\begin{tabular}{@{}c@{}}\textbf{0.00\%}\\6.7/0.0\\$-0.28$\end{tabular} &
+\begin{tabular}{@{}c@{}}\textbf{0.00\%}\\10.0/0.0\\$-0.15$\end{tabular} &
+\begin{tabular}{@{}c@{}}\textbf{0.00\%}\\3.3/0.0\\$+0.09$\end{tabular} &
+\begin{tabular}{@{}c@{}}\textbf{0.00\%}\\6.7/0.0\\$-0.31$\end{tabular} &
+\begin{tabular}{@{}c@{}}\textbf{0.00\%}\\0.0/3.3\\$+0.16$\end{tabular} & \textbf{0.00\%} \\[10pt]
+\textbf{M4} & \texttt{Bilingual-TeacherKD} ($85\text{K}$) & $+1.962$ &
+\begin{tabular}{@{}c@{}}3.33\%\\6.7/0.0\\0.00\end{tabular} &
+\begin{tabular}{@{}c@{}}0.00\%\\6.7/0.0\\$-0.02$\end{tabular} &
+\begin{tabular}{@{}c@{}}0.00\%\\6.7/0.0\\$-0.02$\end{tabular} &
+\begin{tabular}{@{}c@{}}3.33\%\\6.7/0.0\\$-0.01$\end{tabular} &
+\begin{tabular}{@{}c@{}}3.33\%\\6.7/0.0\\$-0.01$\end{tabular} &
+\begin{tabular}{@{}c@{}}0.00\%\\\textbf{3.3}/0.0\\$-0.01$\end{tabular} &
+\begin{tabular}{@{}c@{}}3.33\%\\3.3/0.0\\$+0.02$\end{tabular} & \textbf{1.90\%} \\[10pt]
+\textbf{M5} & \textbf{\texttt{AASIST-L-Indic-CodecKD}} ($85\text{K}$) & $+11.794$ &
+\begin{tabular}{@{}c@{}}\textbf{0.00\%}\\6.7/0.0\\0.00\end{tabular} &
+\begin{tabular}{@{}c@{}}\textbf{0.00\%}\\\textbf{3.3}/0.0\\$+0.51$\end{tabular} &
+\begin{tabular}{@{}c@{}}\textbf{0.00\%}\\6.7/0.0\\$+0.16$\end{tabular} &
+\begin{tabular}{@{}c@{}}\textbf{0.00\%}\\6.7/0.0\\$+0.07$\end{tabular} &
+\begin{tabular}{@{}c@{}}\textbf{0.00\%}\\6.7/0.0\\$+0.26$\end{tabular} &
+\begin{tabular}{@{}c@{}}\textbf{0.00\%}\\\textbf{3.3}/0.0\\\textbf{$+0.63$}\end{tabular} &
+\begin{tabular}{@{}c@{}}\textbf{0.00\%}\\3.3/0.0\\$+3.28$\end{tabular} & \textbf{0.00\%} \\[10pt]
+\textbf{M6} & \textbf{\texttt{AASIST-Indic-CodecKD}} ($298\text{K}$) & $+6.792$ &
+\begin{tabular}{@{}c@{}}\textbf{0.00\%}\\6.7/0.0\\0.00\end{tabular} &
+\begin{tabular}{@{}c@{}}\textbf{0.00\%}\\6.7/0.0\\$+0.39$\end{tabular} &
+\begin{tabular}{@{}c@{}}\textbf{0.00\%}\\6.7/0.0\\$+0.18$\end{tabular} &
+\begin{tabular}{@{}c@{}}\textbf{0.00\%}\\6.7/0.0\\$+0.14$\end{tabular} &
+\begin{tabular}{@{}c@{}}\textbf{0.00\%}\\6.7/0.0\\$+0.02$\end{tabular} &
+\begin{tabular}{@{}c@{}}\textbf{0.00\%}\\6.7/0.0\\\textbf{$+0.37$}\end{tabular} &
+\begin{tabular}{@{}c@{}}\textbf{0.00\%}\\\textbf{0.0/0.0}\\$+4.48$\end{tabular} & \textbf{0.00\%} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Track~2 (Hindi Disjoint, $100$ clips/condition: $50$ real / $50$ fake) \texttt{Indic-CodecKD} ablation across all seven channels, reporting raw EER (\%) per condition, $7$-condition mean EER, and telephony operating accuracy at $\tau=0$ vs.\ negative clean-frozen threshold.}
+\label{tab:ablation_hindi}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}%
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccccccccc@{}}
+\toprule
+\textbf{ID} & \textbf{Variant (Params)} & \textbf{$\tau_{\text{frozen}}$} & \textbf{\texttt{clean}} & \textbf{\texttt{opus12}} & \textbf{\texttt{opus16}} & \textbf{\texttt{opus32}} & \textbf{\texttt{aac32}} & \textbf{\texttt{mhop2x}} & \textbf{\texttt{tele}} & \textbf{\begin{tabular}{@{}c@{}}Mean\\EER\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Tele $\tau{=}0$ Acc\\(FRR/FAR)\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Tele Frozen\\FRR/FAR\end{tabular}} \\
+\midrule
+\textbf{M0} & \texttt{AASIST-L-ZeroShot} ($85\text{K}$) & $-7.101$ & 54.0\% & 60.0\% & 56.0\% & 58.0\% & 56.0\% & 54.0\% & 56.0\% & \textbf{56.29\%} (inv.) & 51.0\% (86/12) & 10.0 / 94.0 \\
+\textbf{M1} & \texttt{Urdu-CleanFT} ($85\text{K}$) & $-9.185$ & 16.0\% & 16.0\% & 16.0\% & 16.0\% & 18.0\% & 16.0\% & 24.0\% & \textbf{17.43\%} & 75.0\% (24/26) & 4.0 / 94.0 \\
+\textbf{M2} & \texttt{Bilingual-CleanFT} ($85\text{K}$) & $-0.812$ & 6.0\% & 6.0\% & 6.0\% & 6.0\% & 6.0\% & 6.0\% & 10.0\% & \textbf{6.57\%} & 58.0\% (2/82) & 2.0 / 90.0 \\
+\textbf{M3} & \texttt{Bilingual-AugFT} ($85\text{K}$) & $-1.434$ & 6.0\% & 6.0\% & 6.0\% & 6.0\% & 6.0\% & 6.0\% & 10.0\% & \textbf{6.57\%} & 78.0\% (8/36) & 2.0 / 68.0 \\
+\textbf{M4} & \texttt{Bilingual-TeacherKD} ($85\text{K}$) & $-1.537$ & 8.0\% & 10.0\% & 8.0\% & 8.0\% & 8.0\% & 8.0\% & 10.0\% & \textbf{8.57\%} & 93.0\% (12/2) & 2.0 / 58.0 \\
+\textbf{M5} & \textbf{\texttt{AASIST-L-CodecKD}} ($85\text{K}$) & $-1.595$ & 10.0\% & 8.0\% & 8.0\% & 8.0\% & 12.0\% & 8.0\% & \textbf{6.0\%} & \textbf{8.57\%} & \textbf{93.0\%} (6/8) & 2.0 / 46.0 \\
+\textbf{M6} & \textbf{\texttt{AASIST-CodecKD}} ($298\text{K}$) & $-1.133$ & \textbf{6.0\%} & 8.0\% & 8.0\% & \textbf{6.0\%} & \textbf{6.0\%} & \textbf{6.0\%} & \textbf{6.0\%} & \textbf{6.57\%} & \textbf{96.0\%} (6/2) & 0.0 / 72.0 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_1_codeckd_ablation.pdf}
+  \caption{\texttt{Indic-CodecKD} ablation (\texttt{M0}--\texttt{M6}) across all seven channels on Track~1 (Urdu) and Track~2 (Hindi), illustrating EER reduction, reversal of negative real-voice score drift under \texttt{multihop-2x} forwarding, and telephony operating accuracy.}
+  \label{fig:codeckd_ablation}
+\end{figure}
+
+\paragraph{What \texttt{Indic-CodecKD} Adds Beyond Augmentation (\texttt{M5}/\texttt{M6} vs.\ \texttt{M3}).}
+Both multi-codec cross-entropy augmentation (\texttt{M3}) and full \texttt{Indic-CodecKD} (\texttt{M5} and \texttt{M6}) eliminate rank overlap on speaker-disjoint Urdu, achieving \textbf{$0.00\%$ EER across all $7$ conditions} (down from $52.86\%$ in \texttt{M0} and $2.85\%$ in clean-only \texttt{M2}). However, examining operating-point stability reveals the fundamental distinction introduced by $\mathcal{L}_{\text{embed}}$ and $\mathcal{L}_{\text{anchor}}$:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Reversal of Negative Real-Voice Drift:} Under \texttt{M3}, genuine Urdu voices still drift negatively on \texttt{opus-12k} ($-0.35$) and \texttt{multihop-2x} ($-0.31$). \texttt{M5} and \texttt{M6} invert this behavior completely, pushing compressed bonafide margins slightly \emph{upward} (\texttt{multihop-2x}: $+0.63$ for \texttt{M5}, $+0.37$ for \texttt{M6}; \texttt{opus-12k}: $+0.51$ / $+0.39$) and halving Urdu \texttt{opus-12k} and \texttt{multihop-2x} frozen-threshold FRR from $6.7\%$ (\texttt{M3}) to $3.3\%$ (\texttt{M5}). On Hindi, \texttt{multihop-2x} real-voice drift likewise flips from $-0.17$ (\texttt{M3}) to $+0.66$ (\texttt{M5}) and $+0.40$ (\texttt{M6}).
+  \item \textbf{Telephony Calibration Gain:} On Track~2 telephony (\texttt{telephony-opus16k}), \texttt{M2} and \texttt{M3} suffer high zero-threshold false acceptance ($58.0\%$ accuracy with $82.0\%$ FAR in \texttt{M2}; $78.0\%$ accuracy with $36.0\%$ FAR in \texttt{M3}). Incorporating teacher distillation and asymmetric anchoring cuts Hindi telephony EER from $10.0\%$ (\texttt{M2}--\texttt{M4}) to \textbf{$6.0\%$} (\texttt{M5}--\texttt{M6}) while raising zero-threshold accuracy to \textbf{$93.0\%$} (\texttt{M5}, $6\%$ FRR / $8\%$ FAR) and \textbf{$96.0\%$} (\texttt{M6}, $6\%$ FRR / $2\%$ FAR).
+  \item \textbf{Capacity--Domain Trade-Off on Hindi:} On the $85\text{K}$ \texttt{AASIST-L} student, \texttt{M2} and \texttt{M3} record a slightly lower $7$-condition Hindi mean EER ($6.57\%$) than \texttt{M4} and \texttt{M5} ($8.57\%$, differing by $1\text{--}2$ clips out of $100$) because matching soft logits from an Urdu-only teacher introduces minor cross-lingual domain friction at ultra-low capacity. Expanding to the $298\text{K}$ backbone (\texttt{M6}) resolves this capacity bottleneck, matching $6.57\%$ mean Hindi EER while retaining $96.0\%$ telephony accuracy and $0.00\%$ Urdu EER.
+\end{enumerate}
+
+\paragraph{Transparent Diagnosis of Telephony Overshoot on Negative Frozen Thresholds.}
+A notable caveat appears in the rightmost column of Table~\ref{tab:ablation_hindi}: when evaluated against the \emph{negative clean-calibrated} threshold $\tau_{\text{frozen}}$ ($-1.595$ for \texttt{M5}, $-1.133$ for \texttt{M6}), Hindi telephony FAR spikes to $46.0\%$ (\texttt{M5}) and $72.0\%$ (\texttt{M6}). This behavior follows directly from the one-sided design of $\mathcal{L}_{\text{anchor}}$: only genuine speech ($y=1$) carries a floor and upward-drift penalty. Because telephony bandpass filtering ($300\text{--}3{,}400\text{ Hz}$) eliminates high-frequency synthetic cues, mean spoof margins shift modestly upward (\texttt{M5}: $-2.50 \to -1.49$; \texttt{M6}: $-2.14 \to -0.83$) alongside large upward bonafide gains (\texttt{M5}: $+17.43 \to +20.97$, $\Delta=+3.54$; \texttt{M6}: $+20.06 \to +23.56$, $\Delta=+3.50$). Consequently, the shifted spoof means sit very close to or just above the negative clean-frozen cutoff ($-1.595$ / $-1.133$), whereas evaluating at $\tau = 0.0$ separates the two distributions cleanly ($93.0\%\text{--}96.0\%$ Hindi and $90.0\%\text{--}91.7\%$ Urdu telephony accuracy) and motivates the $+0.8$ telephony offset ($+2.3$ effective threshold) used in our live scanner.
+
+\section{On-Device Compression and Hardware Benchmark (\texttt{OD1}--\texttt{OD7})}
+\label{sec:exp_ondevice}
+
+Table~\ref{tab:ondevice_benchmark} summarizes model footprint, single- and four-thread CPU latency, GPU latency, real-time factor (RTF) over $4.0375\text{ s}$ windows, and bilingual detection accuracy across all seven compressed edge artifacts (\texttt{OD1}--\texttt{OD7}), alongside the cloud-scale teacher reference. Figure~\ref{fig:ondevice_pareto} plots the resulting Pareto frontier between gzipped storage footprint, CPU latency, and Hindi $7$-condition mean EER.
+
+\begin{table}[htbp]
+\centering
+\caption{On-device compression, hardware latency, and $7$-condition accuracy benchmark (\texttt{OD1}--\texttt{OD7}) over $4.0375\text{ s}$ ($64{,}600$-sample) windows. Cloud-scale \texttt{Urdu-W2V-BERT} is included for parameter/storage/accuracy reference only (CPU latency unmeasured).}
+\label{tab:ondevice_benchmark}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}%
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\textbf{ID} & \textbf{Artifact} & \textbf{\begin{tabular}{@{}c@{}}Active Params\\(Sparsity)\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Raw / Gzip\\Size (KB)\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}1T / 4T CPU\\ / GPU (ms)\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}4T RTF\\(Speedup)\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Urdu Mean EER\\(mhop FRR)\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Hindi Mean EER\\(clean / mhop)\end{tabular}} \\
+\midrule
+\textbf{OD1} & \texttt{AASIST-L-CodecKD-FP32} & $85{,}306$ ($0.0\%$) & $415.3 / 330.3$ & $693.9 / 261.9 / 11.8$ & $0.0649$ ($15.4\times$) & \textbf{0.00\%} ($3.33\%$) & $8.57\%$ ($10.0 / 8.0\%$) \\
+\textbf{OD2} & \texttt{AASIST-L-CodecKD-FP16} & $85{,}306$ ($0.0\%$) & $236.8 / 163.8$ & $679.3 / 273.5 / 11.8$ & $0.0677$ ($14.8\times$) & \textbf{0.00\%} ($3.33\%$) & $8.57\%$ ($10.0 / 8.0\%$) \\
+\textbf{OD3} & \texttt{AASIST-L-CodecKD-INT8}$^*$ & $85{,}306$ ($0.0\%$) & $163.5 / \mathbf{95.5}$ & $675.6 / 276.1 / 11.8$ & $0.0684$ ($14.6\times$) & \textbf{0.00\%} ($3.33\%$) & $8.00\%$ ($8.0 / 8.0\%$) \\
+\textbf{OD4} & \texttt{AASIST-L-Pruned30-FP16} & $60{,}497$ ($29.08\%$) & $242.8 / 138.7$ & $676.2 / 277.4 / 11.8$ & $0.0687$ ($14.6\times$) & \textbf{0.00\%} ($3.33\%$) & $7.71\%$ ($6.0 / 10.0\%$) \\
+\textbf{OD5} & \texttt{AASIST-L-Pruned50-FP16} & $\mathbf{43{,}958}$ ($48.47\%$) & $242.8 / \mathbf{114.8}$ & $710.7 / 303.7 / 11.1$ & $0.0752$ ($13.3\times$) & \textbf{0.00\%} ($3.33\%$) & \textbf{7.14\%} ($10.0 / \mathbf{4.0\%}$) \\
+\textbf{OD6} & \texttt{AASIST-L-TorchScript-JIT}$^{**}$ & $85{,}306$ ($0.0\%$) & $649.0 / 472.3$ & $771.7 / 356.3 / 11.3^{**}$ & $0.0883$ ($11.3\times$) & $0.00\%^{**}$ ($3.33\%$) & $8.57\%^{**}$ ($10.0 / 8.0\%$) \\
+\textbf{OD7} & \texttt{AASIST-Full-CodecKD-FP16} & $297{,}866$ ($0.0\%$) & $657.0 / 550.3$ & $890.9 / 407.7 / 12.8$ & $0.1010$ ($9.9\times$) & \textbf{0.00\%} ($6.67\%$) & \textbf{6.57\%} ($6.0 / 6.0\%$) \\
+\midrule
+Ref. & \texttt{Urdu-W2V-BERT} (Teacher) & \begin{tabular}{@{}c@{}}$581{,}281{,}858$\\($0.0\%$)\end{tabular} & \begin{tabular}{@{}c@{}}$2{,}325.2\text{ MB}$\\raw\end{tabular} & --- / --- / --- & --- & $1.71\%$ ($26.0\%$ FRR$_0$)$^\dagger$ & $4.86\%$ ($8.0 / 4.0\%$) \\
+\bottomrule
+\end{tabular}%
+}
+\\[4pt]
+\raggedright\footnotesize
+$^*$ \textbf{Simulated \texttt{INT8} Runtime:} Weights are stored as quantized \texttt{int8} tensors ($95.46\text{ KB}$ gzipped) and evaluated with quantized values, but dequantized back to \texttt{float32} in PyTorch at inference rather than executed via native integer CPU kernels.\\
+$^{**}$ \textbf{\texttt{OD6} Script Bug:} \texttt{benchmark\_\allowbreak ondevice\_\allowbreak models.py} (\texttt{L595}) timed \texttt{traced\_cpu} on CPU ($771.7 / 356.3\text{ ms}$), but passed eager \texttt{base\_l} as \texttt{model\_gpu}; hence \texttt{OD6}'s accuracy metrics and $11.29\text{ ms}$ GPU latency reflect eager \texttt{base\_l} rather than the serialized \texttt{.pt} archive.\\
+$^\dagger$ \textbf{Teacher Threshold Convention:} In the parenthetical \texttt{mhop FRR} column, \texttt{OD1}--\texttt{OD7} report \texttt{multihop-2x} FRR at the clean-frozen $5\%$ threshold $\tau_{\text{frozen}}$, whereas \texttt{Ref.} (\texttt{Urdu-W2V-BERT}) reports \texttt{multihop-2x} FRR at fixed $\tau=0$ ($\text{FRR}_0 = 26.0\%$).
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_2_ondevice_pareto.pdf}
+  \caption{On-device Pareto frontier comparing gzipped deployment footprint and $4$-thread CPU latency against $7$-condition bilingual EER across compressed \texttt{Indic-CodecKD} artifacts (\texttt{OD1}--\texttt{OD7}).}
+  \label{fig:ondevice_pareto}
+\end{figure}
+
+Three hardware and accuracy findings emerge from Table~\ref{tab:ondevice_benchmark}:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Lossless Quantization at Sub-$100\text{ KB}$ Footprint:} Converting \texttt{AASIST-L-\allowbreak CodecKD} to \texttt{FP16} (\texttt{OD2}) cuts gzipped payload size by $50.4\%$ ($330.3 \to 163.8\text{ KB}$) with identical accuracy ($0.00\%$ Urdu, $8.57\%$ Hindi EER). Per-tensor symmetric \texttt{INT8} quantization (\texttt{OD3}) shrinks the compressed footprint further to \textbf{$95.5\text{ KB}$ ($95.46\text{ KB}$)}---a \textbf{$23{,}786\times$ reduction} relative to the $2{,}325.2\text{ MB}$ teacher---while reducing Hindi $7$-condition mean EER slightly to $8.00\%$ ($8.0\%$ clean, $8.0\%$ \texttt{multihop-2x}, $6.0\%$ telephony) and maintaining $0.00\%$ Urdu EER ($3.33\%$ \texttt{multihop-2x} frozen FRR). Because PyTorch dequantizes the stored integer tensors to \texttt{float32} before execution, runtime latency remains virtually identical to \texttt{FP32} ($276.1\text{ ms}$ vs.\ $261.9\text{ ms}$ at $4$ CPU threads, $14.6\times$ real-time).
+  \item \textbf{Regularization Benefit of Mask-Locked Pruning:} Unstructured pruning at $29.08\%$ (\texttt{OD4}) and $48.47\%$ (\texttt{OD5}, only $43{,}958$ non-zero weights) followed by $5$ epochs of mask-locked recovery lowers Hindi $7$-condition mean EER monotonically from $8.57\%$ (\texttt{OD1}) to $7.71\%$ (\texttt{OD4}) and \textbf{$7.14\%$} (\texttt{OD5}, reaching $4.0\%$ on \texttt{multihop-2x}) while preserving $0.00\%$ Urdu EER. Because dense matrix multiplication in eager PyTorch does not skip zero-masked entries without sparse BLAS kernels, \texttt{OD5} runs at $303.7\text{ ms}$ on $4$ CPU threads ($13.3\times$ real-time), still comfortably satisfying real-time budgets while compressing via gzip to $114.8\text{ KB}$.
+  \item \textbf{Capacity vs.\ Latency Scaling and \texttt{OD6} Audit:} Upgrading to the $298\text{K}$ \texttt{FP16} backbone (\texttt{OD7}) yields the lowest single-model Hindi mean EER (\textbf{$6.57\%$}, $6.0\%$ on both clean and \texttt{multihop-2x}) at $550.3\text{ KB}$ gzipped and $407.7\text{ ms}$ $4$-thread CPU latency ($9.9\times$ real-time). Meanwhile, \texttt{TorchScript} tracing (\texttt{OD6}) incurs modest serialization overhead on CPU ($356.3\text{ ms}$, $11.3\times$ real-time; $472.3\text{ KB}$ gzipped), and our code audit explicitly notes that GPU accuracy and latency in \texttt{OD6} were evaluated through the eager reference wrapper due to the \texttt{L595} script bug.
+\end{enumerate}
+
+\section{Hybrid Platt Fusion vs.\ Single-Model Distillation (\texttt{E1}--\texttt{E5} and Dual-FT \texttt{B+C})}
+\label{sec:exp_fusion}
+
+Before distilling the single-model students, we evaluated whether multi-model score fusion could resolve zero-shot polarity inversion and cross-corpus errors by exploiting error orthogonality. Across the $100$-clip benchmarks, zero-shot \texttt{AASIST} and \texttt{Wav2Vec2-XLSR} exhibit low score correlation ($r_{\text{score}} = 0.135\text{--}0.313$ on Urdu, $0.128\text{--}0.199$ on Hindi) and near-orthogonal errors ($r_{\text{err}} = 0.060$ on Urdu \texttt{multihop-2x}, $0.025$ on Hindi clean), while \texttt{AASIST} and \texttt{Urdu-W2V-BERT} share only a $1.0\%$ double-fault rate on Hindi \texttt{multihop-2x}. Table~\ref{tab:hybrid_fusion} compares the five ensembles (\texttt{E1}--\texttt{E5}) against single-model distilled students \texttt{M5} and \texttt{M6}.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of multi-model calibration/fusion baselines (\texttt{E1}--\texttt{E5}, $2$-fold out-of-fold Platt on \texttt{E3}/\texttt{E5}) versus single-model \texttt{Indic-CodecKD} students (\texttt{M5}, \texttt{OD3}, \texttt{M6}) across Track~1 (Urdu)$^*$ and Track~2 (Hindi).}
+\label{tab:hybrid_fusion}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}%
+\begin{tabularx}{\textwidth}{@{}lYccccc@{}}
+\toprule
+\textbf{System} & \textbf{Composition \& Footprint} & \textbf{\begin{tabular}{@{}c@{}}Urdu Mean\\EER\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Urdu \texttt{mhop}\\FRR@5\%\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Hindi Mean\\EER\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Hindi Cond.\\Range\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Hindi \texttt{mhop}\\FRR@5\%\end{tabular}} \\
+\midrule
+\texttt{E1} & $0.35\,\text{AASIST} + 0.65\,\text{XLSR}$ (Cond.\ Z-Score) & $32.57\%$ & $66.0\%$ & $49.14\%$ & $46.0\text{--}54.0\%$ & $100.0\%$ \\
+\texttt{E2} & $0.35\,\text{AASIST} + 0.65\,\text{XLSR}$ (Clean-Frozen Z) & $31.71\%$ & $64.0\%$ & $49.43\%$ & $44.0\text{--}54.0\%$ & $100.0\%$ \\
+\textbf{\texttt{E3}} & $0.50\,\ell(\text{AASIST}) + 0.50\,\ell(\text{XLSR})$ (2-Fold Platt) & $30.86\%$ & $66.0\%$ & \textbf{20.86\%} & \textbf{18.0--24.0\%} & \textbf{52.0\%} \\
+\texttt{E4} & $0.20\,\text{AASIST} + 0.80\,\text{W2V-BERT}$ (Cond.\ Z) & $4.00\%$ & $12.0\%$ & $10.00\%$ & $8.0\text{--}12.0\%$ & $12.0\%$ \\
+\textbf{\texttt{E5}} & Tri-Modal Platt ($\text{AASIST}{+}\allowbreak\text{XLSR}{+}\allowbreak\text{W2V-BERT}$; $897\text{M}$, $3.59\text{ GB}$) & $2.86\%$ & $8.0\%$ & \textbf{6.00\%} & \textbf{6.0--6.0\%} & \textbf{6.0\%} \\
+\midrule
+\textbf{\texttt{M5}} & Single \texttt{AASIST-L-CodecKD} ($85\text{K}$; $330.3\text{ KB}$ \texttt{FP32} gz) & \textbf{0.00\%}$^*$ & \textbf{0.0\%}$^*$ & $8.57\%$ & $6.0\text{--}12.0\%$ & $10.0\%$ \\
+\textbf{\texttt{OD3}} & Quantized \texttt{M5} (\texttt{INT8}, $85\text{K}$; $95.5\text{ KB}$ gz) & \textbf{0.00\%}$^*$ & \textbf{0.0\%}$^*$ & $8.00\%$ & $6.0\text{--}10.0\%$ & $12.0\%$ \\
+\textbf{\texttt{M6}} & Single \texttt{AASIST-CodecKD} (\texttt{OD7}, $298\text{K}$; $550.3\text{ KB}$ \texttt{FP16} gz) & \textbf{0.00\%}$^*$ & \textbf{0.0\%}$^*$ & \textbf{6.57\%} & \textbf{6.0--8.0\%} & $8.0\%$ \\
+\bottomrule
+\end{tabularx}%
+\\[4pt]
+\raggedright\footnotesize
+$^*$ \textbf{Track Scope Note:} \texttt{E1}--\texttt{E5} report Urdu results on the $100$-clip benchmark split (\texttt{Speaker\_01}--\texttt{17}), whereas \texttt{M5}, \texttt{OD3}, and \texttt{M6} report strictly speaker-disjoint Urdu results on \texttt{Speaker\_11}--\texttt{15} ($60$ clips/condition). All systems share the exact same $100$-clip disjoint Hindi test split.
+\end{table}
+
+Three key insights follow from Table~\ref{tab:hybrid_fusion}:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Platt Calibration Fixes Polarity Inversion:} Naive zero-shot Z-score blending (\texttt{E1}, \texttt{E2}) fails near random chance on Hindi ($49.14\%\text{--}49.43\%$ mean EER, $100\%$ \texttt{FRR@FAR5\%}) because standardizing an inverted detector preserves its flipped sign. Switching to $2$-fold out-of-fold Platt log-odds (\texttt{E3}) learns a negative slope for \texttt{AASIST}, reducing Hindi EER to $22.0\%$, $20.0\%$, $18.0\%$, $22.0\%$, $20.0\%$, $20.0\%$, and $24.0\%$ across the seven conditions ($20.86\%$ mean, a $12\text{--}18\text{ pp}$ gain over the best single zero-shot model) and cutting \texttt{multihop-2x} \texttt{FRR@FAR5\%} from $78.0\%$ down to $52.0\%$ (while \texttt{freevc24} EER drops to $11.0\text{--}16.0\%$).
+  \item \textbf{Cloud-Scale Tri-Modal Fusion (\texttt{E5}) vs.\ Distilled Single Edge Models:} Adding \texttt{Urdu-W2V-BERT} in \texttt{E5} flattens Hindi EER to \textbf{$6.0\%$ across all $7$ conditions} ($6.0\%$ \texttt{FRR@FAR5\%} on $6/7$ channels, $10.0\%$ on \texttt{aac-32k}) and reaches $0.0\%$, $6.0\%$, $2.0\%$, $0.0\%$, $2.0\%$, $8.0\%$, and $2.0\%$ ($2.86\%$ mean) on Urdu. However, \texttt{E5} requires running three architectures totaling $897.3\text{M}$ parameters ($3.59\text{ GB}$ uncompressed weights). By comparison, our single distilled $298\text{K}$ \texttt{M6} (\texttt{OD7}) fits in $550.3\text{ KB}$ gzipped ($6{,}369\times$ smaller gzipped; $5{,}335\times$ smaller in raw \texttt{FP16} or $2{,}804\times$ in raw \texttt{FP32}), achieves $6.57\%$ Hindi mean EER (within $0.57\text{ pp}$ of \texttt{E5}), and outperforms \texttt{E5} on speaker-disjoint Urdu ($0.00\%$ vs.\ $2.86\%$). Even the $95.5\text{ KB}$ \texttt{INT8} \texttt{AASIST-L} student (\texttt{OD3}) outperforms \texttt{E4} ($8.00\%$ vs.\ $10.00\%$ Hindi; $0.00\%$ vs.\ $4.00\%$ Urdu).
+  \item \textbf{Dual-FT (\texttt{B+C}) Condition-Z Calibration:} On the earlier $8$-epoch Urdu fine-tuning PoC (\texttt{Speaker\_11}--\texttt{15}, $60$ clips/condition), combining Clean-FT (\texttt{B}) and Codec-FT (\texttt{C}) via condition-level Z-score averaging ($r_{B,C} \ge 0.9942$) reduced frozen-threshold FRR on \texttt{opus-16k} from $13.33\%$ (\texttt{B}) and $23.33\%$ (\texttt{C}) down to \textbf{$6.67\%$}, and on \texttt{multihop-2x} from $16.67\%$ / $23.33\%$ down to \textbf{$10.00\%$}, at \textbf{$0.00\%$ FAR}---confirming that dual-view score calibration helps even before paired distillation, albeit at the cost of running two separate checkpoints.
+\end{itemize}
+
+\section{Live Streaming CPU Voice-Note Scanner Evaluation}
+\label{sec:exp_scanner}
+
+To validate end-to-end CPU deployment, we evaluated \texttt{OnDeviceScanner} via \texttt{scripts/\allowbreak realtime\_\allowbreak voice\_\allowbreak note\_\allowbreak scanner.py} (\texttt{AASIST-L-indic-codeckd.pth}, $4$ CPU threads, \texttt{eager} backend) across $128$ unique voice notes ($8$ real $+ 8$ fake $\times 2$ languages $\times 4$ conditions: \texttt{clean}, \texttt{opus-12k}, \texttt{multihop-2x}, \texttt{telephony-opus16k}) under both \emph{adaptive} ($\tau_{\text{base}}=+1.5$, telephony offset $+0.8 \to +2.3$) and \emph{static} ($\tau=+1.5$ fixed) passes, yielding $256$ total evaluation runs ($76.7\text{ s}$ wall clock), plus $2$ spliced $8.075\text{ s}$ partial-spoof \texttt{opus-12k} composites.
+
+\begin{table}[htbp]
+\centering
+\caption{Live CPU streaming scanner evaluation across $128$ unique voice notes (adaptive pass: $\tau_{\text{base}}=+1.5$, telephony $+2.3$; $8$ real $+$ $8$ fake per cell). Both adaptive and static passes achieved identical $96.9\%$ overall warning accuracy.}
+\label{tab:scanner_eval}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}%
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccc@{}}
+\toprule
+\textbf{Track} & \textbf{Condition} & \textbf{Real (G/Y/R)} & \textbf{Fake (G/Y/R)} & \textbf{\begin{tabular}{@{}c@{}}Warning\\Acc.\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Real FA /\\Fake Miss\end{tabular}} \\
+\midrule
+Urdu & \texttt{clean} & $8 / 0 / 0$ & $0 / 0 / 8$ & \textbf{100.0\%} & $0.0\% / 0.0\%$ \\
+Urdu & \texttt{opus-12k} & $8 / 0 / 0$ & $0 / 0 / 8$ & \textbf{100.0\%} & $0.0\% / 0.0\%$ \\
+Urdu & \texttt{multihop-2x} & $8 / 0 / 0$ & $0 / 0 / 8$ & \textbf{100.0\%} & $0.0\% / 0.0\%$ \\
+Urdu & \texttt{telephony-opus16k} & $8 / 0 / 0$ & $1 / 0 / 7$ & $93.8\%$ & $0.0\% / 12.5\%$ \\
+\midrule
+Hindi & \texttt{clean} & $7 / 0 / 1$ & $0 / 0 / 8$ & $93.8\%$ & $12.5\% / 0.0\%$ \\
+Hindi & \texttt{opus-12k} & $7 / 0 / 1$ & $0 / 0 / 8$ & $93.8\%$ & $12.5\% / 0.0\%$ \\
+Hindi & \texttt{multihop-2x} & $7 / 0 / 1$ & $0 / 0 / 8$ & $93.8\%$ & $12.5\% / 0.0\%$ \\
+Hindi & \texttt{telephony-opus16k} & $8 / 0 / 0$ & $0 / 0 / 8$ & \textbf{100.0\%} & $0.0\% / 0.0\%$ \\
+\midrule
+\textbf{Total} & \textbf{All $128$ Scans} & \textbf{61 / 0 / 3} & \textbf{1 / 0 / 63} & \textbf{96.9\%} & \textbf{4.7\% / 1.6\%} \\
+\bottomrule
+\end{tabular*}%
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_3_scanner_partial_spoof.pdf}
+  \caption{Live CPU voice-note scanner results: (a)~per-condition warning accuracy across $128$ adaptive scans ($4$ threads) and (b)~sliding-window score trajectories across the $8.075\text{ s}$ \texttt{opus-12k} partial-spoof composites.}
+  \label{fig:scanner_partial_spoof}
+\end{figure}
+
+\paragraph{Accuracy, Exact Outliers, and CPU Throughput.}
+Across all $128$ unique scans, both the adaptive and static passes achieved \textbf{$96.9\%$ warning accuracy} ($61/64$ real clips cleared \texttt{GREEN}, $3/64$ real false alarms at $4.7\%$, $63/64$ spoof clips flagged \texttt{RED}, $1/64$ spoof miss at $1.6\%$, zero \texttt{YELLOW} alerts). Every single miss traced back to just two individual source recordings:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Single Spoof Miss:} Under \texttt{telephony-opus16k}, the sole spoof miss occurred on \texttt{FTTest\_Spoofed\_Tacotron\_Speaker\_14\_300.wav}, which produced an aggregate bonafide score of $+4.416$, exceeding both $+1.5$ (static) and $+2.3$ (adaptive) and explaining why both thresholding modes tied at $96.9\%$.
+  \item \textbf{Repeated Real Outlier:} All three false alarms across Hindi \texttt{clean} ($-0.924$), \texttt{opus-12k} ($-0.103$), and \texttt{multihop-2x} ($-0.511$) originated from the same noisy spontaneous clip \texttt{IndicVoices\_\allowbreak 000223.wav}, which paradoxically crossed into positive acceptance under \texttt{telephony-\allowbreak opus16k} ($+16.877$) once sub-$300\text{ Hz}$ and $>3.4\text{ kHz}$ field noise were filtered out.
+\end{itemize}
+In the adaptive pass, median per-$4.04\text{ s}$-window inference latency on $4$ CPU threads was \textbf{$302.3\text{ ms}$ ($302.31\text{ ms}$)} (mean $302.61\text{ ms}$, p95 $317.24\text{ ms}$, max $324.09\text{ ms}$), yielding a median \textbf{RTF $= 0.0749$ ($13.4\times$ real-time)}, with blind \texttt{ChannelAnalyzer} diagnostics adding only \textbf{$0.56\text{ ms}$ p95} ($0.496\text{ ms}$ mean). The static pass recorded a slightly lower median latency of $270.38\text{ ms}$ ($\text{RTF}=0.0670$) due to minor run-to-run CPU scheduling variance.
+
+\paragraph{Spliced Partial-Spoof Composites and Failed Channel-Regime Verification Check.}
+Both $8.075\text{ s}$ \texttt{opus-12k} partial-spoof composites ($4$ sliding windows) were correctly flagged \texttt{RED} (\texttt{DEEPFAKE\_\allowbreak SPOOF\_\allowbreak ALERT}), as shown in Figure~\ref{fig:scanner_partial_spoof}:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Urdu Composite (\texttt{Bonafide\_\allowbreak Spk11\_10} $+$ \texttt{TTS\_\allowbreak Spk11\_10}):} Scored $[+23.21,$ $-0.54,$ $-1.73,$ $-1.50]$ across windows $0\text{--}3$ ($3/4 = 75\%$ spoof windows, aggregate $-1.02$) in \textbf{$1{,}101.9\text{ ms}$ ($1.10\text{ s}$)} total CPU time ($\text{RTF}=0.1365$).
+  \item \textbf{Hindi Composite (\texttt{IndicVoices\_\allowbreak 000223} $+$ \texttt{IndicSynth\_\allowbreak 000022\_\allowbreak xtts\_v2}):} Scored $[-0.10,$ $-2.45,$ $-2.27,$ $-1.07]$ across windows $0\text{--}3$ ($4/4 = 100\%$ spoof windows, aggregate $-1.67$) in \textbf{$1{,}136.7\text{ ms}$ ($1.14\text{ s}$)} total CPU time ($\text{RTF}=0.1408$); notably, window~$0$ registered $-0.10$ because the selected real donor half was the outlier \texttt{IndicVoices\_\allowbreak 000223.wav}.
+\end{itemize}
+Finally, we explicitly disclose that verification check~\#4 in \texttt{results\_scanner\_demo.json} (\emph{channel regime diagnosis $\ge 60\%$}) \textbf{failed at $54.7\%$} across the $128$ adaptive scans. While \texttt{telephony-opus16k} achieved $20/32$ ($62.5\%$) regime recall (accuracy) and \texttt{multihop-2x} achieved $21/32$ ($65.6\%$), uncompressed \texttt{clean} ($12/32$ \texttt{WIDEBAND\_CLEAN}, $13/32$ \texttt{MESSAGING}, $7/32$ \texttt{TELEPHONY}) and \texttt{opus-12k} clips frequently triggered false narrowband or messaging labels because field recordings and low-pitch voices naturally exhibit attenuated high-band energy even prior to codec processing.
